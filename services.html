@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kores Core Services & Pricing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@0;1&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2D4A3E;
+            /* Deep Forest Sage */
+            --accent: #C4913B;
+            /* Warm Ochre */
+            --highlight: #8BAF9E;
+            /* Soft Sage */
+            --neutral-light: #F7F5F0;
+            /* Ivory */
+            --neutral-dark: #1E1E1C;
+            /* Rich Charcoal */
+            --neutral-mid: #5A5A55;
+            --white: #FFFFFF;
+
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --transition: 0.3s var(--ease-out-expo);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--neutral-dark);
+            background-color: var(--neutral-light);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(45, 74, 62, 0.05);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(45, 74, 62, 0.1);
+        }
+
+        .logo {
+            font-family: 'Instrument Serif', serif;
+            font-size: 42px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 48px;
+            color: var(--neutral-dark);
+            font-weight: 400;
+            margin-bottom: 16px;
+        }
+
+        p.lead {
+            font-size: 18px;
+            color: var(--neutral-mid);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--neutral-light);
+            border-radius: 16px;
+            padding: 40px;
+            transition: var(--transition);
+            border: 1px solid rgba(45, 74, 62, 0.05);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(45, 74, 62, 0.08);
+            border-color: rgba(196, 145, 59, 0.3);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s var(--ease-out-expo);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(139, 175, 158, 0.15);
+            color: var(--primary);
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            align-self: flex-start;
+        }
+
+        .service-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 32px;
+            color: var(--neutral-dark);
+            margin-bottom: 12px;
+            line-height: 1.1;
+        }
+
+        .service-desc {
+            color: var(--neutral-mid);
+            margin-bottom: 30px;
+            font-size: 15px;
+            flex-grow: 1;
+        }
+
+        .service-price {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--primary);
+            padding-top: 20px;
+            border-top: 1px solid rgba(45, 74, 62, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .price-label {
+            font-size: 13px;
+            color: var(--neutral-mid);
+            font-weight: 400;
+        }
+
+        .contact-cta {
+            margin-top: 60px;
+            text-align: center;
+            padding: 40px;
+            background: var(--primary);
+            border-radius: 16px;
+            color: var(--white);
+        }
+
+        .contact-cta h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 36px;
+            margin-bottom: 16px;
+            font-weight: 400;
+        }
+
+        .contact-cta p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background: #B08235;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">Kores</div>
+            <h1>Service Offerings & Pricing</h1>
+            <p class="lead">Premium digital growth, AI automation, and web development services tailored for Australian
+                SMBs.</p>
+        </header>
+
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card">
+                <span class="service-badge">Foundational</span>
+                <h2 class="service-title">Premium Web Build</h2>
+                <p class="service-desc">A premium, high-conversion website designed to establish authority and trust.
+                    Includes custom UI/UX design, mobile optimisation, SEO foundations, and high-performance CMS
+                    deployment.</p>
+                <div class="service-price">
+                    <span class="price-label">Starting from</span>
+                    $3,000 - $8,000
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card">
+                <span class="service-badge">Growth</span>
+                <h2 class="service-title">Web + Workflow Engine</h2>
+                <p class="service-desc">Our flagship offering. A premium website connected to automated workflows (lead
+                    capture, CRM sync, email nurturing, and onboarding sequences) to reduce manual admin and scale
+                    operations.</p>
+                <div class="service-price">
+                    <span class="price-label">Starting from</span>
+                    $8,000 - $15,000
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card">
+                <span class="service-badge">Enterprise</span>
+                <h2 class="service-title">Ultimate Growth System</h2>
+                <p class="service-desc">End-to-end digital transformation containing strategy, custom web application
+                    development, deep operational automation, and long-term search/marketing execution.</p>
+                <div class="service-price">
+                    <span class="price-label">Starting from</span>
+                    Custom Quote
+                </div>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-card">
+                <span class="service-badge">Operations</span>
+                <h2 class="service-title">AI Automation Sprint</h2>
+                <p class="service-desc">For businesses with existing traffic. We audit your operational bottlenecks and
+                    implement AI-driven workflows via Make/Zapier, AI chatbots, and CRM architecture to reclaim 10+
+                    hours a week.</p>
+                <div class="service-price">
+                    <span class="price-label">Starting from</span>
+                    $3,000
+                </div>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="service-card">
+                <span class="service-badge">Traffic</span>
+                <h2 class="service-title">Search & Conversion</h2>
+                <p class="service-desc">Data-driven organic growth designed to capture intent. Combines technical SEO,
+                    high-authority content generation, local SEO dominance, and programmatic expansion.</p>
+                <div class="service-price">
+                    <span class="price-label">Starting from</span>
+                    $2,000 / month
+                </div>
+            </div>
+
+            <!-- Service 6 -->
+            <div class="service-card">
+                <span class="service-badge">Partnership</span>
+                <h2 class="service-title">Growth Partnership</h2>
+                <p class="service-desc">An ongoing partnership operating as your fractional growth team. Includes
+                    continuous conversion rate optimisation (CRO), automation maintenance, content velocity, and
+                    technical support.</p>
+                <div class="service-price">
+                    <span class="price-label">Typical engagement</span>
+                    $2,000 - $3,000 / month
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-cta">
+            <h2>Ready to scale?</h2>
+            <p>Book a discovery call to discuss which tier aligns with your growth targets.</p>
+            <a href="https://cal.com/kores/discovery" class="btn">Book Discovery Call</a>
+        </div>
+    </div>
+</body>
+
+</html>
