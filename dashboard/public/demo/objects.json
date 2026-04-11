@@ -1,0 +1,651 @@
+[
+  {
+    "entity_name": "Kores Configuration",
+    "entity_type": "config",
+    "confidence": 0.8,
+    "properties": {
+      "name": "Kores",
+      "tagline": "Growth, built with care.",
+      "primary": "#2D4A3E (Deep Forest Sage)",
+      "accent": "#C4913B (Warm Ochre)",
+      "highlight": "#8BAF9E (Soft Sage)",
+      "light": "#F7F5F0 (Ivory)",
+      "dark": "#1E1E1C (Rich Charcoal)",
+      "heading_font": "Instrument Serif (Google Fonts CDN)",
+      "body_font": "DM Sans (Google Fonts CDN)",
+      "cal_com": "#",
+      "github": "[REDACTED]",
+      "email": "hello@example.com",
+      "domain": "kores.com.au"
+    }
+  },
+  {
+    "entity_name": "PART A \u2014 IDENTITY (LOCKED)",
+    "entity_type": "concept",
+    "confidence": 0.8,
+    "properties": {
+      "note": "The expanded template for active tracking lives in /leads/templates/research-template.md. Duplicate that file into /leads/active/ for each new prospect."
+    }
+  },
+  {
+    "entity_name": "Kores 7-Day Content Plan: Week 1 Launch",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores 7-Day Content Plan: Week 2 & Distribution Protocol",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Example Client",
+    "entity_type": "lead",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Example Client",
+    "entity_type": "lead",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Example Client",
+    "entity_type": "lead",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Example Client",
+    "entity_type": "lead",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Accessibility Audit: Kores Digital (April 2026)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Ansoff Matrix: Kores Agency (April 2026)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Brand Voice & Copywriting Audit: Kores Digital (April 2026)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Business Model Canvas: Kores Agency (April 2026)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Customer Journey Map: The \"Partner Perspective\"",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Ideal Customer Profile (ICP): Melbourne Boutique Professional Services",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Lean Canvas: Kores (April 2026)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Market Opportunity Analysis: Kores Agency (April 2026)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "PESTLE Analysis: Kores Agency (April 2026)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Porter's Five Forces: Kores Agency (April 2026)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Positioning Ideas: Kores Agency (April 2026)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Schema Markup Design: Kores Digital (April 2026)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "SEO & Technical Audit: Kores Digital (April 2026)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "SWOT Analysis: Kores Agency (April 2026)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "UI/UX & Visual Audit: Kores Digital (April 2026)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Value Proposition: Kores Agency (April 2026)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Content Creation",
+    "entity_type": "concept",
+    "confidence": 0.95,
+    "properties": {
+      "name": "Content Creation Pipeline",
+      "created": "2026-04-11T02:13:18.478703+00:00",
+      "benchmark_score": "3/3"
+    }
+  },
+  {
+    "entity_name": "Gtm Outreach",
+    "entity_type": "concept",
+    "confidence": 0.95,
+    "properties": {
+      "name": "GTM Outreach Pipeline",
+      "created": "2026-04-11T02:13:18.478703+00:00",
+      "benchmark_score": "3/3"
+    }
+  },
+  {
+    "entity_name": "Lead Qualification",
+    "entity_type": "concept",
+    "confidence": 0.95,
+    "properties": {
+      "name": "Lead Qualification Pipeline",
+      "created": "2026-04-11T02:13:18.478703+00:00",
+      "benchmark_score": "3/3"
+    }
+  },
+  {
+    "entity_name": "Website Audit",
+    "entity_type": "concept",
+    "confidence": 0.95,
+    "properties": {
+      "name": "Tech Audit Pipeline",
+      "created": "2026-04-11T02:13:18.478703+00:00",
+      "benchmark_score": "3/3"
+    }
+  },
+  {
+    "entity_name": "Kores OS Benchmark",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Health",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Lint",
+    "entity_type": "concept",
+    "confidence": 0.8,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Runtime Memory",
+    "entity_type": "concept",
+    "confidence": 0.8,
+    "properties": {}
+  },
+  {
+    "entity_name": "Pending",
+    "entity_type": "concept",
+    "confidence": 0.8,
+    "properties": {}
+  },
+  {
+    "entity_name": "Query Report",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Work In Progress",
+    "entity_type": "concept",
+    "confidence": 0.8,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores LLM Wiki \u2014 Master Index",
+    "entity_type": "concept",
+    "confidence": 0.8,
+    "properties": {
+      "last_updated": "2026-04-10 | Maintainer: Antigravity Agent"
+    }
+  },
+  {
+    "entity_name": "Kores Wiki \u2014 Activity Log",
+    "entity_type": "concept",
+    "confidence": 0.8,
+    "properties": {
+      "canonical_registry": "Master Index"
+    }
+  },
+  {
+    "entity_name": "Kores \u2014 High-Level Synthesis",
+    "entity_type": "concept",
+    "confidence": 0.8,
+    "properties": {
+      "last_updated": "2026-04-10",
+      "canonical_registry": "Master Index",
+      "current_state_website": "Live on Cloudflare Pages (kores-website.koresagency.workers.dev). Custom domain kores.com.au pending Saturday DNS cutover.",
+      "current_state_crm": "HubSpot (Portal [REDACTED]) \u2014 pipeline configured, tracking embedded, zero deals closed.",
+      "current_state_content": "Buffer MCP connected. Week 1 + Week 2 content NOT yet scheduled.",
+      "current_state_lead_system": "/leads/ directory built with ICP, disqualifiers, scripts, template. Zero outreach sent.",
+      "current_state_discord_bot": "kores-discord-system/ \u2014 basic multi-agent bot for internal ops (Python/Groq).",
+      "current_state_pm_skills": "pm-skill-outputs/ \u2014 23 strategic documents + 25 professional services documents generated.",
+      "tech_stack_frontend": "Static HTML + vanilla CSS + GSAP animations",
+      "tech_stack_hosting": "Cloudflare Pages (auto-deploy from GitHub)",
+      "tech_stack_forms": "Web3Forms",
+      "tech_stack_scheduling": "Scheduling platform",
+      "tech_stack_crm": "HubSpot",
+      "tech_stack_social": "Buffer",
+      "tech_stack_agents": "Antigravity (IDE), Claude.ai (strategy)",
+      "tech_stack_discord": "Python + discord.py + Groq API",
+      "target_market_general": "Australian SMBs ($1M-$10M revenue) behind on AI adoption",
+      "target_market_beachhead_new_pivot": "Boutique litigation/professional services firms in Melbourne",
+      "target_market_services": "6 tiers from $2,000/mo to $15,000+ project"
+    }
+  },
+  {
+    "entity_name": "Extend Kores Wiki Into a Knowledge-OS",
+    "entity_type": "decision",
+    "confidence": 0.8,
+    "properties": {
+      "date": "2026-04-10",
+      "status": "Proposed foundation",
+      "scope": "workspace and selected material from antigravity"
+    }
+  },
+  {
+    "entity_name": "Phase 3 Dashboard Plan",
+    "entity_type": "decision",
+    "confidence": 0.8,
+    "properties": {
+      "date": "2026-04-10",
+      "status": "Ready to build",
+      "depends_on": "knowledge-os-architecture-2026-04-10.md, clean phase 2 catalog, zero-lint baseline"
+    }
+  },
+  {
+    "entity_name": "Session Summary \u2014 Kores Knowledge OS",
+    "entity_type": "decision",
+    "confidence": 0.8,
+    "properties": {
+      "date": "2026-04-10",
+      "covers": "Full Claude + Codex session from initial idea through phase 2 completion"
+    }
+  },
+  {
+    "entity_name": "Example Client",
+    "entity_type": "lead",
+    "confidence": 0.8,
+    "properties": {}
+  },
+  {
+    "entity_name": "Example Client",
+    "entity_type": "lead",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Example Client",
+    "entity_type": "lead",
+    "confidence": 0.8,
+    "properties": {}
+  },
+  {
+    "entity_name": "Example Client",
+    "entity_type": "lead",
+    "confidence": 0.8,
+    "properties": {}
+  },
+  {
+    "entity_name": "Example Client",
+    "entity_type": "lead",
+    "confidence": 0.8,
+    "properties": {}
+  },
+  {
+    "entity_name": "Example Client",
+    "entity_type": "lead",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Example Client",
+    "entity_type": "lead",
+    "confidence": 0.8,
+    "properties": {}
+  },
+  {
+    "entity_name": "Example Client",
+    "entity_type": "lead",
+    "confidence": 0.8,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Market Segments Analysis",
+    "entity_type": "concept",
+    "confidence": 0.8,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: GTM Motions Analysis",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Lean Canvas",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Startup Canvas",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Product Vision",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Value Proposition Statements",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Ansoff Matrix Analysis",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Porter's Five Forces Analysis",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: PESTLE Analysis (Melbourne Market)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Monetization Strategy",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Pricing Strategy",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Beachhead Segment Analysis",
+    "entity_type": "concept",
+    "confidence": 0.8,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Opportunity Solution Tree (OST)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "PRD-Kores-Revenue-Engine",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: User Stories (Revenue Engine)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Feature Prioritization (ICE Framework)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Ideal Customer Profile (ICP)",
+    "entity_type": "concept",
+    "confidence": 0.8,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: User Personas",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Value Proposition",
+    "entity_type": "concept",
+    "confidence": 0.8,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Competitor Analysis",
+    "entity_type": "concept",
+    "confidence": 0.8,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: SWOT Analysis",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Positioning Ideas",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: GTM Strategy Roadmap",
+    "entity_type": "concept",
+    "confidence": 0.8,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Market Segments (Professional Services)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Positioning Ideas (Boutique Law)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: GTM Strategy (Boutique Law)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: GTM Motions Analysis (Boutique Law)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Lean Canvas (Boutique Law)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Startup Canvas (Boutique Law)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Monetization Strategy (Boutique Law)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Pricing Strategy (Boutique Law)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Product Vision (Boutique Law)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Value Proposition Statements (Boutique Law)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Opportunity Solution Tree (Boutique Law)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Beachhead Segment Analysis",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "PRD: Kores Discovery Intelligence HQ",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "User Stories: Kores Discovery HQ",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Feature Prioritization (Boutique Law)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Product Naming (Boutique Law)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Sprint Plan (Surgical Intelligence MVP)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Release Notes: Surgical Intelligence V1.0",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Ideal Customer Profile (Boutique Law)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: User Personas (Boutique Litigation)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Value Proposition (Boutique Law)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Competitor Analysis (Boutique Law)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: SWOT Analysis (Boutique Law)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: PESTLE Analysis (Boutique Law)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  },
+  {
+    "entity_name": "Kores Agency: Porter's Five Forces (Boutique Law)",
+    "entity_type": "concept",
+    "confidence": 0.65,
+    "properties": {}
+  }
+]

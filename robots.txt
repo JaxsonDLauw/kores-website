@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://kores.com.au/sitemap.xml

@@ -1,0 +1,42 @@
+:root {
+  /* Core Brand Colors (per AGENTS.md) */
+  --kores-primary: #2D4A3E;    /* Deep Forest Sage */
+  --kores-accent: #C4913B;     /* Warm Ochre */
+  --kores-highlight: #8BAF9E;  /* Soft Sage */
+  --kores-light: #F7F5F0;      /* Ivory */
+  --kores-dark: #1E1E1C;       /* Rich Charcoal */
+
+  /* Surface Mapping - No Transparency */
+  --color-bg: var(--kores-dark);
+  --color-surface: #242422;
+  --color-surface-raised: #2e2e2c;
+  --color-surface-active: #383835;
+  
+  /* Text */
+  --color-text: var(--kores-light);
+  --color-text-muted: #8BAF9E; /* Using Soft Sage for muted text */
+  --color-text-dim: #799486;   /* Improved contrast (was #5c7468) */
+  
+  /* UI Borders - Standardized thin lines */
+  --color-border: rgba(139, 175, 158, 0.1); 
+  --color-border-hover: rgba(139, 175, 158, 0.2);
+  --color-focus: var(--kores-accent);
+
+  /* Glassmorphism */
+  --glass-bg: rgba(30, 30, 28, 0.7);
+  --glass-border: rgba(139, 175, 158, 0.08);
+  --glass-blur: 12px;
+
+  /* Typography */
+  --font-heading: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --line-height-body: 1.6;
+
+  /* Layout & Spacing */
+  --radius: 4px; /* Minimalist sharper corners */
+  --radius-lg: 12px;
+  --transition: 300ms cubic-bezier(0.2, 0, 0, 1); /* Smoother momentum transition */
+
+  --sidebar-width: 240px;
+  --header-height: 64px;
+}

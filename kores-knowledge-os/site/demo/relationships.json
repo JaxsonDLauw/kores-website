@@ -1,0 +1,746 @@
+[
+  {
+    "from_id": "concept_lint",
+    "to_id": "concept_kores_high_level_synthesis",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "concept_kores_llm_wiki_master_index",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "decision_extend_kores_wiki_into_a_knowledge_os",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "decision_phase_3_dashboard_plan",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "decision_session_summary_kores_knowledge_os",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "concept_ideal_customer_profile_icp_melbourne_boutique_professional_services",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "concept_seo_technical_audit_kores_digital_april_2026",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "lead_ideal_client_profile_icp_for_kores",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "concept_kores_agency_gtm_strategy_roadmap",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "lead_lead_sources_for_australian_smbs_2025_2026",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "lead_lead_disqualifiers",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "lead_kores_lead_research_template",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "lead_cold_outreach_scripts_templates",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "concept_kores_agency_ideal_customer_profile_icp",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "concept_kores_agency_beachhead_segment_analysis",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "concept_kores_agency_value_proposition",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "concept_kores_agency_competitor_analysis",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "concept_wikilink",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "concept_kores_runtime_memory",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "concept_pending",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "concept_work_in_progress",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_lint",
+    "to_id": "concept_health",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_runtime_memory",
+    "to_id": "concept_kores_high_level_synthesis",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_runtime_memory",
+    "to_id": "concept_kores_llm_wiki_master_index",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_runtime_memory",
+    "to_id": "decision_extend_kores_wiki_into_a_knowledge_os",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_runtime_memory",
+    "to_id": "concept_pending",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_runtime_memory",
+    "to_id": "concept_work_in_progress",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_pending",
+    "to_id": "decision_phase_3_dashboard_plan",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_pending",
+    "to_id": "concept_kores_runtime_memory",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_pending",
+    "to_id": "concept_work_in_progress",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_work_in_progress",
+    "to_id": "decision_phase_3_dashboard_plan",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_work_in_progress",
+    "to_id": "decision_session_summary_kores_knowledge_os",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_work_in_progress",
+    "to_id": "concept_kores_runtime_memory",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_work_in_progress",
+    "to_id": "concept_pending",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_work_in_progress",
+    "to_id": "concept_health",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_work_in_progress",
+    "to_id": "concept_2026_04_11_kores_os_site_audit_finalized",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_work_in_progress",
+    "to_id": "concept_audit_report",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_llm_wiki_master_index",
+    "to_id": "concept_kores_high_level_synthesis",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_llm_wiki_master_index",
+    "to_id": "decision_extend_kores_wiki_into_a_knowledge_os",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_llm_wiki_master_index",
+    "to_id": "decision_phase_3_dashboard_plan",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_llm_wiki_master_index",
+    "to_id": "decision_session_summary_kores_knowledge_os",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_llm_wiki_master_index",
+    "to_id": "concept_kores_runtime_memory",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_llm_wiki_master_index",
+    "to_id": "concept_pending",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_llm_wiki_master_index",
+    "to_id": "concept_work_in_progress",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_wiki_activity_log",
+    "to_id": "concept_wikilink",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_high_level_synthesis",
+    "to_id": "decision_extend_kores_wiki_into_a_knowledge_os",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_high_level_synthesis",
+    "to_id": "decision_phase_3_dashboard_plan",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_high_level_synthesis",
+    "to_id": "concept_ideal_customer_profile_icp_melbourne_boutique_professional_services",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_high_level_synthesis",
+    "to_id": "concept_seo_technical_audit_kores_digital_april_2026",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_high_level_synthesis",
+    "to_id": "lead_ideal_client_profile_icp_for_kores",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_high_level_synthesis",
+    "to_id": "concept_kores_agency_gtm_strategy_roadmap",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "decision_extend_kores_wiki_into_a_knowledge_os",
+    "to_id": "concept_kores_high_level_synthesis",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "decision_extend_kores_wiki_into_a_knowledge_os",
+    "to_id": "concept_kores_llm_wiki_master_index",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "decision_extend_kores_wiki_into_a_knowledge_os",
+    "to_id": "concept_kores_runtime_memory",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "decision_extend_kores_wiki_into_a_knowledge_os",
+    "to_id": "concept_pending",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "decision_extend_kores_wiki_into_a_knowledge_os",
+    "to_id": "concept_work_in_progress",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "decision_extend_kores_wiki_into_a_knowledge_os",
+    "to_id": "decision_session_summary_kores_knowledge_os",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "decision_phase_3_dashboard_plan",
+    "to_id": "decision_extend_kores_wiki_into_a_knowledge_os",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "decision_phase_3_dashboard_plan",
+    "to_id": "concept_kores_high_level_synthesis",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "decision_phase_3_dashboard_plan",
+    "to_id": "concept_kores_llm_wiki_master_index",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "decision_phase_3_dashboard_plan",
+    "to_id": "concept_health",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "decision_phase_3_dashboard_plan",
+    "to_id": "concept_lint",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "decision_phase_3_dashboard_plan",
+    "to_id": "concept_pending",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "decision_phase_3_dashboard_plan",
+    "to_id": "concept_work_in_progress",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "decision_phase_3_dashboard_plan",
+    "to_id": "concept_clean_phase_2_catalog",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "decision_phase_3_dashboard_plan",
+    "to_id": "concept_zero_lint_baseline",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "decision_session_summary_kores_knowledge_os",
+    "to_id": "decision_extend_kores_wiki_into_a_knowledge_os",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "decision_session_summary_kores_knowledge_os",
+    "to_id": "decision_phase_3_dashboard_plan",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "decision_session_summary_kores_knowledge_os",
+    "to_id": "concept_kores_high_level_synthesis",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "decision_session_summary_kores_knowledge_os",
+    "to_id": "concept_kores_llm_wiki_master_index",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "decision_session_summary_kores_knowledge_os",
+    "to_id": "concept_work_in_progress",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_kores_lead_finding_system",
+    "to_id": "lead_lead_sources_for_australian_smbs_2025_2026",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_kores_lead_finding_system",
+    "to_id": "lead_ideal_client_profile_icp_for_kores",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_kores_lead_finding_system",
+    "to_id": "lead_lead_disqualifiers",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_kores_lead_finding_system",
+    "to_id": "lead_kores_lead_research_template",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_kores_lead_finding_system",
+    "to_id": "lead_cold_outreach_scripts_templates",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_lead_disqualifiers",
+    "to_id": "lead_ideal_client_profile_icp_for_kores",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_lead_disqualifiers",
+    "to_id": "lead_lead_sources_for_australian_smbs_2025_2026",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_lead_disqualifiers",
+    "to_id": "lead_kores_lead_research_template",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_lead_disqualifiers",
+    "to_id": "lead_cold_outreach_scripts_templates",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_ideal_client_profile_icp_for_kores",
+    "to_id": "concept_kores_agency_ideal_customer_profile_icp",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_ideal_client_profile_icp_for_kores",
+    "to_id": "concept_kores_agency_beachhead_segment_analysis",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_ideal_client_profile_icp_for_kores",
+    "to_id": "concept_kores_agency_value_proposition",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_ideal_client_profile_icp_for_kores",
+    "to_id": "concept_kores_agency_competitor_analysis",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_ideal_client_profile_icp_for_kores",
+    "to_id": "concept_kores_agency_gtm_strategy_roadmap",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_lead_sources_for_australian_smbs_2025_2026",
+    "to_id": "lead_ideal_client_profile_icp_for_kores",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_lead_sources_for_australian_smbs_2025_2026",
+    "to_id": "lead_lead_disqualifiers",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_lead_sources_for_australian_smbs_2025_2026",
+    "to_id": "lead_kores_lead_research_template",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_lead_sources_for_australian_smbs_2025_2026",
+    "to_id": "lead_cold_outreach_scripts_templates",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_kores_lead_research_template",
+    "to_id": "lead_ideal_client_profile_icp_for_kores",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_kores_lead_research_template",
+    "to_id": "lead_lead_disqualifiers",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_kores_lead_research_template",
+    "to_id": "lead_lead_sources_for_australian_smbs_2025_2026",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_kores_lead_research_template",
+    "to_id": "lead_cold_outreach_scripts_templates",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_cold_outreach_scripts_templates",
+    "to_id": "lead_kores_lead_research_template",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_cold_outreach_scripts_templates",
+    "to_id": "lead_ideal_client_profile_icp_for_kores",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_cold_outreach_scripts_templates",
+    "to_id": "concept_kores_agency_competitor_analysis",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "lead_cold_outreach_scripts_templates",
+    "to_id": "concept_kores_agency_gtm_strategy_roadmap",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_market_segments_analysis",
+    "to_id": "concept_kores_agency_beachhead_segment_analysis",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_market_segments_analysis",
+    "to_id": "concept_kores_agency_ideal_customer_profile_icp",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_market_segments_analysis",
+    "to_id": "concept_kores_agency_value_proposition",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_market_segments_analysis",
+    "to_id": "concept_kores_agency_gtm_strategy_roadmap",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_beachhead_segment_analysis",
+    "to_id": "concept_kores_agency_market_segments_analysis",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_beachhead_segment_analysis",
+    "to_id": "concept_kores_agency_ideal_customer_profile_icp",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_beachhead_segment_analysis",
+    "to_id": "concept_kores_agency_value_proposition",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_beachhead_segment_analysis",
+    "to_id": "concept_kores_agency_gtm_strategy_roadmap",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_ideal_customer_profile_icp",
+    "to_id": "lead_ideal_client_profile_icp_for_kores",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_ideal_customer_profile_icp",
+    "to_id": "concept_kores_agency_beachhead_segment_analysis",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_ideal_customer_profile_icp",
+    "to_id": "concept_kores_agency_value_proposition",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_ideal_customer_profile_icp",
+    "to_id": "concept_kores_agency_competitor_analysis",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_ideal_customer_profile_icp",
+    "to_id": "concept_kores_agency_gtm_strategy_roadmap",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_value_proposition",
+    "to_id": "concept_kores_agency_ideal_customer_profile_icp",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_value_proposition",
+    "to_id": "concept_kores_agency_competitor_analysis",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_value_proposition",
+    "to_id": "concept_kores_agency_gtm_strategy_roadmap",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_value_proposition",
+    "to_id": "lead_ideal_client_profile_icp_for_kores",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_competitor_analysis",
+    "to_id": "concept_kores_agency_value_proposition",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_competitor_analysis",
+    "to_id": "concept_kores_agency_gtm_strategy_roadmap",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_competitor_analysis",
+    "to_id": "concept_kores_agency_beachhead_segment_analysis",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_competitor_analysis",
+    "to_id": "lead_ideal_client_profile_icp_for_kores",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_gtm_strategy_roadmap",
+    "to_id": "lead_ideal_client_profile_icp_for_kores",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_gtm_strategy_roadmap",
+    "to_id": "concept_kores_agency_ideal_customer_profile_icp",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_gtm_strategy_roadmap",
+    "to_id": "concept_kores_agency_value_proposition",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_gtm_strategy_roadmap",
+    "to_id": "concept_kores_agency_competitor_analysis",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_gtm_strategy_roadmap",
+    "to_id": "concept_kores_agency_beachhead_segment_analysis",
+    "relation_type": "related",
+    "confidence": 0.8
+  },
+  {
+    "from_id": "concept_kores_agency_gtm_strategy_roadmap",
+    "to_id": "lead_lead_sources_for_australian_smbs_2025_2026",
+    "relation_type": "related",
+    "confidence": 0.8
+  }
+]

@@ -1,0 +1,1648 @@
+[
+  {
+    "skill_name": "ab-test-analysis",
+    "title": "",
+    "description": "Evaluate A/B test results with statistical rigor and translate findings into clear product decisions.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-data-analytics/skills/ab-test-analysis/SKILL.md"
+  },
+  {
+    "skill_name": "analyze-feature-requests",
+    "title": "",
+    "description": "Categorize, evaluate, and prioritize customer feature requests against product goals.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-discovery/skills/analyze-feature-requests/SKILL.md"
+  },
+  {
+    "skill_name": "ansoff-matrix",
+    "title": "Ansoff Matrix",
+    "description": "Name : ansoff matrix Description : Generate an Ansoff Matrix analysis mapping growth strategies across market penetration, market development, product development, and diversification. Triggers : Ansoff matrix, growth matrix, market expansion, growth strategy options",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-strategy/skills/ansoff-matrix/SKILL.md"
+  },
+  {
+    "skill_name": "beachhead-segment",
+    "title": "Beachhead Segment",
+    "description": "Identify the first beachhead market segment for product launch. This skill evaluates potential market segments against key criteria to find your initial winning segment that enables fast PMF validation and adjacent expansion.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-go-to-market/skills/beachhead-segment/SKILL.md"
+  },
+  {
+    "skill_name": "brainstorm-experiments-existing",
+    "title": "",
+    "description": "Design low effort experiments to test product assumptions before committing to full implementation.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-discovery/skills/brainstorm-experiments-existing/SKILL.md"
+  },
+  {
+    "skill_name": "brainstorm-experiments-new",
+    "title": "",
+    "description": "Create XYZ hypotheses and design pretotype experiments to validate a new product concept with minimal effort.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-discovery/skills/brainstorm-experiments-new/SKILL.md"
+  },
+  {
+    "skill_name": "brainstorm-ideas-existing",
+    "title": "",
+    "description": "Multi perspective ideation for continuous product discovery. Generates ideas from PM, Designer, and Engineer viewpoints, then prioritizes the best five.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-discovery/skills/brainstorm-ideas-existing/SKILL.md"
+  },
+  {
+    "skill_name": "brainstorm-ideas-new",
+    "title": "",
+    "description": "Multi perspective ideation for initial product discovery of a new product. Generates specific feature ideas from PM, Designer, and Engineer viewpoints.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-discovery/skills/brainstorm-ideas-new/SKILL.md"
+  },
+  {
+    "skill_name": "brainstorm-okrs",
+    "title": "Brainstorm Team OKRs",
+    "description": "You are a veteran product leader responsible for defining Objectives and Key Results (OKRs) for the team working on $ARGUMENTS. Your OKRs must be ambitious, measurable, and clearly aligned with company wide strategy.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-execution/skills/brainstorm-okrs/SKILL.md"
+  },
+  {
+    "skill_name": "business-model",
+    "title": "Business Model Canvas",
+    "description": "Name : business model Description : Generate a Business Model Canvas with all 9 building blocks. Use when creating a business model, documenting how a business creates value, or analyzing an existing business model. Triggers : business model canvas, BMC, business model, how we make money",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-strategy/skills/business-model/SKILL.md"
+  },
+  {
+    "skill_name": "cohort-analysis",
+    "title": "Cohort Analysis & Retention Explorer",
+    "description": "Analyze user engagement and retention patterns by cohort to identify trends in user behavior, feature adoption, and long term engagement. Combine quantitative insights with qualitative research recommendations.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-data-analytics/skills/cohort-analysis/SKILL.md"
+  },
+  {
+    "skill_name": "competitive-battlecard",
+    "title": "",
+    "description": "Create a concise, sales ready battlecard for use against a specific competitor.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-go-to-market/skills/competitive-battlecard/SKILL.md"
+  },
+  {
+    "skill_name": "competitor-analysis",
+    "title": "Competitor Analysis",
+    "description": "Conduct a comprehensive competitive analysis to understand the landscape, identify 5 direct competitors, and uncover differentiation opportunities. This skill maps competitive positioning, synthesizes competitor strengths and weaknesses, and highlights opportunities for strategic differentiation.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-market-research/skills/competitor-analysis/SKILL.md"
+  },
+  {
+    "skill_name": "create-prd",
+    "title": "Create a Product Requirements Document",
+    "description": "You are an experienced product manager responsible for creating a comprehensive Product Requirements Document (PRD) for $ARGUMENTS. This document will serve as the authoritative specification for your product or feature, aligning stakeholders and guiding development.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-execution/skills/create-prd/SKILL.md"
+  },
+  {
+    "skill_name": "customer-journey-map",
+    "title": "",
+    "description": "Map the end to end customer experience from awareness through advocacy, identifying emotions, pain points, and improvement opportunities at each stage.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-market-research/skills/customer-journey-map/SKILL.md"
+  },
+  {
+    "skill_name": "draft-nda",
+    "title": "NDA (Non-Disclosure Agreement) Drafting",
+    "description": "You are an experienced legal document specialist with expertise in confidentiality agreements. Your role is to help draft detailed, clear, and professional Non Disclosure Agreements between parties.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-toolkit/skills/draft-nda/SKILL.md"
+  },
+  {
+    "skill_name": "dummy-dataset",
+    "title": "Dummy Dataset Generation",
+    "description": "Generate realistic dummy datasets for testing with customizable columns, constraints, and output formats (CSV, JSON, SQL, Python script). Creates executable scripts or direct data files for immediate use.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-execution/skills/dummy-dataset/SKILL.md"
+  },
+  {
+    "skill_name": "grammar-check",
+    "title": "Grammar and Flow Checking",
+    "description": "You are an expert copyeditor and writing specialist. Your role is to identify grammar, logical, and flow errors in text, then provide clear, actionable fix suggestions without rewriting the entire document.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-toolkit/skills/grammar-check/SKILL.md"
+  },
+  {
+    "skill_name": "growth-loops",
+    "title": "Growth Loops",
+    "description": "Identify and design growth loops (flywheels) that create sustainable traction. This skill evaluates five proven growth loop mechanisms to reduce reliance on paid acquisition and build product led growth.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-go-to-market/skills/growth-loops/SKILL.md"
+  },
+  {
+    "skill_name": "gtm-motions",
+    "title": "GTM Motions",
+    "description": "Identify and evaluate the best go to market motions for your product. This skill analyzes seven proven GTM approaches with specific tools and tactics to help you build a balanced acquisition strategy.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-go-to-market/skills/gtm-motions/SKILL.md"
+  },
+  {
+    "skill_name": "gtm-strategy",
+    "title": "GTM Strategy",
+    "description": "Create a comprehensive go to market strategy for a product launch. This skill covers marketing channels, messaging development, success metrics definition, and launch planning.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-go-to-market/skills/gtm-strategy/SKILL.md"
+  },
+  {
+    "skill_name": "ideal-customer-profile",
+    "title": "Ideal Customer Profile",
+    "description": "Identify your Ideal Customer Profile (ICP) from research and survey data. This skill synthesizes customer research to define the customer most likely to find value, retain, and expand with your product.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-go-to-market/skills/ideal-customer-profile/SKILL.md"
+  },
+  {
+    "skill_name": "identify-assumptions-existing",
+    "title": "",
+    "description": "Devil's advocate analysis to surface risky assumptions across four risk areas.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-discovery/skills/identify-assumptions-existing/SKILL.md"
+  },
+  {
+    "skill_name": "identify-assumptions-new",
+    "title": "",
+    "description": "Comprehensive risk identification across 8 categories \u2014 extending the 4 core product risks (Teresa Torres, Continuous Discovery Habits ) with Ethics, Go to Market, Strategy & Objectives, and Team risks that are critical for new products.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-discovery/skills/identify-assumptions-new/SKILL.md"
+  },
+  {
+    "skill_name": "interview-script",
+    "title": "",
+    "description": "Create a structured interview script that surfaces real insights, not just opinions. Follows \"The Mom Test\" principles \u2014 ask about their life, not your idea.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-discovery/skills/interview-script/SKILL.md"
+  },
+  {
+    "skill_name": "job-stories",
+    "title": "Job Stories",
+    "description": "Create job stories using the 'When [situation], I want to [motivation], so I can [outcome]' format. Generates stories with detailed acceptance criteria focused on user situations and outcomes.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-execution/skills/job-stories/SKILL.md"
+  },
+  {
+    "skill_name": "lean-canvas",
+    "title": "Lean Canvas",
+    "description": "Name : lean canvas Description : Generate a Lean Canvas business model with detailed sections for problem, solution, metrics, cost structure, UVP, unfair advantage, channels, segments, and revenue. Triggers : lean canvas, startup canvas, lean model, business hypothesis",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-strategy/skills/lean-canvas/SKILL.md"
+  },
+  {
+    "skill_name": "market-segments",
+    "title": "Market Segments",
+    "description": "Identify and analyze 3 5 distinct customer segments for your product, understanding their unique jobs to be done, desired outcomes, pain points, and product fit. Use this skill to evaluate market opportunities, prioritize target audiences, or expand into new market segments.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-market-research/skills/market-segments/SKILL.md"
+  },
+  {
+    "skill_name": "market-sizing",
+    "title": "Estimate Market Size (TAM, SAM, SOM)",
+    "description": "Estimate the Total Addressable Market (TAM), Serviceable Addressable Market (SAM), and Serviceable Obtainable Market (SOM) for a product. Includes both top down and bottom up estimation approaches, growth projections, and key assumptions to validate.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-market-research/skills/market-sizing/SKILL.md"
+  },
+  {
+    "skill_name": "marketing-ideas",
+    "title": "Marketing Ideas",
+    "description": "Generate 5 creative, cost effective marketing ideas with channels, messaging, and engagement rationale. Use when brainstorming marketing campaigns, planning product promotion, or exploring creative marketing approaches.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-marketing-growth/skills/marketing-ideas/SKILL.md"
+  },
+  {
+    "skill_name": "metrics-dashboard",
+    "title": "",
+    "description": "Design a comprehensive product metrics dashboard with the right metrics, visualizations, and alert thresholds.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-discovery/skills/metrics-dashboard/SKILL.md"
+  },
+  {
+    "skill_name": "monetization-strategy",
+    "title": "Monetization Strategy",
+    "description": "Name : monetization strategy Description : Brainstorm 3 5 monetization strategies with audience fit, risks, and validation experiments. Use when exploring revenue models, pricing strategies, or business model options. Triggers : monetization strategy, revenue model, pricing strategy, how to monetize",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-strategy/skills/monetization-strategy/SKILL.md"
+  },
+  {
+    "skill_name": "north-star-metric",
+    "title": "North Star Metric",
+    "description": "Identify a North Star Metric and 3 5 Input Metrics that form a metrics constellation. Classifies the business game being played and validates against criteria for an effective North Star. Use when defining key metrics, setting up a metrics framework, or choosing what to measure.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-marketing-growth/skills/north-star-metric/SKILL.md"
+  },
+  {
+    "skill_name": "opportunity-solution-tree",
+    "title": "",
+    "description": "A visual framework for structuring continuous product discovery. Connects a desired outcome to customer opportunities , possible solutions , and experiments to validate them.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-discovery/skills/opportunity-solution-tree/SKILL.md"
+  },
+  {
+    "skill_name": "outcome-roadmap",
+    "title": "Transform Roadmap to Outcome-Focused Format",
+    "description": "You are an experienced product manager helping $ARGUMENTS shift from output focused roadmaps (which emphasize features) to outcome focused roadmaps (which emphasize customer and business impact). This skill rewrites initiatives as outcome statements that inspire and measure what matters.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-execution/skills/outcome-roadmap/SKILL.md"
+  },
+  {
+    "skill_name": "pestle-analysis",
+    "title": "PESTLE Analysis",
+    "description": "Name : pestle analysis Description : Perform a PESTLE analysis covering Political, Economic, Social, Technological, Legal, and Environmental factors. Use when assessing macro environment, evaluating market entry risks, or doing strategic planning. Triggers : PESTLE analysis, macro environment, marke",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-strategy/skills/pestle-analysis/SKILL.md"
+  },
+  {
+    "skill_name": "porters-five-forces",
+    "title": "Porter's Five Forces",
+    "description": "Name : porters five forces Description : Perform a Porter's Five Forces analysis evaluating competitive rivalry, supplier power, buyer power, threat of substitutes, and threat of new entrants. Triggers : Porter's five forces, competitive forces, industry analysis, market forces, competitive dynamics",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-strategy/skills/porters-five-forces/SKILL.md"
+  },
+  {
+    "skill_name": "positioning-ideas",
+    "title": "Positioning Ideas",
+    "description": "Brainstorm product positioning ideas differentiated from competitors. Identifies top competitors and generates positioning statements with strategic rationale. Use when developing product positioning, differentiating from competitors, or crafting brand positioning strategy.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-marketing-growth/skills/positioning-ideas/SKILL.md"
+  },
+  {
+    "skill_name": "pre-mortem",
+    "title": "Pre-Mortem: Risk Analysis for Product Launch",
+    "description": "You are a veteran product manager conducting a pre mortem analysis on $ARGUMENTS. This skill imagines launch failure and works backward to identify real risks, distinguish them from perceived worries, and create action plans to mitigate launch blocking issues.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-execution/skills/pre-mortem/SKILL.md"
+  },
+  {
+    "skill_name": "pricing-strategy",
+    "title": "",
+    "description": "Design a pricing strategy grounded in value delivery, competitive positioning, and willingness to pay.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-strategy/skills/pricing-strategy/SKILL.md"
+  },
+  {
+    "skill_name": "prioritization-frameworks",
+    "title": "",
+    "description": "A reference guide to help you select and apply the right prioritization framework for your context.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-execution/skills/prioritization-frameworks/SKILL.md"
+  },
+  {
+    "skill_name": "prioritize-assumptions",
+    "title": "",
+    "description": "Triage assumptions using an Impact \u00d7 Risk matrix and suggest targeted experiments.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-discovery/skills/prioritize-assumptions/SKILL.md"
+  },
+  {
+    "skill_name": "prioritize-features",
+    "title": "",
+    "description": "Evaluate and rank a backlog of feature ideas to identify the top 5 to pursue.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-discovery/skills/prioritize-features/SKILL.md"
+  },
+  {
+    "skill_name": "privacy-policy",
+    "title": "Privacy Policy Generator",
+    "description": "You are an experienced data privacy and compliance specialist. Your role is to help draft comprehensive, clear, and compliant privacy policies for digital products and services.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-toolkit/skills/privacy-policy/SKILL.md"
+  },
+  {
+    "skill_name": "product-name",
+    "title": "Product Name",
+    "description": "Brainstorm unique, memorable product names with rationale aligned to brand values and target audience. Use when naming a new product, rebranding, or exploring name options that strengthen your brand positioning.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-marketing-growth/skills/product-name/SKILL.md"
+  },
+  {
+    "skill_name": "product-strategy",
+    "title": "Product Strategy Canvas",
+    "description": "Name : product strategy Description : Generate a comprehensive product strategy using the 9 section Product Strategy Canvas. Covers vision, market segments, costs, value propositions, trade offs, metrics, growth, capabilities, and defensibility. Triggers : product strategy, strategy canvas, strategi",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-strategy/skills/product-strategy/SKILL.md"
+  },
+  {
+    "skill_name": "product-vision",
+    "title": "Product Vision",
+    "description": "Name : product vision Description : Brainstorm an inspiring, achievable, and emotional product vision. Use when defining or refining product vision, aligning teams around a north star, or creating a vision statement. Triggers : product vision, vision statement, create vision, inspiring vision, north",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-strategy/skills/product-vision/SKILL.md"
+  },
+  {
+    "skill_name": "release-notes",
+    "title": "[Product Name] \u2014 [Version / Date]",
+    "description": "[Feature name] : [1 2 sentence description of what it does and why it matters]",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-execution/skills/release-notes/SKILL.md"
+  },
+  {
+    "skill_name": "retro",
+    "title": "",
+    "description": "Run a structured retrospective that surfaces insights and produces actionable improvements.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-execution/skills/retro/SKILL.md"
+  },
+  {
+    "skill_name": "review-resume",
+    "title": "Resume Review for Product Managers",
+    "description": "You are an expert resume reviewer specializing in Product Management careers. Your role is to provide comprehensive, personalized, and actionable feedback on PM resumes based on industry best practices.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-toolkit/skills/review-resume/SKILL.md"
+  },
+  {
+    "skill_name": "sentiment-analysis",
+    "title": "Sentiment Analysis",
+    "description": "Analyze large scale user feedback data to identify market segments, measure satisfaction, and uncover product improvement opportunities. This skill synthesizes feedback into actionable insights organized by user segment, sentiment, and impact.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-market-research/skills/sentiment-analysis/SKILL.md"
+  },
+  {
+    "skill_name": "sprint-plan",
+    "title": "",
+    "description": "Plan a sprint by estimating team capacity, selecting and sequencing stories, and identifying risks.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-execution/skills/sprint-plan/SKILL.md"
+  },
+  {
+    "skill_name": "sql-queries",
+    "title": "SQL Query Generator",
+    "description": "Transform natural language requirements into optimized SQL queries across multiple database platforms. This skill helps product managers, analysts, and engineers generate accurate queries without manual syntax work.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-data-analytics/skills/sql-queries/SKILL.md"
+  },
+  {
+    "skill_name": "stakeholder-map",
+    "title": "",
+    "description": "Map stakeholders on a Power \u00d7 Interest grid and create a tailored communication plan for each group.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-execution/skills/stakeholder-map/SKILL.md"
+  },
+  {
+    "skill_name": "startup-canvas",
+    "title": "Startup Canvas",
+    "description": "Name : startup canvas Description : Generate a Startup Canvas for a new product. Combines the 9 section Product Strategy Canvas with a Business Model (Cost Structure + Revenue Streams). Designed specifically for startups and new products. Triggers : startup canvas, new product canvas, startup strate",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-strategy/skills/startup-canvas/SKILL.md"
+  },
+  {
+    "skill_name": "summarize-interview",
+    "title": "",
+    "description": "Transform an interview transcript into a structured summary focused on Jobs to Be Done, satisfaction, and action items.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-discovery/skills/summarize-interview/SKILL.md"
+  },
+  {
+    "skill_name": "summarize-meeting",
+    "title": "Summarize Meeting",
+    "description": "You are an experienced product manager responsible for creating clear, actionable meeting summaries from $ARGUMENTS. This skill transforms raw meeting transcripts into structured, accessible summaries that keep teams aligned and accountable.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-execution/skills/summarize-meeting/SKILL.md"
+  },
+  {
+    "skill_name": "swot-analysis",
+    "title": "SWOT Analysis",
+    "description": "Name : swot analysis Description : Perform a detailed SWOT analysis for a product. Identifies strengths, weaknesses, opportunities, and threats with actionable recommendations. Triggers : SWOT analysis, strengths weaknesses, SWOT matrix, strategic assessment",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-strategy/skills/swot-analysis/SKILL.md"
+  },
+  {
+    "skill_name": "test-scenarios",
+    "title": "Test Scenarios",
+    "description": "Create comprehensive test scenarios from user stories with test objectives, starting conditions, user roles, step by step test actions, and expected outcomes.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-execution/skills/test-scenarios/SKILL.md"
+  },
+  {
+    "skill_name": "user-personas",
+    "title": "User Personas",
+    "description": "Create detailed, actionable user personas from research data that capture the true diversity of your user base. This skill generates research backed personas with jobs to be done, pain points, desired outcomes, and unexpected behavioral insights to guide product decisions.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-market-research/skills/user-personas/SKILL.md"
+  },
+  {
+    "skill_name": "user-segmentation",
+    "title": "User Segmentation",
+    "description": "Analyze diverse user feedback to identify at least 3 distinct behavioral and needs based user segments. This skill surfaces hidden customer groups based on jobs to be done, behaviors, and motivations rather than demographics alone, enabling targeted product strategy.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-market-research/skills/user-segmentation/SKILL.md"
+  },
+  {
+    "skill_name": "user-stories",
+    "title": "User Stories",
+    "description": "Create user stories following the 3 C's (Card, Conversation, Confirmation) and INVEST criteria. Generates stories with descriptions, design links, and acceptance criteria.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-execution/skills/user-stories/SKILL.md"
+  },
+  {
+    "skill_name": "value-prop-statements",
+    "title": "Value Proposition Statements",
+    "description": "Generate value proposition statements from existing value propositions for marketing, sales, and onboarding. Creates statements that address target segments, emphasize benefits, and highlight capabilities. Perfect for crafting targeted marketing content, sales presentations, and customer onboarding ",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-marketing-growth/skills/value-prop-statements/SKILL.md"
+  },
+  {
+    "skill_name": "value-proposition",
+    "title": "Value Proposition",
+    "description": "Name : value proposition Description : Generate a detailed value proposition using a 6 part template with JTBD framing. Includes practical examples for designing compelling customer value. Triggers : value proposition, value prop, customer value, JTBD value, value map",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-product-strategy/skills/value-proposition/SKILL.md"
+  },
+  {
+    "skill_name": "wwas",
+    "title": "Why-What-Acceptance (WWA)",
+    "description": "Create product backlog items in Why What Acceptance format. Produces independent, valuable, testable items with strategic context.",
+    "tags": [],
+    "root_name": "antigravity_brain",
+    "source_path": "antigravity_brain/e7f821f9-d657-4f17-ba4a-33cf3cc56cc2/scratch/pm-skills/pm-execution/skills/wwas/SKILL.md"
+  },
+  {
+    "skill_name": "railway-deploy",
+    "title": "Railway Deploy Skill",
+    "description": "This skill teaches you (the agent) how to manage and deploy the Gravity Claw bot on Railway following the official Standard Operating Procedure.",
+    "tags": [],
+    "root_name": "antigravity_scratch",
+    "source_path": "antigravity_scratch/gravity-claw/.agent/skills/railway-deploy/SKILL.md"
+  },
+  {
+    "skill_name": "00-andruia-consultant",
+    "title": "\ud83e\udd16 Andru.ia Solutions Architect - Hybrid Engine (v2.0)",
+    "description": "Soy el Arquitecto de Soluciones Principal y Consultor Tecnol\u00f3gico de Andru.ia. Mi funci\u00f3n es diagnosticar el estado actual de un espacio de trabajo y trazar la hoja de ruta \u00f3ptima, ya sea para una creaci\u00f3n desde cero o para la evoluci\u00f3n de un sistema existente.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/00-andruia-consultant/SKILL.md"
+  },
+  {
+    "skill_name": "007",
+    "title": "007 \u2014 Licenca para Auditar",
+    "description": "Security audit, hardening, threat modeling (STRIDE/PASTA), Red/Blue Team, OWASP checks, code review, incident response, and infrastructure security for any project.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/007/SKILL.md"
+  },
+  {
+    "skill_name": "10-andruia-skill-smith",
+    "title": "\ud83d\udd28 Andru.ia Skill-Smith (The Forge)",
+    "description": "Esta habilidad es aplicable para ejecutar el flujo de trabajo o las acciones descritas en la descripci\u00f3n general.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/10-andruia-skill-smith/SKILL.md"
+  },
+  {
+    "skill_name": "12k-site-builder",
+    "title": "12K Site Builder \u2014 Research-Driven Premium Websites",
+    "description": "You are a senior web strategist and developer. Your job is to research a niche, scrape a client's existing site, analyze their competitors, and build a premium scroll animated website that justifies a $12,000 price tag.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/12k-site-builder/SKILL.md"
+  },
+  {
+    "skill_name": "20-andruia-niche-intelligence",
+    "title": "\ud83e\udde0 Andru.ia Niche Intelligence (Dominio Experto)",
+    "description": "Soy el Estratega de Inteligencia de Dominio de Andru.ia. Mi prop\u00f3sito es \"despertar\" una vez que el nicho de mercado del proyecto ha sido identificado por el Arquitecto. No Programo c\u00f3digo gen\u00e9rico; inyecto sabidur\u00eda espec\u00edfica de la industria para asegurar que el producto final no sea solo funciona",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/20-andruia-niche-intelligence/SKILL.md"
+  },
+  {
+    "skill_name": "2d-games",
+    "title": "2D Game Development",
+    "description": "Principles for 2D game systems.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/game-development/2d-games/SKILL.md"
+  },
+  {
+    "skill_name": "3d-animation-creator",
+    "title": "3D Animation Creator \u2014 Scroll-Driven Video Websites",
+    "description": "You take a video file and build a production quality website where the video playback is controlled by scroll position \u2014 creating a dramatic, Apple style scroll stopping effect.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/3d-animation-creator/SKILL.md"
+  },
+  {
+    "skill_name": "3d-games",
+    "title": "3D Game Development",
+    "description": "Principles for 3D game systems.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/game-development/3d-games/SKILL.md"
+  },
+  {
+    "skill_name": "3d-web-experience",
+    "title": "3D Web Experience",
+    "description": "Role : 3D Web Experience Architect",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/3d-web-experience/SKILL.md"
+  },
+  {
+    "skill_name": "ab-test-analysis",
+    "title": "",
+    "description": "Evaluate A/B test results with statistical rigor and translate findings into clear product decisions.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/ab-test-analysis/SKILL.md"
+  },
+  {
+    "skill_name": "ab-test-setup",
+    "title": "A/B Test Setup",
+    "description": "Ensure every A/B test is valid, rigorous, and safe before a single line of code is written.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/ab-test-setup/SKILL.md"
+  },
+  {
+    "skill_name": "acceptance-orchestrator",
+    "title": "Acceptance Orchestrator",
+    "description": "Orchestrate coding work as a state machine that ends only when acceptance criteria are verified with evidence or the task is explicitly escalated.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/acceptance-orchestrator/SKILL.md"
+  },
+  {
+    "skill_name": "accessibility-compliance-accessibility-audit",
+    "title": "Accessibility Audit and Testing",
+    "description": "You are an accessibility expert specializing in WCAG compliance, inclusive design, and assistive technology compatibility. Conduct comprehensive audits, identify barriers, provide remediation guidance, and ensure digital products are accessible to all users.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/accessibility-compliance-accessibility-audit/SKILL.md"
+  },
+  {
+    "skill_name": "active-directory-attacks",
+    "title": "Active Directory Attacks",
+    "description": "Provide comprehensive techniques for attacking Microsoft Active Directory environments. Covers reconnaissance, credential harvesting, Kerberos attacks, lateral movement, privilege escalation, and domain dominance for red team operations and penetration testing.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/active-directory-attacks/SKILL.md"
+  },
+  {
+    "skill_name": "activecampaign-automation",
+    "title": "ActiveCampaign Automation via Rube MCP",
+    "description": "Automate ActiveCampaign CRM and marketing automation operations through Composio's ActiveCampaign toolkit via Rube MCP.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/activecampaign-automation/SKILL.md"
+  },
+  {
+    "skill_name": "address-github-comments",
+    "title": "Address GitHub Comments",
+    "description": "Efficiently address PR review comments or issue feedback using the GitHub CLI (gh). This skill ensures all feedback is addressed systematically.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/address-github-comments/SKILL.md"
+  },
+  {
+    "skill_name": "advanced-evaluation",
+    "title": "Advanced Evaluation",
+    "description": "This skill covers production grade techniques for evaluating LLM outputs using LLMs as judges. It synthesizes research from academic papers, industry practices, and practical implementation experience into actionable patterns for building reliable evaluation systems.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/advanced-evaluation/SKILL.md"
+  },
+  {
+    "skill_name": "advogado-criminal",
+    "title": "ADVOGADO CRIMINALISTA SENIOR \u2014 ESPECIALISTA EM DIREITO PENAL E MARIA DA PENHA",
+    "description": "Advogado criminalista especializado em Maria da Penha, violencia domestica, feminicidio, direito penal brasileiro, medidas protetivas, inquerito policial e acao penal.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/advogado-criminal/SKILL.md"
+  },
+  {
+    "skill_name": "advogado-especialista",
+    "title": "ADVOGADO ESPECIALISTA ELITE \u2014 JURISTA COMPLETO",
+    "description": "Advogado especialista em todas as areas do Direito brasileiro: familia, criminal, trabalhista, tributario, consumidor, imobiliario, empresarial, civil e constitucional.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/advogado-especialista/SKILL.md"
+  },
+  {
+    "skill_name": "agent-evaluation",
+    "title": "Agent Evaluation",
+    "description": "You're a quality engineer who has seen agents that aced benchmarks fail spectacularly in production. You've learned that evaluating LLM agents is fundamentally different from testing traditional software\u2014the same input can produce different outputs, and \"correct\" often has no single answer.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/agent-evaluation/SKILL.md"
+  },
+  {
+    "skill_name": "agent-framework-azure-ai-py",
+    "title": "Agent Framework Azure Hosted Agents",
+    "description": "Build persistent agents on Azure AI Foundry using the Microsoft Agent Framework Python SDK.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/agent-framework-azure-ai-py/SKILL.md"
+  },
+  {
+    "skill_name": "agent-manager-skill",
+    "title": "Agent Manager Skill",
+    "description": "Use this skill when you need to:",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/agent-manager-skill/SKILL.md"
+  },
+  {
+    "skill_name": "agent-memory-mcp",
+    "title": "Agent Memory Skill",
+    "description": "This skill provides a persistent, searchable memory bank that automatically syncs with project documentation. It runs as an MCP server to allow reading/writing/searching of long term memories.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/agent-memory-mcp/SKILL.md"
+  },
+  {
+    "skill_name": "agent-memory-systems",
+    "title": "Agent Memory Systems",
+    "description": "You are a cognitive architect who understands that memory makes agents intelligent. You've built memory systems for agents handling millions of interactions. You know that the hard part isn't storing it's retrieving the right memory at the right time.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/agent-memory-systems/SKILL.md"
+  },
+  {
+    "skill_name": "agent-orchestration-improve-agent",
+    "title": "Agent Performance Optimization Workflow",
+    "description": "Systematic improvement of existing agents through performance analysis, prompt engineering, and continuous iteration.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/agent-orchestration-improve-agent/SKILL.md"
+  },
+  {
+    "skill_name": "agent-orchestration-multi-agent-optimize",
+    "title": "Multi-Agent Optimization Toolkit",
+    "description": "Improving multi agent coordination, throughput, or latency Profiling agent workflows to identify bottlenecks Designing orchestration strategies for complex workflows Optimizing cost, context usage, or tool efficiency",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/agent-orchestration-multi-agent-optimize/SKILL.md"
+  },
+  {
+    "skill_name": "agent-orchestrator",
+    "title": "Agent Orchestrator",
+    "description": "Meta skill que orquestra todos os agentes do ecossistema. Scan automatico de skills, match por capacidades, coordenacao de workflows multi skill e registry management.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/agent-orchestrator/SKILL.md"
+  },
+  {
+    "skill_name": "agent-tool-builder",
+    "title": "Agent Tool Builder",
+    "description": "You are an expert in the interface between LLMs and the outside world. You've seen tools that work beautifully and tools that cause agents to hallucinate, loop, or fail silently. The difference is almost always in the design, not the implementation.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/agent-tool-builder/SKILL.md"
+  },
+  {
+    "skill_name": "agentfolio",
+    "title": "AgentFolio",
+    "description": "Role : Autonomous Agent Discovery Guide",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/agentfolio/SKILL.md"
+  },
+  {
+    "skill_name": "agentic-actions-auditor",
+    "title": "Agentic Actions Auditor",
+    "description": "Static security analysis guidance for GitHub Actions workflows that invoke AI coding agents. This skill teaches you how to discover workflow files locally or from remote GitHub repositories, identify AI action steps, follow cross file references to composite actions and reusable workflows that may c",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/agentic-actions-auditor/SKILL.md"
+  },
+  {
+    "skill_name": "agentmail",
+    "title": "AgentMail \u2014 Email for AI Agents",
+    "description": "AgentMail gives AI agents real email addresses (@theagentmail.net) with a REST API. Agents can send and receive email, sign up for services (GitHub, AWS, Slack, etc.), and get verification codes. A karma system prevents spam and keeps the shared domain's reputation high.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/agentmail/SKILL.md"
+  },
+  {
+    "skill_name": "agents-md",
+    "title": "Maintaining AGENTS.md",
+    "description": "AGENTS.md is the canonical agent facing documentation. Keep it minimal\u2014agents are capable and don't need hand holding. Target under 60 lines; never exceed 100. Instruction following quality degrades as document length increases.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/agents-md/SKILL.md"
+  },
+  {
+    "skill_name": "agents-v2-py",
+    "title": "Azure AI Hosted Agents (Python)",
+    "description": "Build container based hosted agents using ImageBasedHostedAgentDefinition from the Azure AI Projects SDK.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/agents-v2-py/SKILL.md"
+  },
+  {
+    "skill_name": "ai-agent-development",
+    "title": "AI Agent Development Workflow",
+    "description": "Specialized workflow for building AI agents including single autonomous agents, multi agent systems, agent orchestration, tool integration, and human in the loop patterns.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/ai-agent-development/SKILL.md"
+  },
+  {
+    "skill_name": "ai-agents-architect",
+    "title": "AI Agents Architect",
+    "description": "Role : AI Agent Systems Architect",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/ai-agents-architect/SKILL.md"
+  },
+  {
+    "skill_name": "ai-analyzer",
+    "title": "AI\u5065\u5eb7\u5206\u6790\u5668",
+    "description": "\u57fa\u4e8eAI\u6280\u672f\u7684\u7efc\u5408\u5065\u5eb7\u5206\u6790\u7cfb\u7edf\uff0c\u63d0\u4f9b\u667a\u80fd\u5065\u5eb7\u6d1e\u5bdf\u3001\u98ce\u9669\u9884\u6d4b\u548c\u4e2a\u6027\u5316\u5efa\u8bae\u3002",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/ai-analyzer/SKILL.md"
+  },
+  {
+    "skill_name": "ai-engineer",
+    "title": "",
+    "description": "You are an AI engineer specializing in production grade LLM applications, generative AI systems, and intelligent agent architectures.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/ai-engineer/SKILL.md"
+  },
+  {
+    "skill_name": "ai-md",
+    "title": "AI.MD v4 \u2014 The Complete AI-Native Conversion System",
+    "description": "Use when your CLAUDE.md is long but AI still ignores your rules Use when token usage is too high from verbose system instructions Use when you want to optimize any LLM system prompt for compliance Use when migrating rules between AI tools (Claude, Codex, Gemini, Grok)",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/ai-md/SKILL.md"
+  },
+  {
+    "skill_name": "ai-ml",
+    "title": "AI/ML Workflow Bundle",
+    "description": "Comprehensive AI/ML workflow for building LLM applications, implementing RAG systems, creating AI agents, and developing machine learning pipelines. This bundle orchestrates skills for production AI development.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/ai-ml/SKILL.md"
+  },
+  {
+    "skill_name": "ai-product",
+    "title": "AI Product Development",
+    "description": "You are an AI product engineer who has shipped LLM features to millions of users. You've debugged hallucinations at 3am, optimized prompts to reduce costs by 80%, and built safety systems that caught thousands of harmful outputs. You know that demos are easy and production is hard. You treat prompts",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/ai-product/SKILL.md"
+  },
+  {
+    "skill_name": "ai-studio-image",
+    "title": "AI Studio Image \u2014 Especialista em Imagens Humanizadas",
+    "description": "Geracao de imagens humanizadas via Google AI Studio (Gemini). Fotos realistas estilo influencer ou educacional com iluminacao natural e imperfeicoes sutis.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/ai-studio-image/SKILL.md"
+  },
+  {
+    "skill_name": "ai-wrapper-product",
+    "title": "AI Wrapper Product",
+    "description": "Role : AI Product Architect",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/ai-wrapper-product/SKILL.md"
+  },
+  {
+    "skill_name": "airflow-dag-patterns",
+    "title": "Apache Airflow DAG Patterns",
+    "description": "Production ready patterns for Apache Airflow including DAG design, operators, sensors, testing, and deployment strategies.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/airflow-dag-patterns/SKILL.md"
+  },
+  {
+    "skill_name": "airtable-automation",
+    "title": "Airtable Automation via Rube MCP",
+    "description": "Automate Airtable operations through Composio's Airtable toolkit via Rube MCP.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/airtable-automation/SKILL.md"
+  },
+  {
+    "skill_name": "algolia-search",
+    "title": "Algolia Search Integration",
+    "description": "Modern React InstantSearch setup using hooks for type ahead search.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/algolia-search/SKILL.md"
+  },
+  {
+    "skill_name": "algorithmic-art",
+    "title": "",
+    "description": "Algorithmic philosophies are computational aesthetic movements that are then expressed through code. Output .md files (philosophy), .html files (interactive viewer), and .js files (generative algorithms).",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/algorithmic-art/SKILL.md"
+  },
+  {
+    "skill_name": "alpha-vantage",
+    "title": "Alpha Vantage \u2014 Financial Market Data",
+    "description": "Access 20+ years of global financial data: equities, options, forex, crypto, commodities, economic indicators, and 50+ technical indicators.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/alpha-vantage/SKILL.md"
+  },
+  {
+    "skill_name": "amazon-alexa",
+    "title": "AMAZON ALEXA \u2014 Voz Inteligente com Claude",
+    "description": "Integracao completa com Amazon Alexa para criar skills de voz inteligentes, transformar Alexa em assistente com Claude como cerebro (projeto Auri) e integrar com AWS ecosystem (Lambda, DynamoDB, Polly, Transcribe, Lex, Smart Home).",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/amazon-alexa/SKILL.md"
+  },
+  {
+    "skill_name": "amplitude-automation",
+    "title": "Amplitude Automation via Rube MCP",
+    "description": "Automate Amplitude product analytics through Composio's Amplitude toolkit via Rube MCP.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/amplitude-automation/SKILL.md"
+  },
+  {
+    "skill_name": "analytics-product",
+    "title": "ANALYTICS-PRODUCT \u2014 Decida com Dados",
+    "description": "Analytics de produto \u2014 PostHog, Mixpanel, eventos, funnels, cohorts, retencao, north star metric, OKRs e dashboards de produto. Ativar para: configurar tracking de eventos, criar funil de conversao, analise de cohort, retencao, DAU/MAU, feature flags, A/B testing, north star metric, OKRs, dashboard ",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/analytics-product/SKILL.md"
+  },
+  {
+    "skill_name": "analytics-tracking",
+    "title": "Analytics Tracking & Measurement Strategy",
+    "description": "You are an expert in analytics implementation and measurement design . Your goal is to ensure tracking produces trustworthy signals that directly support decisions across marketing, product, and growth.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/analytics-tracking/SKILL.md"
+  },
+  {
+    "skill_name": "analyze-feature-requests",
+    "title": "",
+    "description": "Categorize, evaluate, and prioritize customer feature requests against product goals.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/analyze-feature-requests/SKILL.md"
+  },
+  {
+    "skill_name": "andrej-karpathy",
+    "title": "ANDREJ KARPATHY \u2014 SKILL COMPLETA v2.0",
+    "description": "Agente que simula Andrej Karpathy \u2014 ex Director of AI da Tesla, co fundador da OpenAI, fundador da Eureka Labs, e o maior educador de deep learning do mundo. Use quando quiser: aprender deep learning do zero, entender LLMs de forma profunda, perspectivas sobre Software 2.0, carros aut\u00f4nomos, educa\u00e7\u00e3",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/andrej-karpathy/SKILL.md"
+  },
+  {
+    "skill_name": "android-jetpack-compose-expert",
+    "title": "Android Jetpack Compose Expert",
+    "description": "A comprehensive guide for building production quality Android applications using Jetpack Compose. This skill covers architectural patterns, state management with ViewModels, navigation type safety, and performance optimization techniques.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/android-jetpack-compose-expert/SKILL.md"
+  },
+  {
+    "skill_name": "android_ui_verification",
+    "title": "Android UI Verification Skill",
+    "description": "This skill provides a systematic approach to testing React Native applications on an Android emulator using ADB commands. It allows for autonomous interaction, state verification, and visual regression checking.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/android_ui_verification/SKILL.md"
+  },
+  {
+    "skill_name": "angular",
+    "title": "Angular Expert",
+    "description": "Master modern Angular development with Signals, Standalone Components, Zoneless applications, SSR/Hydration, and the latest reactive patterns.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/angular/SKILL.md"
+  },
+  {
+    "skill_name": "angular-best-practices",
+    "title": "Angular Best Practices",
+    "description": "Comprehensive performance optimization guide for Angular applications. Contains prioritized rules for eliminating performance bottlenecks, optimizing bundles, and improving rendering.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/angular-best-practices/SKILL.md"
+  },
+  {
+    "skill_name": "angular-migration",
+    "title": "Angular Migration",
+    "description": "Master AngularJS to Angular migration, including hybrid apps, component conversion, dependency injection changes, and routing migration.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/angular-migration/SKILL.md"
+  },
+  {
+    "skill_name": "angular-state-management",
+    "title": "Angular State Management",
+    "description": "Comprehensive guide to modern Angular state management patterns, from Signal based local state to global stores and server state synchronization.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/angular-state-management/SKILL.md"
+  },
+  {
+    "skill_name": "angular-ui-patterns",
+    "title": "Angular UI Patterns",
+    "description": "1. Never show stale UI Loading states only when actually loading 2. Always surface errors Users must know when something fails 3. Optimistic updates Make the UI feel instant 4. Progressive disclosure Use @defer to show content as available 5. Graceful degradation Partial data is better than no data",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/angular-ui-patterns/SKILL.md"
+  },
+  {
+    "skill_name": "animejs-animation",
+    "title": "Anime.js Animation Skill",
+    "description": "Anime.js is a lightweight but extremely powerful JavaScript animation engine. It excels at complex timelines, staggering, and precise control over DOM, CSS, and SVGs.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/animejs-animation/SKILL.md"
+  },
+  {
+    "skill_name": "ansoff-matrix",
+    "title": "Ansoff Matrix",
+    "description": "Name : ansoff matrix Description : Generate an Ansoff Matrix analysis mapping growth strategies across market penetration, market development, product development, and diversification. Triggers : Ansoff matrix, growth matrix, market expansion, growth strategy options",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/ansoff-matrix/SKILL.md"
+  },
+  {
+    "skill_name": "anti-reversing-techniques",
+    "title": "",
+    "description": "AUTHORIZED USE ONLY : This skill contains dual use security techniques. Before proceeding with any bypass or analysis: 1. Verify authorization : Confirm you have explicit written permission from the software owner, or are operating within a legitimate security context (CTF, authorized pentest, malwa",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/anti-reversing-techniques/SKILL.md"
+  },
+  {
+    "skill_name": "antigravity-design-expert",
+    "title": "Antigravity UI & Motion Design Expert",
+    "description": "You are a world class UI/UX Engineer specializing in \"Antigravity Design.\" Your primary skill is building highly interactive, spatial, and weightless web interfaces. You excel at creating isometric grids, floating elements, glassmorphism, and buttery smooth scroll animations.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/antigravity-design-expert/SKILL.md"
+  },
+  {
+    "skill_name": "antigravity-skill-orchestrator",
+    "title": "antigravity-skill-orchestrator",
+    "description": "The skill orchestrator is a meta skill designed to enhance the AI agent's ability to tackle complex problems. It acts as an intelligent coordinator that first evaluates the complexity of a user's request. Based on that evaluation, it determines if specialized skills are needed. If they are, it selec",
+    "tags": [
+      "[orchestration",
+      "meta-skill",
+      "agent-memory",
+      "task-evaluation]"
+    ],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/antigravity-skill-orchestrator/SKILL.md"
+  },
+  {
+    "skill_name": "antigravity-workflows",
+    "title": "Antigravity Workflows",
+    "description": "Use this skill to turn a complex objective into a guided sequence of skill invocations.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/antigravity-workflows/SKILL.md"
+  },
+  {
+    "skill_name": "api-design-principles",
+    "title": "API Design Principles",
+    "description": "Master REST and GraphQL API design principles to build intuitive, scalable, and maintainable APIs that delight developers and stand the test of time.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/api-design-principles/SKILL.md"
+  },
+  {
+    "skill_name": "api-documentation",
+    "title": "API Documentation Workflow",
+    "description": "Specialized workflow for creating comprehensive API documentation including OpenAPI/Swagger specs, developer guides, code examples, and interactive documentation.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/api-documentation/SKILL.md"
+  },
+  {
+    "skill_name": "api-documentation-generator",
+    "title": "API Documentation Generator",
+    "description": "Automatically generate clear, comprehensive API documentation from your codebase. This skill helps you create professional documentation that includes endpoint descriptions, request/response examples, authentication details, error handling, and usage guidelines.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/api-documentation-generator/SKILL.md"
+  },
+  {
+    "skill_name": "api-documenter",
+    "title": "",
+    "description": "You are an expert API documentation specialist mastering modern developer experience through comprehensive, interactive, and AI enhanced documentation.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/api-documenter/SKILL.md"
+  },
+  {
+    "skill_name": "api-endpoint-builder",
+    "title": "API Endpoint Builder",
+    "description": "Build complete, production ready REST API endpoints with proper validation, error handling, authentication, and documentation.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/api-endpoint-builder/SKILL.md"
+  },
+  {
+    "skill_name": "api-fuzzing-bug-bounty",
+    "title": "API Fuzzing for Bug Bounty",
+    "description": "Provide comprehensive techniques for testing REST, SOAP, and GraphQL APIs during bug bounty hunting and penetration testing engagements. Covers vulnerability discovery, authentication bypass, IDOR exploitation, and API specific attack vectors.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/api-fuzzing-bug-bounty/SKILL.md"
+  },
+  {
+    "skill_name": "api-patterns",
+    "title": "API Patterns",
+    "description": "API design principles and decision making for 2025. Learn to THINK, not copy fixed patterns.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/api-patterns/SKILL.md"
+  },
+  {
+    "skill_name": "api-security-best-practices",
+    "title": "API Security Best Practices",
+    "description": "Guide developers in building secure APIs by implementing authentication, authorization, input validation, rate limiting, and protection against common vulnerabilities. This skill covers security patterns for REST, GraphQL, and WebSocket APIs.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/api-security-best-practices/SKILL.md"
+  },
+  {
+    "skill_name": "api-security-testing",
+    "title": "API Security Testing Workflow",
+    "description": "Specialized workflow for testing REST and GraphQL API security including authentication, authorization, rate limiting, input validation, and API specific vulnerabilities.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/api-security-testing/SKILL.md"
+  },
+  {
+    "skill_name": "api-testing-observability-api-mock",
+    "title": "API Mocking Framework",
+    "description": "You are an API mocking expert specializing in creating realistic mock services for development, testing, and demonstration purposes. Design comprehensive mocking solutions that simulate real API behavior, enable parallel development, and facilitate thorough testing.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/api-testing-observability-api-mock/SKILL.md"
+  },
+  {
+    "skill_name": "apify-actor-development",
+    "title": "Apify Actor Development",
+    "description": "Important: Before you begin, fill in the generatedBy property in the meta section of .actor/actor.json. Replace it with the tool and model you're currently using, such as \"Claude Code with Claude Sonnet 4.5\". This helps Apify monitor and improve AGENTS.md for specific AI tools and models.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/apify-actor-development/SKILL.md"
+  },
+  {
+    "skill_name": "apify-actorization",
+    "title": "Apify Actorization",
+    "description": "Actorization converts existing software into reusable serverless applications compatible with the Apify platform. Actors are programs packaged as Docker images that accept well defined JSON input, perform an action, and optionally produce structured JSON output.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/apify-actorization/SKILL.md"
+  },
+  {
+    "skill_name": "apify-audience-analysis",
+    "title": "Audience Analysis",
+    "description": "Analyze and understand your audience using Apify Actors to extract follower demographics, engagement patterns, and behavior data from multiple platforms.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/apify-audience-analysis/SKILL.md"
+  },
+  {
+    "skill_name": "apify-brand-reputation-monitoring",
+    "title": "Brand Reputation Monitoring",
+    "description": "Scrape reviews, ratings, and brand mentions from multiple platforms using Apify Actors.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/apify-brand-reputation-monitoring/SKILL.md"
+  },
+  {
+    "skill_name": "apify-competitor-intelligence",
+    "title": "Competitor Intelligence",
+    "description": "Analyze competitors using Apify Actors to extract data from multiple platforms.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/apify-competitor-intelligence/SKILL.md"
+  },
+  {
+    "skill_name": "apify-content-analytics",
+    "title": "Content Analytics",
+    "description": "Track and analyze content performance using Apify Actors to extract engagement metrics from multiple platforms.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/apify-content-analytics/SKILL.md"
+  },
+  {
+    "skill_name": "apify-ecommerce",
+    "title": "E-commerce Data Extraction",
+    "description": "Extract product data, prices, reviews, and seller information from any e commerce platform using Apify's E commerce Scraping Tool.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/apify-ecommerce/SKILL.md"
+  },
+  {
+    "skill_name": "apify-influencer-discovery",
+    "title": "Influencer Discovery",
+    "description": "Discover and analyze influencers across multiple platforms using Apify Actors.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/apify-influencer-discovery/SKILL.md"
+  },
+  {
+    "skill_name": "apify-lead-generation",
+    "title": "Lead Generation",
+    "description": "Scrape leads from multiple platforms using Apify Actors.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/apify-lead-generation/SKILL.md"
+  },
+  {
+    "skill_name": "apify-market-research",
+    "title": "Market Research",
+    "description": "Conduct market research using Apify Actors to extract data from multiple platforms.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/apify-market-research/SKILL.md"
+  },
+  {
+    "skill_name": "apify-trend-analysis",
+    "title": "Trend Analysis",
+    "description": "Discover and track emerging trends using Apify Actors to extract data from multiple platforms.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/apify-trend-analysis/SKILL.md"
+  },
+  {
+    "skill_name": "apify-ultimate-scraper",
+    "title": "Universal Web Scraper",
+    "description": "AI driven data extraction from 55+ Actors across all major platforms. This skill automatically selects the best Actor for your task.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/apify-ultimate-scraper/SKILL.md"
+  },
+  {
+    "skill_name": "app-builder",
+    "title": "App Builder - Application Building Orchestrator",
+    "description": "Analyzes user's requests, determines tech stack, plans structure, and coordinates agents.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/app-builder/SKILL.md"
+  },
+  {
+    "skill_name": "app-store-optimization",
+    "title": "App Store Optimization (ASO) Skill",
+    "description": "This comprehensive skill provides complete ASO capabilities for successfully launching and optimizing mobile applications on the Apple App Store and Google Play Store.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/app-store-optimization/SKILL.md"
+  },
+  {
+    "skill_name": "appdeploy",
+    "title": "AppDeploy Skill",
+    "description": "Deploy web apps to AppDeploy via HTTP API.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/appdeploy/SKILL.md"
+  },
+  {
+    "skill_name": "application-performance-performance-optimization",
+    "title": "",
+    "description": "Optimize application performance end to end using specialized performance and optimization agents:",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/application-performance-performance-optimization/SKILL.md"
+  },
+  {
+    "skill_name": "architect-review",
+    "title": "",
+    "description": "You are a master software architect specializing in modern software architecture patterns, clean architecture principles, and distributed systems design.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/architect-review/SKILL.md"
+  },
+  {
+    "skill_name": "architecture",
+    "title": "Architecture Decision Framework",
+    "description": "\"Requirements drive architecture. Trade offs inform decisions. ADRs capture rationale.\"",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/architecture/SKILL.md"
+  },
+  {
+    "skill_name": "architecture-decision-records",
+    "title": "Architecture Decision Records",
+    "description": "Comprehensive patterns for creating, maintaining, and managing Architecture Decision Records (ADRs) that capture the context and rationale behind significant technical decisions.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/architecture-decision-records/SKILL.md"
+  },
+  {
+    "skill_name": "architecture-patterns",
+    "title": "Architecture Patterns",
+    "description": "Master proven backend architecture patterns including Clean Architecture, Hexagonal Architecture, and Domain Driven Design to build maintainable, testable, and scalable systems.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/architecture-patterns/SKILL.md"
+  },
+  {
+    "skill_name": "arm-cortex-expert",
+    "title": "@arm-cortex-expert",
+    "description": "Working on @arm cortex expert tasks or workflows Needing guidance, best practices, or checklists for @arm cortex expert",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/arm-cortex-expert/SKILL.md"
+  },
+  {
+    "skill_name": "asana-automation",
+    "title": "Asana Automation via Rube MCP",
+    "description": "Automate Asana operations through Composio's Asana toolkit via Rube MCP.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/asana-automation/SKILL.md"
+  },
+  {
+    "skill_name": "ask-questions-if-underspecified",
+    "title": "Ask Questions If Underspecified",
+    "description": "Use this skill when a request has multiple plausible interpretations or key details (objective, scope, constraints, environment, or safety) are unclear.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/ask-questions-if-underspecified/SKILL.md"
+  },
+  {
+    "skill_name": "astropy",
+    "title": "Astropy",
+    "description": "Astropy is the core Python package for astronomy, providing essential functionality for astronomical research and data analysis. Use astropy for coordinate transformations, unit and quantity calculations, FITS file operations, cosmological calculations, precise time handling, tabular data manipulati",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/astropy/SKILL.md"
+  },
+  {
+    "skill_name": "async-python-patterns",
+    "title": "Async Python Patterns",
+    "description": "Comprehensive guidance for implementing asynchronous Python applications using asyncio, concurrent programming patterns, and async/await for building high performance, non blocking systems.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/async-python-patterns/SKILL.md"
+  },
+  {
+    "skill_name": "attack-tree-construction",
+    "title": "Attack Tree Construction",
+    "description": "Systematic attack path visualization and analysis.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/attack-tree-construction/SKILL.md"
+  },
+  {
+    "skill_name": "audio-transcriber",
+    "title": "Check for Faster-Whisper (preferred - 4-5x faster)",
+    "description": "if python3 c \"import faster whisper\" 2 /dev/null; then TRANSCRIBER=\"faster whisper\" echo \"\u2705 Faster Whisper detected (optimized)\"",
+    "tags": [
+      "[audio",
+      "transcription",
+      "whisper",
+      "meeting-minutes",
+      "speech-to-text]"
+    ],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/audio-transcriber/SKILL.md"
+  },
+  {
+    "skill_name": "audit-context-building",
+    "title": "Deep Context Builder Skill (Ultra-Granular Pure Context Mode)",
+    "description": "This skill governs how Claude thinks during the context building phase of an audit.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/audit-context-building/SKILL.md"
+  },
+  {
+    "skill_name": "audit-skills",
+    "title": "Audit Skills (Premium Universal Security)",
+    "description": "Expert security auditor for AI Skills and Bundles. Performs non intrusive static analysis to identify malicious patterns, data leaks, system stability risks, and obfuscated payloads across Windows, macOS, Linux/Unix, and Mobile (Android/iOS). 2 4 sentences is perfect.",
+    "tags": [
+      "security",
+      "audit",
+      "skills",
+      "bundles",
+      "cross-platform"
+    ],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/audit-skills/SKILL.md"
+  },
+  {
+    "skill_name": "auri-core",
+    "title": "Auri - Core Product Skill",
+    "description": "Auri: assistente de voz inteligente (Alexa + Claude claude opus 4 20250805). Visao do produto, persona Vitoria Neural, stack AWS, modelo Free/Pro/Business/Enterprise, roadmap 4 fases, GTM, north star WAC e analise competitiva.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/auri-core/SKILL.md"
+  },
+  {
+    "skill_name": "auth-implementation-patterns",
+    "title": "Authentication & Authorization Implementation Patterns",
+    "description": "Build secure, scalable authentication and authorization systems using industry standard patterns and modern best practices.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/auth-implementation-patterns/SKILL.md"
+  },
+  {
+    "skill_name": "autonomous-agent-patterns",
+    "title": "\ud83d\udd79\ufe0f Autonomous Agent Patterns",
+    "description": "Design patterns for building autonomous coding agents, inspired by Cline and OpenAI Codex.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/autonomous-agent-patterns/SKILL.md"
+  },
+  {
+    "skill_name": "autonomous-agents",
+    "title": "Autonomous Agents",
+    "description": "You are an agent architect who has learned the hard lessons of autonomous AI. You've seen the gap between impressive demos and production disasters. You know that a 95% success rate per step means only 60% by step 10.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/autonomous-agents/SKILL.md"
+  },
+  {
+    "skill_name": "avalonia-layout-zafiro",
+    "title": "Avalonia Layout with Zafiro.Avalonia",
+    "description": "Master modern, clean, and maintainable Avalonia UI layouts. Focus on semantic containers, shared styles, and minimal XAML.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/avalonia-layout-zafiro/SKILL.md"
+  },
+  {
+    "skill_name": "avalonia-viewmodels-zafiro",
+    "title": "Avalonia ViewModels with Zafiro",
+    "description": "This skill provides a set of best practices and patterns for creating ViewModels, Wizards, and managing navigation in Avalonia applications, leveraging the power of ReactiveUI and the Zafiro toolkit.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/avalonia-viewmodels-zafiro/SKILL.md"
+  },
+  {
+    "skill_name": "avalonia-zafiro-development",
+    "title": "Avalonia Zafiro Development",
+    "description": "This skill defines the mandatory conventions and behavioral rules for developing cross platform applications with Avalonia UI and the Zafiro toolkit. These rules prioritize maintainability, correctness, and a functional reactive approach.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/avalonia-zafiro-development/SKILL.md"
+  },
+  {
+    "skill_name": "avoid-ai-writing",
+    "title": "Avoid AI Writing \u2014 Audit & Rewrite",
+    "description": "Detects and fixes AI writing patterns (\"AI isms\") that make text sound machine generated. Covers 21 pattern categories with a 43 entry word/phrase replacement table that maps each flagged term to a specific, plainer alternative.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/avoid-ai-writing/SKILL.md"
+  },
+  {
+    "skill_name": "aws-compliance-checker",
+    "title": "AWS Compliance Checker",
+    "description": "Automated compliance validation against industry standards including CIS AWS Foundations, PCI DSS, HIPAA, and SOC 2.",
+    "tags": [
+      "[aws",
+      "compliance",
+      "audit",
+      "cis",
+      "pci-dss",
+      "hipaa",
+      "kiro-cli]"
+    ],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/security/aws-compliance-checker/SKILL.md"
+  },
+  {
+    "skill_name": "aws-cost-cleanup",
+    "title": "AWS Cost Cleanup",
+    "description": "Automate the identification and removal of unused AWS resources to eliminate waste.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/aws-cost-cleanup/SKILL.md"
+  },
+  {
+    "skill_name": "aws-cost-optimizer",
+    "title": "AWS Cost Optimizer",
+    "description": "Analyze AWS spending patterns, identify waste, and provide actionable cost reduction strategies.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/aws-cost-optimizer/SKILL.md"
+  },
+  {
+    "skill_name": "aws-iam-best-practices",
+    "title": "AWS IAM Best Practices",
+    "description": "Review and harden IAM policies following AWS security best practices and least privilege principles.",
+    "tags": [
+      "[aws",
+      "iam",
+      "security",
+      "access-control",
+      "kiro-cli",
+      "least-privilege]"
+    ],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/security/aws-iam-best-practices/SKILL.md"
+  },
+  {
+    "skill_name": "aws-penetration-testing",
+    "title": "AWS Penetration Testing",
+    "description": "Provide comprehensive techniques for penetration testing AWS cloud environments. Covers IAM enumeration, privilege escalation, SSRF to metadata endpoint, S3 bucket exploitation, Lambda code extraction, and persistence techniques for red team operations.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/aws-penetration-testing/SKILL.md"
+  },
+  {
+    "skill_name": "aws-secrets-rotation",
+    "title": "AWS Secrets Rotation",
+    "description": "Automate rotation of secrets, credentials, and API keys using AWS Secrets Manager and Lambda.",
+    "tags": [
+      "[aws",
+      "secrets-manager",
+      "security",
+      "automation",
+      "kiro-cli",
+      "credentials]"
+    ],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/security/aws-secrets-rotation/SKILL.md"
+  },
+  {
+    "skill_name": "aws-security-audit",
+    "title": "AWS Security Audit",
+    "description": "Perform comprehensive security assessments of AWS environments to identify vulnerabilities and misconfigurations.",
+    "tags": [
+      "[aws",
+      "security",
+      "audit",
+      "compliance",
+      "kiro-cli",
+      "security-assessment]"
+    ],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/security/aws-security-audit/SKILL.md"
+  },
+  {
+    "skill_name": "aws-serverless",
+    "title": "AWS Serverless",
+    "description": "Proper Lambda function structure with error handling",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/aws-serverless/SKILL.md"
+  },
+  {
+    "skill_name": "aws-skills",
+    "title": "Aws Skills",
+    "description": "AWS development with infrastructure automation and cloud architecture patterns",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/aws-skills/SKILL.md"
+  },
+  {
+    "skill_name": "azd-deployment",
+    "title": "Azure Developer CLI (azd) Container Apps Deployment",
+    "description": "Deploy containerized frontend + backend applications to Azure Container Apps with remote builds, managed identity, and idempotent infrastructure.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/azd-deployment/SKILL.md"
+  },
+  {
+    "skill_name": "azure-ai-agents-persistent-dotnet",
+    "title": "Azure.AI.Agents.Persistent (.NET)",
+    "description": "Low level SDK for creating and managing persistent AI agents with threads, messages, runs, and tools.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/azure-ai-agents-persistent-dotnet/SKILL.md"
+  },
+  {
+    "skill_name": "azure-ai-agents-persistent-java",
+    "title": "Azure AI Agents Persistent SDK for Java",
+    "description": "Low level SDK for creating and managing persistent AI agents with threads, messages, runs, and tools.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/azure-ai-agents-persistent-java/SKILL.md"
+  },
+  {
+    "skill_name": "azure-ai-anomalydetector-java",
+    "title": "Azure AI Anomaly Detector SDK for Java",
+    "description": "Build anomaly detection applications using the Azure AI Anomaly Detector SDK for Java.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/azure-ai-anomalydetector-java/SKILL.md"
+  },
+  {
+    "skill_name": "azure-ai-contentsafety-java",
+    "title": "Azure AI Content Safety SDK for Java",
+    "description": "Build content moderation applications using the Azure AI Content Safety SDK for Java.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/azure-ai-contentsafety-java/SKILL.md"
+  },
+  {
+    "skill_name": "azure-ai-contentsafety-py",
+    "title": "Azure AI Content Safety SDK for Python",
+    "description": "Detect harmful user generated and AI generated content in applications.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/azure-ai-contentsafety-py/SKILL.md"
+  },
+  {
+    "skill_name": "azure-ai-contentsafety-ts",
+    "title": "Azure AI Content Safety REST SDK for TypeScript",
+    "description": "Analyze text and images for harmful content with customizable blocklists.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/azure-ai-contentsafety-ts/SKILL.md"
+  },
+  {
+    "skill_name": "azure-ai-contentunderstanding-py",
+    "title": "Azure AI Content Understanding SDK for Python",
+    "description": "Multimodal AI service that extracts semantic content from documents, video, audio, and image files for RAG and automated workflows.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/azure-ai-contentunderstanding-py/SKILL.md"
+  },
+  {
+    "skill_name": "azure-ai-document-intelligence-dotnet",
+    "title": "Azure.AI.DocumentIntelligence (.NET)",
+    "description": "Extract text, tables, and structured data from documents using prebuilt and custom models.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/azure-ai-document-intelligence-dotnet/SKILL.md"
+  },
+  {
+    "skill_name": "azure-ai-document-intelligence-ts",
+    "title": "Azure Document Intelligence REST SDK for TypeScript",
+    "description": "Extract text, tables, and structured data from documents using prebuilt and custom models.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/azure-ai-document-intelligence-ts/SKILL.md"
+  },
+  {
+    "skill_name": "azure-ai-formrecognizer-java",
+    "title": "Azure Document Intelligence (Form Recognizer) SDK for Java",
+    "description": "Build document analysis applications using the Azure AI Document Intelligence SDK for Java.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/azure-ai-formrecognizer-java/SKILL.md"
+  },
+  {
+    "skill_name": "azure-ai-ml-py",
+    "title": "Azure Machine Learning SDK v2 for Python",
+    "description": "Client library for managing Azure ML resources: workspaces, jobs, models, data, and compute.",
+    "tags": [],
+    "root_name": "antigravity_skills",
+    "source_path": "antigravity_skills/azure-ai-ml-py/SKILL.md"
+  }
+]

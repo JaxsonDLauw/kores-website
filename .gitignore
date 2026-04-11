@@ -1,2 +1,76 @@
-internal/
 .DS_Store
+.env
+
+# Local agent and temp state
+.agent/
+tmp/
+
+# Personal/local config
+kores-knowledge-os/configs/kores-local.json
+
+# Private workspace content
+kores-wiki/wiki/
+leads/
+internal/
+
+# Generated catalog (contains local absolute paths)
+kores-wiki/catalog/
+
+# Personal runtime state
+kores-wiki/runtime/
+
+# Business audit and strategy documents
+kores-wiki/audit-2026-04-10/
+pm-skill-outputs/
+
+# Node build output
+dashboard/dist/
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Generated dashboard data
+dashboard/public/data/*
+!dashboard/public/data/.gitkeep
+
+# Kores agency website files (not part of Kores OS)
+AGENTS.md
+index.html
+services.html
+404.html
+_redirects
+robots.txt
+sitemap.xml
+og-image.png
+og-image.jpg
+favicon.png
+kores-hub.html
+kores-command-hub.html
+kores-command-hub.html
+kores-position-report-april2026.md
+build_content.py
+kores_hub_bg_texture_1775783443878.png
+notion-handoff-update.md
+notion-hubspot-update.md
+"prompt framework guide.pdf"
+prompt framework guide.pdf
+
+# Kores-specific prompt files (internal, not for public repo)
+kores-knowledge-os/PHASE3-CODEX-PROMPT.md
+kores-knowledge-os/PHASE3B-DESIGN-REBUILD-PROMPT.md
+
+# Kores-specific pipelines (reference personal entity IDs)
+kores-wiki/pipelines/
+
+# Wiki raw directories
+kores-wiki/raw/
+
+# Other workspace tools
+kores-discord-system/
+automation-blueprints/
+kcm-promo-engine/
+scripts/

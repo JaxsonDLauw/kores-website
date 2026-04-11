@@ -1,0 +1,129 @@
+{
+  "generated_at": "2026-04-11T03:39:47.841068+00:00",
+  "total_files": 7528,
+  "classification_counts": {
+    "working_memory": 6039,
+    "canonical": 120,
+    "volatile_exhaust": 1369
+  },
+  "top_extensions": [
+    [
+      ".md",
+      3053
+    ],
+    [
+      ".txt",
+      2037
+    ],
+    [
+      ".py",
+      879
+    ],
+    [
+      ".json",
+      498
+    ],
+    [
+      ".js",
+      212
+    ],
+    [
+      ".csv",
+      160
+    ],
+    [
+      ".ts",
+      101
+    ],
+    [
+      "<none>",
+      85
+    ],
+    [
+      ".tsx",
+      64
+    ],
+    [
+      ".jar",
+      58
+    ],
+    [
+      ".html",
+      48
+    ],
+    [
+      ".sh",
+      34
+    ],
+    [
+      ".rsc",
+      33
+    ],
+    [
+      ".go",
+      28
+    ],
+    [
+      ".css",
+      20
+    ],
+    [
+      ".7",
+      17
+    ],
+    [
+      ".yml",
+      15
+    ],
+    [
+      ".cjs",
+      14
+    ],
+    [
+      ".xml",
+      12
+    ],
+    [
+      ".example",
+      12
+    ]
+  ],
+  "roots": [
+    {
+      "name": "workspace",
+      "path": "~/workspace",
+      "default_classification": "working_memory",
+      "file_count": 552
+    },
+    {
+      "name": "antigravity_skills",
+      "path": "~/workspace",
+      "default_classification": "working_memory",
+      "file_count": 3564
+    },
+    {
+      "name": "antigravity_brain",
+      "path": "~/workspace",
+      "default_classification": "working_memory",
+      "file_count": 2479
+    },
+    {
+      "name": "antigravity_scratch",
+      "path": "~/workspace",
+      "default_classification": "volatile_exhaust",
+      "file_count": 932
+    },
+    {
+      "name": "antigravity_browser_recordings",
+      "path": "~/workspace",
+      "default_classification": "volatile_exhaust",
+      "file_count": 1
+    },
+    {
+      "name": "antigravity_conversations",
+      "path": "~/workspace",
+      "default_classification": "working_memory",
+      "file_count": 0
+    }
+  ]
+}

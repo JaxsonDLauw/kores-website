@@ -1,0 +1,110 @@
+{
+  "_comment_overview": [
+    "Cross-platform example config for a fresh clone.",
+    "Use forward slashes in paths for macOS, Linux, and modern Windows tooling.",
+    "Edit workspace_root, wiki_root, and roots to point at the folders you want scanned."
+  ],
+  "_comment_sections": {
+    "roots": "Folders the catalog scans, each with a default classification.",
+    "ignore_dir_names": "Directories skipped during scanning.",
+    "ignore_extensions": "File types skipped during scanning.",
+    "canonical_path_fragments": "Path fragments that should be treated as canonical knowledge.",
+    "working_memory_path_fragments": "Path fragments that should be treated as active working material.",
+    "volatile_path_fragments": "Path fragments that should be treated as generated or disposable state."
+  },
+  "name": "kores-local",
+  "_comment_llm": "LLM provider settings. All fields optional — defaults to local Ollama.",
+  "llm_base_url": "http://localhost:11434/v1",
+  "llm_model": "llama3.2",
+  "llm_api_key": null,
+  "workspace_root": "./",
+  "wiki_root": "./kores-wiki",
+  "roots": [
+    {
+      "name": "my_workspace",
+      "path": "./",
+      "default_classification": "working_memory"
+    },
+    {
+      "name": "my_skills",
+      "path": "./skills",
+      "default_classification": "working_memory"
+    },
+    {
+      "name": "my_notes",
+      "path": "./notes",
+      "default_classification": "working_memory"
+    }
+  ],
+  "ignore_dir_names": [
+    ".git",
+    "__pycache__",
+    ".pytest_cache",
+    ".mypy_cache",
+    ".ruff_cache",
+    ".idea",
+    ".vscode",
+    "node_modules",
+    ".venv",
+    "venv",
+    "dist",
+    "build",
+    "raw/archive",
+    "raw/archive/legacy"
+  ],
+  "ignore_extensions": [
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".webp",
+    ".ttf",
+    ".otf",
+    ".woff",
+    ".woff2",
+    ".patch",
+    ".resolved",
+    ".sst",
+    ".pb",
+    ".mp4",
+    ".mp3",
+    ".wav",
+    ".0",
+    ".1",
+    ".2",
+    ".3",
+    ".4",
+    ".5",
+    ".6",
+    ".meta",
+    ".xsd",
+    ".pyc",
+    ".map"
+  ],
+  "canonical_path_fragments": [
+    "agents.md",
+    "index.html",
+    "services.html",
+    "_redirects",
+    "robots.txt",
+    "sitemap.xml",
+    "kores-wiki/wiki/",
+    "kores-wiki/runtime/",
+    "kores-wiki/audit-2026-04-10/",
+    "kores-wiki/pipelines/"
+  ],
+  "working_memory_path_fragments": [
+    "scripts/",
+    "skills/",
+    "notes/",
+    "workspace/"
+  ],
+  "volatile_path_fragments": [
+    "kores-wiki/catalog/",
+    "tmp/",
+    "scratch/",
+    "browser_recordings/",
+    ".pyc",
+    ".map"
+  ]
+}

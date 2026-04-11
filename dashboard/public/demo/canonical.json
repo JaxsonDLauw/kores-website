@@ -1,0 +1,1079 @@
+[
+  {
+    "relative_path": "AGENTS.md",
+    "extension": ".md",
+    "basename": "AGENTS.md",
+    "tags": [
+      "canonical",
+      "instructions"
+    ],
+    "title": "Kores \u2014 AGENTS.md",
+    "description": "Name: Kores Tagline: Growth, built with care. Primary: 2D4A3E (Deep Forest Sage) Accent: C4913B (Warm Ochre) Highlight: 8BAF9E (Soft Sage) Light: F7F5F0 (Ivory) Dark: 1E1E1C (Rich Charcoal) Heading font: Instrument Serif (Google Fonts CDN) Body font: DM Sans (Google Fonts CDN)"
+  },
+  {
+    "relative_path": "_redirects",
+    "extension": "",
+    "basename": "_redirects",
+    "tags": [
+      "canonical"
+    ],
+    "title": "",
+    "description": ""
+  },
+  {
+    "relative_path": "index.html",
+    "extension": ".html",
+    "basename": "index.html",
+    "tags": [
+      "canonical"
+    ],
+    "title": "",
+    "description": ""
+  },
+  {
+    "relative_path": "internal/Claude Code + Antigravity skill workspace.code-workspace",
+    "extension": ".code-workspace",
+    "basename": "Claude Code + Antigravity skill workspace.code-workspace",
+    "tags": [
+      "canonical"
+    ],
+    "title": "",
+    "description": ""
+  },
+  {
+    "relative_path": "internal/KORES-COMMAND-CENTRE-v12.md",
+    "extension": ".md",
+    "basename": "KORES-COMMAND-CENTRE-v12.md",
+    "tags": [
+      "canonical",
+      "kores"
+    ],
+    "title": "PART A \u2014 IDENTITY (LOCKED)",
+    "description": "Everything that defines Kores and cannot change between sessions."
+  },
+  {
+    "relative_path": "internal/build_registry.py",
+    "extension": ".py",
+    "basename": "build_registry.py",
+    "tags": [
+      "canonical"
+    ],
+    "title": "",
+    "description": ""
+  },
+  {
+    "relative_path": "internal/extract_skills.py",
+    "extension": ".py",
+    "basename": "extract_skills.py",
+    "tags": [
+      "canonical"
+    ],
+    "title": "",
+    "description": ""
+  },
+  {
+    "relative_path": "internal/extracted_skills.json",
+    "extension": ".json",
+    "basename": "extracted_skills.json",
+    "tags": [
+      "canonical"
+    ],
+    "title": "",
+    "description": ""
+  },
+  {
+    "relative_path": "internal/kores-content-week1.md",
+    "extension": ".md",
+    "basename": "kores-content-week1.md",
+    "tags": [
+      "canonical",
+      "kores"
+    ],
+    "title": "Kores 7-Day Content Plan: Week 1 Launch",
+    "description": "This content plan contains fully formatted, publish ready posts for both LinkedIn and Instagram, adhering strictly to the Kores brand guidelines, character limits, and restricted vocabulary."
+  },
+  {
+    "relative_path": "internal/kores-content-week2-and-distribution.md",
+    "extension": ".md",
+    "basename": "kores-content-week2-and-distribution.md",
+    "tags": [
+      "canonical",
+      "kores"
+    ],
+    "title": "Kores 7-Day Content Plan: Week 2 & Distribution Protocol",
+    "description": "Week 1 (in kores content week1.md) established the foundational message: Kores is the anti agency focused on revenue generating engines and time recovery."
+  },
+  {
+    "relative_path": "internal/leads/SKILL-REGISTRY.md",
+    "extension": ".md",
+    "basename": "SKILL-REGISTRY.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Skill Registry",
+    "description": "This document catalogues all available AI skills across the entire system, categorised by use case and ranked by relevance for Kores agency operations."
+  },
+  {
+    "relative_path": "internal/leads/pipelines/pipeline-automated.md",
+    "extension": ".md",
+    "basename": "pipeline-automated.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Automated Outreach Pipeline",
+    "description": "Kores Lead Finding System"
+  },
+  {
+    "relative_path": "internal/leads/pipelines/pipeline-manual.md",
+    "extension": ".md",
+    "basename": "pipeline-manual.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Manual Outreach Pipeline",
+    "description": "Kores Lead Finding System"
+  },
+  {
+    "relative_path": "internal/leads/pipelines/pipeline-team.md",
+    "extension": ".md",
+    "basename": "pipeline-team.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Team & Agent Operations Pipeline",
+    "description": "Kores Lead Finding System"
+  },
+  {
+    "relative_path": "kores-wiki/audit-2026-04-10/accessibility-audit.md",
+    "extension": ".md",
+    "basename": "accessibility-audit.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Accessibility Audit: Kores Digital (April 2026)",
+    "description": "Target Pages : index.html, services.html Standard : WCAG 2.1 Level AA"
+  },
+  {
+    "relative_path": "kores-wiki/audit-2026-04-10/ansoff-matrix.md",
+    "extension": ".md",
+    "basename": "ansoff-matrix.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Ansoff Matrix: Kores Agency (April 2026)",
+    "description": "Goal : Mapping growth paths for Kores from boutique SMB launch to market authority."
+  },
+  {
+    "relative_path": "kores-wiki/audit-2026-04-10/brand-voice-audit.md",
+    "extension": ".md",
+    "basename": "brand-voice-audit.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Brand Voice & Copywriting Audit: Kores Digital (April 2026)",
+    "description": "Focus : Intellectual Leverage, Aesthetic Intelligence, Peer to Peer Authority."
+  },
+  {
+    "relative_path": "kores-wiki/audit-2026-04-10/business-model-canvas.md",
+    "extension": ".md",
+    "basename": "business-model-canvas.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Business Model Canvas: Kores Agency (April 2026)",
+    "description": "LLM Providers : Anthropic (Claude), Google (Gemini), Groq (Inference). Lead Infrastructure : Apify, Firecrawl. Operations : Cloudflare (Hosting), Buffer (Scheduling), HubSpot (CRM). Payment : Stripe."
+  },
+  {
+    "relative_path": "kores-wiki/audit-2026-04-10/customer-journey-map.md",
+    "extension": ".md",
+    "basename": "customer-journey-map.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Customer Journey Map: The \"Partner Perspective\"",
+    "description": "Persona : Mark, Managing Partner at a 12 person Melbourne Litigation firm. Trigger : A high stakes inquiry goes unanswered for 48 hours because his admin person was sick."
+  },
+  {
+    "relative_path": "kores-wiki/audit-2026-04-10/ideal-customer-profile.md",
+    "extension": ".md",
+    "basename": "ideal-customer-profile.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Ideal Customer Profile (ICP): Melbourne Boutique Professional Services",
+    "description": "Industry Cluster : Legal (Litigation focus), Accounting (Specialty advisory), and High End specialty trades (Architecture/Engineering). Company Size : 5 20 employees. Geography : Melbourne, Australia (CBD and Inner Metro: Richmond, South Yarra, Collingwood). Revenue Range : $1.5M $8M AUD annual reve"
+  },
+  {
+    "relative_path": "kores-wiki/audit-2026-04-10/lean-canvas.md",
+    "extension": ".md",
+    "basename": "lean-canvas.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Lean Canvas: Kores (April 2026)",
+    "description": "Admin Fatigue : Partners spend 10+ hours/week on non billable lead admin. Credibility Gap : Boutique firms look \"small\" online due to inconsistent branding. Lead Drift : Slow response times to high value inquiries."
+  },
+  {
+    "relative_path": "kores-wiki/audit-2026-04-10/market-sizing-analysis.md",
+    "extension": ".md",
+    "basename": "market-sizing-analysis.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Market Opportunity Analysis: Kores Agency (April 2026)",
+    "description": "Kores is positioned to capture a significant niche in the high growth Australian \"AI Operational Excellence\" market. By targeting $1M\u2013$10M revenue SMBs that are too large for simple GPT prompts but too small for bespoke McKinsey style consulting, Kores addresses a multi billion dollar efficiency gap"
+  },
+  {
+    "relative_path": "kores-wiki/audit-2026-04-10/pestle-analysis.md",
+    "extension": ".md",
+    "basename": "pestle-analysis.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "PESTLE Analysis: Kores Agency (April 2026)",
+    "description": "Context : Australian SMB market ($1M\u2013$10M revenue), AI driven operational intelligence, benchmarking against Love + Money."
+  },
+  {
+    "relative_path": "kores-wiki/audit-2026-04-10/porters-five-forces.md",
+    "extension": ".md",
+    "basename": "porters-five-forces.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Porter's Five Forces: Kores Agency (April 2026)",
+    "description": "Industry : AI Operational Strategy & Brand Technology (SMB Beachhead)."
+  },
+  {
+    "relative_path": "kores-wiki/audit-2026-04-10/positioning-ideas.md",
+    "extension": ".md",
+    "basename": "positioning-ideas.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Positioning Ideas: Kores Agency (April 2026)",
+    "description": "1. Love + Money Positioning : \"Brand Technology\" for world class brands. Audience : High growth global startups and tier 1 domestic brands. Gaps : Extremely high price point; may be \"too large\" or \"too cool\" for traditional boutique professional services."
+  },
+  {
+    "relative_path": "kores-wiki/audit-2026-04-10/schema-design.md",
+    "extension": ".md",
+    "basename": "schema-design.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Schema Markup Design: Kores Digital (April 2026)",
+    "description": "Purpose : Improve GEO (Generative Engine Optimization) and rich snippet presence in SERPs. Format : JSON LD"
+  },
+  {
+    "relative_path": "kores-wiki/audit-2026-04-10/seo-audit.md",
+    "extension": ".md",
+    "basename": "seo-audit.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "SEO & Technical Audit: Kores Digital (April 2026)",
+    "description": "Target Domain : kores.com.au Focus : Melbourne Professional Services / B2B AI Agency"
+  },
+  {
+    "relative_path": "kores-wiki/audit-2026-04-10/swot-analysis.md",
+    "extension": ".md",
+    "basename": "swot-analysis.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "SWOT Analysis: Kores Agency (April 2026)",
+    "description": "Context : High fidelity AI operations for Melbourne professional services. Benchmarked against Love + Money ."
+  },
+  {
+    "relative_path": "kores-wiki/audit-2026-04-10/ui-visual-audit.md",
+    "extension": ".md",
+    "basename": "ui-visual-audit.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "UI/UX & Visual Audit: Kores Digital (April 2026)",
+    "description": "Benchmark : Love + Money (Melbourne) Focus : Aesthetic Intelligence, Premium Feel, Conversion Flow"
+  },
+  {
+    "relative_path": "kores-wiki/audit-2026-04-10/value-proposition.md",
+    "extension": ".md",
+    "basename": "value-proposition.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Value Proposition: Kores Agency (April 2026)",
+    "description": "Niche : Boutique Melbourne Professional Services ($1M $10M revenue)."
+  },
+  {
+    "relative_path": "kores-wiki/pipelines/content-creation.md",
+    "extension": ".md",
+    "basename": "content-creation.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "",
+    "description": "A topic or objective for content creation."
+  },
+  {
+    "relative_path": "kores-wiki/pipelines/gtm-outreach.md",
+    "extension": ".md",
+    "basename": "gtm-outreach.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "",
+    "description": "A target market segment constraint."
+  },
+  {
+    "relative_path": "kores-wiki/pipelines/lead-qualification.md",
+    "extension": ".md",
+    "basename": "lead-qualification.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "",
+    "description": "A company name and brief description."
+  },
+  {
+    "relative_path": "kores-wiki/pipelines/website-audit.md",
+    "extension": ".md",
+    "basename": "website-audit.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "",
+    "description": "A URL or domain to audit."
+  },
+  {
+    "relative_path": "kores-wiki/runtime/MEMORY.md",
+    "extension": ".md",
+    "basename": "MEMORY.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Kores Runtime Memory",
+    "description": "Workspace: Kores local prototype Role: active runtime memory for the Knowledge OS"
+  },
+  {
+    "relative_path": "kores-wiki/runtime/benchmark.md",
+    "extension": ".md",
+    "basename": "benchmark.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Kores OS Benchmark",
+    "description": "Benchmark run: 2026 04 11T02:13:18.478703+00:00 Retrieval method: search all() keyword scoring Warm scores: measured from live catalog Cold scores: estimated baseline (no context agent)"
+  },
+  {
+    "relative_path": "kores-wiki/runtime/feedback/approved.json",
+    "extension": ".json",
+    "basename": "approved.json",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "",
+    "description": ""
+  },
+  {
+    "relative_path": "kores-wiki/runtime/feedback/rejected.json",
+    "extension": ".json",
+    "basename": "rejected.json",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "",
+    "description": ""
+  },
+  {
+    "relative_path": "kores-wiki/runtime/health.md",
+    "extension": ".md",
+    "basename": "health.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Health",
+    "description": "Generated at: 2026 04 11T03:08:18.873998+00:00 Total files indexed: 7467 Total roots scanned: 6 Canonical files: 120 Working memory files: 5978 Volatile exhaust files: 1369 Skills indexed: 1421 Lint warnings: 180"
+  },
+  {
+    "relative_path": "kores-wiki/runtime/lint.md",
+    "extension": ".md",
+    "basename": "lint.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Lint",
+    "description": "Generated at: 2026 04 11T03:08:18.868956+00:00 Issue count: 180"
+  },
+  {
+    "relative_path": "kores-wiki/runtime/pending.md",
+    "extension": ".md",
+    "basename": "pending.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Pending",
+    "description": "Build exporter.py + export dashboard data CLI command \u2014 blocks all dashboard data slices Slice 2: HealthPanel.tsx Slice 3: CanonicalBrowser.tsx Slice 4: SkillsBrowser.tsx Slice 5: RetrievalView.tsx (client side BM25 lite scoring in TypeScript) Slice 6: ActivityFeed.tsx Slice 7: WIP + Pending status "
+  },
+  {
+    "relative_path": "kores-wiki/runtime/query-report.md",
+    "extension": ".md",
+    "basename": "query-report.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Query Report",
+    "description": "Query: hubspot outreach workflow Limit: 5"
+  },
+  {
+    "relative_path": "kores-wiki/runtime/snapshot.json",
+    "extension": ".json",
+    "basename": "snapshot.json",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "",
+    "description": ""
+  },
+  {
+    "relative_path": "kores-wiki/runtime/wip.md",
+    "extension": ".md",
+    "basename": "wip.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Work In Progress",
+    "description": "Phase 4 ready to push to GitHub"
+  },
+  {
+    "relative_path": "kores-wiki/wiki/decisions/knowledge-os-architecture-2026-04-10.md",
+    "extension": ".md",
+    "basename": "knowledge-os-architecture-2026-04-10.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Decision: Extend Kores Wiki Into a Knowledge-OS",
+    "description": "Date: 2026 04 10 Status: Proposed foundation Scope: workspace and selected material from antigravity"
+  },
+  {
+    "relative_path": "kores-wiki/wiki/decisions/knowledge-os-phase3-dashboard-plan-2026-04-10.md",
+    "extension": ".md",
+    "basename": "knowledge-os-phase3-dashboard-plan-2026-04-10.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Decision: Phase 3 Dashboard Plan",
+    "description": "Date: 2026 04 10 Status: Ready to build Depends on: knowledge os architecture 2026 04 10.md, clean phase 2 catalog, zero lint baseline"
+  },
+  {
+    "relative_path": "kores-wiki/wiki/decisions/knowledge-os-session-summary-2026-04-10.md",
+    "extension": ".md",
+    "basename": "knowledge-os-session-summary-2026-04-10.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Session Summary \u2014 Kores Knowledge OS",
+    "description": "Date: 2026 04 10 Covers: Full Claude + Codex session from initial idea through phase 2 completion"
+  },
+  {
+    "relative_path": "kores-wiki/wiki/index.md",
+    "extension": ".md",
+    "basename": "index.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Kores LLM Wiki \u2014 Master Index",
+    "description": "Last updated: 2026 04 10 | Maintainer: Antigravity Agent"
+  },
+  {
+    "relative_path": "kores-wiki/wiki/log.md",
+    "extension": ".md",
+    "basename": "log.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Kores Wiki \u2014 Activity Log",
+    "description": "Append only. Most recent at top. Canonical registry: Master Index"
+  },
+  {
+    "relative_path": "kores-wiki/wiki/overview.md",
+    "extension": ".md",
+    "basename": "overview.md",
+    "tags": [
+      "canonical",
+      "kores",
+      "wiki"
+    ],
+    "title": "Kores \u2014 High-Level Synthesis",
+    "description": "Last updated: 2026 04 10 Canonical registry: Master Index"
+  },
+  {
+    "relative_path": "leads/Example Client.html",
+    "extension": ".html",
+    "basename": "Example Client.html",
+    "tags": [
+      "canonical"
+    ],
+    "title": "",
+    "description": ""
+  },
+  {
+    "relative_path": "leads/Example Client.html",
+    "extension": ".html",
+    "basename": "Example Client.html",
+    "tags": [
+      "canonical"
+    ],
+    "title": "",
+    "description": ""
+  },
+  {
+    "relative_path": "leads/Example Client.html",
+    "extension": ".html",
+    "basename": "Example Client.html",
+    "tags": [
+      "canonical"
+    ],
+    "title": "",
+    "description": ""
+  },
+  {
+    "relative_path": "leads/Example Client.html",
+    "extension": ".html",
+    "basename": "Example Client.html",
+    "tags": [
+      "canonical"
+    ],
+    "title": "",
+    "description": ""
+  },
+  {
+    "relative_path": "leads/Example Client.html",
+    "extension": ".html",
+    "basename": "Example Client.html",
+    "tags": [
+      "canonical"
+    ],
+    "title": "",
+    "description": ""
+  },
+  {
+    "relative_path": "leads/Example Client.html",
+    "extension": ".html",
+    "basename": "Example Client.html",
+    "tags": [
+      "canonical"
+    ],
+    "title": "",
+    "description": ""
+  },
+  {
+    "relative_path": "leads/Example Client.html",
+    "extension": ".html",
+    "basename": "Example Client.html",
+    "tags": [
+      "canonical"
+    ],
+    "title": "",
+    "description": ""
+  },
+  {
+    "relative_path": "leads/Example Client.html",
+    "extension": ".html",
+    "basename": "Example Client.html",
+    "tags": [
+      "canonical"
+    ],
+    "title": "",
+    "description": ""
+  },
+  {
+    "relative_path": "leads/Example Client.html",
+    "extension": ".html",
+    "basename": "Example Client.html",
+    "tags": [
+      "canonical"
+    ],
+    "title": "",
+    "description": ""
+  },
+  {
+    "relative_path": "leads/README.md",
+    "extension": ".md",
+    "basename": "README.md",
+    "tags": [
+      "canonical",
+      "readme"
+    ],
+    "title": "Kores Lead Finding System \ud83c\udfaf",
+    "description": "This folder contains the complete, automated workflow for sourcing, qualifying, and tracking B2B leads for Australian SMB target accounts ($1M\u2013$10M AUD)."
+  },
+  {
+    "relative_path": "leads/SKILL-REGISTRY.md",
+    "extension": ".md",
+    "basename": "SKILL-REGISTRY.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Skill Registry",
+    "description": "This document catalogues all available AI skills across the entire system, categorised by use case and ranked by relevance for Kores agency operations."
+  },
+  {
+    "relative_path": "leads/active/.gitkeep",
+    "extension": "",
+    "basename": ".gitkeep",
+    "tags": [
+      "canonical"
+    ],
+    "title": "",
+    "description": ""
+  },
+  {
+    "relative_path": "leads/archive/.gitkeep",
+    "extension": "",
+    "basename": ".gitkeep",
+    "tags": [
+      "canonical"
+    ],
+    "title": "",
+    "description": ""
+  },
+  {
+    "relative_path": "leads/research/disqualifiers.md",
+    "extension": ".md",
+    "basename": "disqualifiers.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Lead Disqualifiers",
+    "description": "Do NOT contact a lead if they match any of the following criteria. Time is the most valuable asset; pitching unqualified leads burns time and damages sender reputation."
+  },
+  {
+    "relative_path": "leads/research/icp.md",
+    "extension": ".md",
+    "basename": "icp.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Ideal Client Profile (ICP) for Kores",
+    "description": "This document defines the exact parameters of the target SMB for Kores outreach. We are targeting Australian businesses generating between $1M\u2013$10M AUD in annual revenue."
+  },
+  {
+    "relative_path": "leads/research/lead-sources.md",
+    "extension": ".md",
+    "basename": "lead-sources.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Lead Sources for Australian SMBs (2025\u20132026)",
+    "description": "This document outlines the highest yield sources for finding prospective clients for Kores, focusing on Australian SMBs ($1M\u2013$10M AUD revenue) that are lagging in AI adoption and digital infrastructure."
+  },
+  {
+    "relative_path": "leads/templates/loom-script.md",
+    "extension": ".md",
+    "basename": "loom-script.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Loom Walkthrough Script (45 Seconds)",
+    "description": "This is a word for word script format for generating high converting 45 second personalized Loom videos."
+  },
+  {
+    "relative_path": "leads/templates/research-template.md",
+    "extension": ".md",
+    "basename": "research-template.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Lead Research Template",
+    "description": "Instructions: Duplicate this markdown file into /leads/active/ for every new prospect. Name the file YYMMDD BusinessName.md."
+  },
+  {
+    "relative_path": "leads/templates/scripts.md",
+    "extension": ".md",
+    "basename": "scripts.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Cold Outreach Scripts & Templates",
+    "description": "This document contains all established scripts for Kores outbound prospecting. Rotate scripts to avoid spam filters and test what resonates with your specific list."
+  },
+  {
+    "relative_path": "pm-skill-outputs/1-market-segments.md",
+    "extension": ".md",
+    "basename": "1-market-segments.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Market Segments Analysis",
+    "description": "Overview : Established sole traders or small teams in construction, landscaping, or plumbing looking to shift from \"word of mouth\" to a predictable digital growth engine. Geography : Melbourne Northern Suburbs (Craigieburn, Sunbury). JTBD : \"Professionalize my digital presence so I can stop quoting "
+  },
+  {
+    "relative_path": "pm-skill-outputs/10-gtm-motions.md",
+    "extension": ".md",
+    "basename": "10-gtm-motions.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: GTM Motions Analysis",
+    "description": "Outbound Sales (The Sniper) : 10/10 (Essential for high ticket trade builds). Inbound Marketing : 7/10 (Strong for authority building but slow). Community Marketing : 8/10 (High leverage in local Melbourne Northern corridors). Paid Digital : 4/10 (Expensive; prefer organic authority first). Account "
+  },
+  {
+    "relative_path": "pm-skill-outputs/11-lean-canvas.md",
+    "extension": ".md",
+    "basename": "11-lean-canvas.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Lean Canvas",
+    "description": "The Invisible Quality Gap : Elite physical build quality not matched by digital presence. Quoting Friction : Owners spending 5+ hours/week quoting \"tire kickers.\" Institutional Slowness : Traditional agencies taking 4+ weeks for simple changes."
+  },
+  {
+    "relative_path": "pm-skill-outputs/12-startup-canvas.md",
+    "extension": ".md",
+    "basename": "12-startup-canvas.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Startup Canvas",
+    "description": "To be the technical engine of Melbourne\u2019s elite construction sector\u2014enabling every site lead to operate with the digital authority of a national CEO."
+  },
+  {
+    "relative_path": "pm-skill-outputs/13-product-vision.md",
+    "extension": ".md",
+    "basename": "13-product-vision.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Product Vision",
+    "description": "\"To build the intelligent infrastructure that transforms Melbourne\u2019s site leads into global grade business CEOs.\""
+  },
+  {
+    "relative_path": "pm-skill-outputs/14-value-prop-statements.md",
+    "extension": ".md",
+    "basename": "14-value-prop-statements.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Value Proposition Statements",
+    "description": "\"Your builds are elite. Your website should be too. Kores ships 7 day revenue engines that transform your digital presence from amateur to titan, recovering 10+ hours of your week through intelligent construction automation.\""
+  },
+  {
+    "relative_path": "pm-skill-outputs/15-ansoff-matrix.md",
+    "extension": ".md",
+    "basename": "15-ansoff-matrix.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Ansoff Matrix Analysis",
+    "description": "| | Current Market (Builders) | New Market (Architects/Retail) | | | | | | Current Product (Engines) | Market Penetration (Lowest Risk) | Market Development (Medium Risk) | | New Product (Calculators/SaaS) | Product Development (Medium Risk) | Diversification (Highest Risk) |"
+  },
+  {
+    "relative_path": "pm-skill-outputs/16-porters-five-forces.md",
+    "extension": ".md",
+    "basename": "16-porters-five-forces.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Porter's Five Forces Analysis",
+    "description": "Dynamic : Many generic local agencies in Melbourne North. Kores Defense : Competitive edges in build speed (7 days) and technical fidelity (GSAP) creates a \"Boutique\" tier that local generalists cannot touch."
+  },
+  {
+    "relative_path": "pm-skill-outputs/17-pestle-analysis.md",
+    "extension": ".md",
+    "basename": "17-pestle-analysis.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: PESTLE Analysis (Melbourne Market)",
+    "description": "Factor : Australian Government Digital Transformation incentives for SMBs. (Impact: High | Prob: Med) Response : Position Kores builds as eligible for digital infrastructure tax write offs."
+  },
+  {
+    "relative_path": "pm-skill-outputs/18-monetization-strategy.md",
+    "extension": ".md",
+    "basename": "18-monetization-strategy.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Monetization Strategy",
+    "description": "Description : High ticket upfront build fee followed by a monthly \"Infrastructure & AI\" retainer. Audience Fit : High for Melbourne builders who have capital but no time. They value a \"set and forget\" engine. Unit Economics : LTV $35k (Build + 12mo retainer). CAC < $2k (Calculated via Sniper outreac"
+  },
+  {
+    "relative_path": "pm-skill-outputs/19-pricing-strategy.md",
+    "extension": ".md",
+    "basename": "19-pricing-strategy.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Pricing Strategy",
+    "description": "Recommended Model : Tiered Value Based Pricing Value Metric : Total Lead Operations Automated (Level of Complexity)"
+  },
+  {
+    "relative_path": "pm-skill-outputs/2-beachhead-segment.md",
+    "extension": ".md",
+    "basename": "2-beachhead-segment.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Beachhead Segment Analysis",
+    "description": "Location Focus : Wallan, Craigieburn, Sunbury, Mickleham (Northern Melbourne). Sub Niche : Custom Home Builders & High End Landscapers."
+  },
+  {
+    "relative_path": "pm-skill-outputs/20-opportunity-solution-tree.md",
+    "extension": ".md",
+    "basename": "20-opportunity-solution-tree.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Opportunity Solution Tree (OST)",
+    "description": "Goal : Secure 10 Qualified Discovery Calls per month from Melbourne Builders."
+  },
+  {
+    "relative_path": "pm-skill-outputs/21-prd-revenue-engine.md",
+    "extension": ".md",
+    "basename": "21-prd-revenue-engine.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "PRD-Kores-Revenue-Engine",
+    "description": "A production ready technical infrastructure for Melbourne builders that combines high fidelity GSAP frontends with automated HubSpot lead sequences. Delivered in a 7 day sprint."
+  },
+  {
+    "relative_path": "pm-skill-outputs/22-user-stories.md",
+    "extension": ".md",
+    "basename": "22-user-stories.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: User Stories (Revenue Engine)",
+    "description": "Description : As a Builder Owner, I want my website form to require a budget selection, so that I stop receiving leads for low margin projects. Acceptance Criteria : 1. Form does not submit unless one of the pre set budget ranges is selected. 2. Leads below $50k are sent to an automated \"Not a fit\" "
+  },
+  {
+    "relative_path": "pm-skill-outputs/23-feature-prioritization.md",
+    "extension": ".md",
+    "basename": "23-feature-prioritization.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Feature Prioritization (ICE Framework)",
+    "description": "| Rank | Feature | Impact | Conf. | Ease | ICE Score | Rationale | | | | | | | | | | 1 | GSAP Smooth Scroll Template | 7 | 10 | 9 | 630 | Essential for meeting the 7 day build SLA. High visual impact with low dev risk. | | 2 | Lead Qualifier AI Skill | 9 | 8 | 7 | 504 | Our \"Unfair Advantage.\" Solve"
+  },
+  {
+    "relative_path": "pm-skill-outputs/3-ideal-customer-profile.md",
+    "extension": ".md",
+    "basename": "3-ideal-customer-profile.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Ideal Customer Profile (ICP)",
+    "description": "Focus : The anchor client that validates Kores as a technical execution partner."
+  },
+  {
+    "relative_path": "pm-skill-outputs/4-user-personas.md",
+    "extension": ".md",
+    "basename": "4-user-personas.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: User Personas",
+    "description": "Demographics : 42, Owner of a custom residential firm in Wallan. Former lead carpenter. Primary JTBD : \"Move from being the 'bottleneck' on site to the 'CEO' in the office by automating my client pipeline.\" Top Pain Points : 1. Inefficient Quotes : Pulling over on the side of the road to answer lead"
+  },
+  {
+    "relative_path": "pm-skill-outputs/5-value-proposition.md",
+    "extension": ".md",
+    "basename": "5-value-proposition.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Value Proposition",
+    "description": "High growth custom home builders and construction professionals in Melbourne ($1.5M \u2013 $10M revenue) who have outgrown their \"DIY\" origins."
+  },
+  {
+    "relative_path": "pm-skill-outputs/6-competitor-analysis.md",
+    "extension": ".md",
+    "basename": "6-competitor-analysis.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Competitor Analysis",
+    "description": "The Melbourne SMB digital market is currently split between \"Cheap & Low Quality\" (Wix/offshore) and \"Expensive & Slow\" (Full service retainers). There is a massive vacuum for a \"High Execution Technical Partner.\""
+  },
+  {
+    "relative_path": "pm-skill-outputs/7-swot-analysis.md",
+    "extension": ".md",
+    "basename": "7-swot-analysis.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: SWOT Analysis",
+    "description": "Execution Speed : Shipping production ready engines in 7 days via Antigravity. Technical Intelligence : Access to a 1,250+ skill library for custom business logic. High Fidelity UI : Mastery of GSAP/HTML for \"Weightless\" premium experiences. Anti Agency Brand : Powerful, direct, and authoritative vo"
+  },
+  {
+    "relative_path": "pm-skill-outputs/8-positioning-ideas.md",
+    "extension": ".md",
+    "basename": "8-positioning-ideas.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Positioning Ideas",
+    "description": "Positioning Statement : Kores is the only technical execution firm in Melbourne designed for builders who want to stop double handling lead data and automate their operations. Rationale : Builders view \"Web Design\" as a cost, but \"Infrastructure\" as an investment. This shifts the conversation from a"
+  },
+  {
+    "relative_path": "pm-skill-outputs/9-gtm-strategy.md",
+    "extension": ".md",
+    "basename": "9-gtm-strategy.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: GTM Strategy Roadmap",
+    "description": "Direct Outbound (The Sniper) : Personalized Loom teardowns sent via email/DM. High trust, low volume. Best for $100k+ custom home builder leads. Authority Content (The Broadcaster) : LinkedIn and Instagram case studies. Recycles teardown research into public authority pieces. Local Grassroots : Crai"
+  },
+  {
+    "relative_path": "pm-skill-outputs/professional-services/1-market-segments.md",
+    "extension": ".md",
+    "basename": "1-market-segments.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Market Segments (Professional Services)",
+    "description": "Overview : 5 20 person law firms handling high stakes, document heavy cases in Melbourne CBD. JTBD : Primary job: \"Win cases by finding the needle in the haystack.\" Legacy Automation : Automated case filing, client intake forms, court date scheduling. Super Power Automation (Kores Engine) : AI drive"
+  },
+  {
+    "relative_path": "pm-skill-outputs/professional-services/10-positioning-ideas.md",
+    "extension": ".md",
+    "basename": "10-positioning-ideas.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Positioning Ideas (Boutique Law)",
+    "description": "Positioning Statement : Kores is the only Melbourne technical partner that builds custom coded intelligence layers for boutique litigators who want to out think Big Law without the overhead. Strategic Rationale : It addresses the \"Missing Middle\"\u2014the space between generic case management (LEAP) and "
+  },
+  {
+    "relative_path": "pm-skill-outputs/professional-services/11-gtm-strategy.md",
+    "extension": ".md",
+    "basename": "11-gtm-strategy.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: GTM Strategy (Boutique Law)",
+    "description": "Direct Outbound (The Sniper) : Weekly personalized Loom \"Discovery Teardowns\" sent to Boutique Partners. High trust; shows immediate technical value. Thought Leadership (The Broadcaster) : LinkedIn content focused on \"The Future of Litigious Intelligence\" and \"Melbourne Legal Market Trends.\" Builds "
+  },
+  {
+    "relative_path": "pm-skill-outputs/professional-services/12-gtm-motions.md",
+    "extension": ".md",
+    "basename": "12-gtm-motions.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: GTM Motions Analysis (Boutique Law)",
+    "description": "Outbound Sales (The Sniper) : 10/10 . Mandatory for high ticket legal services. Demonstrating intelligence via Loom teardowns is the primary hook. Account Based Marketing (ABM) : 9/10 . Melbourne's legal community is geographically and professionally concentrated. Target 20 firms. Partner Marketing "
+  },
+  {
+    "relative_path": "pm-skill-outputs/professional-services/13-lean-canvas.md",
+    "extension": ".md",
+    "basename": "13-lean-canvas.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Lean Canvas (Boutique Law)",
+    "description": "The Discovery Drain : 60% of associate time lost to manual evidence review. Legacy Lag : Current firm software is good for \"Files\" but bad for \"Logic.\" Prestige Vacuum : Small firms look \"amateur\" compared to Big Law digital experience."
+  },
+  {
+    "relative_path": "pm-skill-outputs/professional-services/14-startup-canvas.md",
+    "extension": ".md",
+    "basename": "14-startup-canvas.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Startup Canvas (Boutique Law)",
+    "description": "To equip the world's most elite boutique firms with \"God Mode\" intellectual leverage."
+  },
+  {
+    "relative_path": "pm-skill-outputs/professional-services/15-monetization-strategy.md",
+    "extension": ".md",
+    "basename": "15-monetization-strategy.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Monetization Strategy (Boutique Law)",
+    "description": "Model : High ticket technical implementation + Retainer. Audience Fit : Perfect for Melbourne firms with 5 15 staff handling $1M+ disputes. Unit Economics : Target LTV of $150k+ over 24 months."
+  },
+  {
+    "relative_path": "pm-skill-outputs/professional-services/16-pricing-strategy.md",
+    "extension": ".md",
+    "basename": "16-pricing-strategy.md",
+    "tags": [
+      "canonical"
+    ],
+    "title": "Kores Agency: Pricing Strategy (Boutique Law)",
+    "description": "We anchor on Value Based upfront fees for the surgical implementation, followed by Tiered retainers for continuous intelligence tuning."
+  }
+]
