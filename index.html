@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kores — AI Automation, Growth Strategy & Web Development | Australian Digital Agency</title>
+    <meta name="description"
+        content="Kores builds premium digital ecosystems — AI automation, growth strategy, and web development for Australian SMBs. Growth, built with care.">
+    <link rel="canonical" href="https://kores.com.au/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#2D4A3E">
+    <meta name="msapplication-TileColor" content="#2D4A3E">
+    <meta name="theme-color" content="#2D4A3E">
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kores.com.au/" />
+    <meta property="og:title" content="Kores — Growth, Built With Care" />
+    <meta property="og:description"
+        content="AI automation, growth strategy, and web development for Australian SMBs who want a partner, not a ticket number." />
+    <meta property="og:image" content="https://kores.com.au/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kores — Growth, Built With Care" />
+    <meta name="twitter:description"
+        content="AI automation, growth strategy, and web development for Australian SMBs." />
+    <meta name="twitter:image" content="https://kores.com.au/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap"
+        rel="stylesheet">
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Kores",
+  "description": "Australian digital agency specialising in AI automation, growth strategy, and web development for SMBs.",
+  "url": "https://kores.com.au",
+  "email": "hello@kores.com.au",
+  "areaServed": { "@type": "Country", "name": "Australia" },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Melbourne",
+    "addressRegion": "Victoria",
+    "addressCountry": "AU"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Kores Services",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Premium Web Build", "description": "High-performance conversion-focused website. From $5,000." }},
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web + Workflow Engine", "description": "Website plus AI-powered business automation. From $8,000." }},
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ultimate Growth System", "description": "Full-stack digital presence, automation, and growth strategy. From $15,000." }},
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Automation Sprint", "description": "Targeted automation to remove operational bottlenecks. From $3,000." }},
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Search & Conversion", "description": "SEO and conversion rate optimisation retainer. From $2,000/mo." }},
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Growth Partnership", "description": "Ongoing growth strategy and execution retainer. From $3,000/mo." }}
+    ]
+  }
+}
+</script>
+
+    <style>
+        /* ========================================
+   DESIGN TOKENS
+   ======================================== */
+        :root {
+            --primary: #2D4A3E;
+            --primary-deep: #1F3530;
+            --primary-glow: rgba(45, 74, 62, 0.15);
+            --accent: #C4913B;
+            --accent-light: #D4A85A;
+            --accent-glow: rgba(196, 145, 59, 0.2);
+            --highlight: #8BAF9E;
+            --highlight-soft: rgba(139, 175, 158, 0.12);
+            --neutral-light: #F7F5F0;
+            --neutral-warm: #EDE9E0;
+            --neutral-dark: #1E1E1C;
+            --neutral-mid: #4A4A46;
+            --text: #2C2A26;
+            --text-muted: #7A766D;
+            --white: #FEFDFB;
+            --shadow-sm: 0 2px 8px rgba(30, 30, 28, 0.06);
+            --shadow-md: 0 4px 24px rgba(30, 30, 28, 0.08);
+            --shadow-lg: 0 12px 48px rgba(30, 30, 28, 0.12);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ========================================
+   RESET & BASE
+   ======================================== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--neutral-light);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Skip to content — §1 Accessibility */
+        .skip-to-content {
+            position: absolute;
+            top: -100px;
+            left: 16px;
+            background: var(--primary);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: var(--radius-sm);
+            z-index: 200;
+            font-weight: 600;
+            font-size: 14px;
+            transition: top 0.2s;
+        }
+
+        .skip-to-content:focus {
+            top: 16px;
+        }
+
+        /* ========================================
+   TYPOGRAPHY
+   ======================================== */
+        h1,
+        h2,
+        h3 {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-weight: 400;
+            line-height: 1.15;
+        }
+
+        h1 {
+            font-size: clamp(44px, 6.5vw, 80px);
+        }
+
+        h2 {
+            font-size: clamp(28px, 4vw, 48px);
+        }
+
+        h3 {
+            font-size: clamp(20px, 2.5vw, 28px);
+        }
+
+        .label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: inline-block;
+        }
+
+        /* ========================================
+   NAVIGATION — §9 Active states
+   ======================================== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 0;
+            transition: all 0.4s var(--ease-out-expo);
+        }
+
+        .nav.scrolled {
+            background: rgba(247, 245, 240, 0.85);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            padding: 12px 0;
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+        }
+
+        .nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: 'Instrument Serif', serif;
+            font-size: 28px;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            transition: opacity var(--transition);
+        }
+
+        .nav-logo:hover {
+            opacity: 0.7;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--neutral-mid);
+            transition: color var(--transition);
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--accent);
+            transition: width 0.4s var(--ease-out-expo);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--primary) !important;
+            color: var(--white) !important;
+            padding: 12px 28px;
+            border-radius: 100px;
+            font-weight: 600 !important;
+            font-size: 14px !important;
+            transition: all var(--transition) !important;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .nav-cta:hover {
+            background: var(--primary-deep) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px var(--primary-glow);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 32px;
+            height: 24px;
+            position: relative;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            position: absolute;
+            left: 0;
+            transition: var(--transition);
+            border-radius: 1px;
+        }
+
+        .nav-toggle span:nth-child(1) {
+            top: 0;
+        }
+
+        .nav-toggle span:nth-child(2) {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .nav-toggle span:nth-child(3) {
+            bottom: 0;
+        }
+
+        /* ========================================
+   HERO — Rich visual depth
+   ======================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 120px 0 80px;
+            background: var(--neutral-light);
+            overflow: hidden;
+        }
+
+        /* Animated gradient orbs */
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        .hero-orb-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(139, 175, 158, 0.25) 0%, transparent 70%);
+            top: -10%;
+            right: -5%;
+            animation: orbFloat1 20s ease-in-out infinite;
+        }
+
+        .hero-orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(196, 145, 59, 0.12) 0%, transparent 70%);
+            bottom: 10%;
+            left: -8%;
+            animation: orbFloat2 25s ease-in-out infinite;
+        }
+
+        .hero-orb-3 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(45, 74, 62, 0.1) 0%, transparent 70%);
+            top: 40%;
+            right: 20%;
+            animation: orbFloat3 18s ease-in-out infinite;
+        }
+
+        @keyframes orbFloat1 {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(-40px, 30px) scale(1.05);
+            }
+
+            66% {
+                transform: translate(20px, -20px) scale(0.95);
+            }
+        }
+
+        @keyframes orbFloat2 {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -25px) scale(1.08);
+            }
+
+            66% {
+                transform: translate(-15px, 15px) scale(0.92);
+            }
+        }
+
+        @keyframes orbFloat3 {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(-30px, 20px) scale(1.1);
+            }
+        }
+
+        /* Subtle grid pattern */
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(45, 74, 62, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(45, 74, 62, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 80%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+        }
+
+        .hero .label {
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            color: var(--neutral-dark);
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 em {
+            font-family: 'Instrument Serif', serif;
+            font-style: italic;
+            color: var(--primary);
+            position: relative;
+        }
+
+        /* Accent underline on "care" */
+        .hero h1 em::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--accent-glow);
+            border-radius: 4px;
+            z-index: -1;
+            transform: scaleX(var(--underline-scale, 0));
+            transform-origin: left;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-sub {
+            font-size: clamp(16px, 2vw, 20px);
+            color: var(--text-muted);
+            max-width: 560px;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+        }
+
+        .scroll-indicator span {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scaleY(0.6);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scaleY(1);
+            }
+        }
+
+        /* ========================================
+   BUTTONS
+   ======================================== */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 15px;
+            font-weight: 600;
+            padding: 16px 32px;
+            border-radius: 100px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s var(--ease-out-expo);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-deep);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px var(--primary-glow);
+        }
+
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--primary);
+            font-size: 15px;
+            font-weight: 600;
+            padding: 16px 32px;
+            border-radius: 100px;
+            border: 1.5px solid rgba(45, 74, 62, 0.2);
+            cursor: pointer;
+            transition: all 0.4s var(--ease-out-expo);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* ========================================
+   SECTIONS (SHARED)
+   ======================================== */
+        .section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .section-dark {
+            background: var(--neutral-dark);
+            color: var(--neutral-light);
+        }
+
+        .section-dark .label {
+            color: var(--accent-light);
+        }
+
+        .section-dark h2 {
+            color: var(--white);
+        }
+
+        .section-warm {
+            background: var(--neutral-warm);
+        }
+
+        .section-header {
+            max-width: 640px;
+            margin-bottom: 64px;
+        }
+
+        .section-header .label {
+            margin-bottom: 14px;
+        }
+
+        .section-header h2 {
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 17px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .section-dark .section-header p {
+            color: rgba(247, 245, 240, 0.6);
+        }
+
+        /* ========================================
+   WHAT WE DO — SVG Icons (§4 audit fix)
+   ======================================== */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .pillar-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 44px 36px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.5s var(--ease-out-expo);
+            border: 1px solid rgba(45, 74, 62, 0.04);
+            will-change: transform;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(196, 145, 59, 0.15);
+        }
+
+        .pillar-icon {
+            width: 52px;
+            height: 52px;
+            background: var(--highlight-soft);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            color: var(--primary);
+        }
+
+        .pillar-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .pillar-card h3 {
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .pillar-card p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ========================================
+   SERVICES
+   ======================================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .service-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            transition: all 0.5s var(--ease-out-expo);
+            will-change: transform;
+        }
+
+        .service-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(196, 145, 59, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-item h3 {
+            font-size: 20px;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .service-item p {
+            font-size: 14px;
+            color: rgba(247, 245, 240, 0.5);
+            line-height: 1.7;
+        }
+
+        .service-item .price-signal {
+            margin-top: 20px;
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent-light);
+            letter-spacing: 0.5px;
+            padding: 4px 12px;
+            background: rgba(196, 145, 59, 0.1);
+            border-radius: 100px;
+        }
+
+        /* ========================================
+   WHO IT'S FOR
+   ======================================== */
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .audience-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 36px;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.5s var(--ease-out-expo);
+            border: 1px solid rgba(45, 74, 62, 0.04);
+            will-change: transform;
+        }
+
+        .audience-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .audience-marker {
+            flex-shrink: 0;
+            width: 4px;
+            height: 48px;
+            background: linear-gradient(to bottom, var(--accent), var(--highlight));
+            border-radius: 2px;
+            margin-top: 4px;
+        }
+
+        .audience-card h3 {
+            font-size: 20px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .audience-card p {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        /* ========================================
+   WHY KORES
+   ======================================== */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            align-items: start;
+        }
+
+        .why-content {
+            padding-right: 40px;
+        }
+
+        .why-points {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .why-point {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+        }
+
+        .why-num {
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .why-point h3 {
+            font-size: 18px;
+            color: var(--neutral-dark);
+            margin-bottom: 6px;
+        }
+
+        .why-point p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .why-highlight {
+            background: var(--primary);
+            border-radius: 20px;
+            padding: 48px 40px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Glass-like inner glow */
+        .why-highlight::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(139, 175, 158, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .why-highlight .label {
+            color: var(--accent-light);
+            margin-bottom: 16px;
+        }
+
+        .why-highlight h3 {
+            font-size: 28px;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .why-highlight p {
+            font-size: 15px;
+            color: rgba(247, 245, 240, .7);
+            line-height: 1.7;
+        }
+
+        .why-highlight blockquote {
+            margin-top: 24px;
+            padding: 20px 24px;
+            border-left: 3px solid var(--accent);
+            font-family: 'Instrument Serif', serif;
+            font-size: 22px;
+            font-style: italic;
+            color: rgba(247, 245, 240, .9);
+            line-height: 1.4;
+        }
+
+        /* ========================================
+   PROCESS
+   ======================================== */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            counter-reset: step;
+            position: relative;
+        }
+
+        /* Connector line */
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 12.5%;
+            right: 12.5%;
+            height: 1px;
+            background: linear-gradient(to right, var(--accent), var(--highlight), var(--accent));
+            opacity: 0.3;
+        }
+
+        .process-step {
+            position: relative;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            font-family: 'Instrument Serif', serif;
+            font-size: 32px;
+            color: var(--primary);
+            background: var(--white);
+            border: 1px solid rgba(45, 74, 62, 0.1);
+            border-radius: 50%;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 2;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .process-step h3 {
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .process-step p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ========================================
+   CTA / CONTACT
+   ======================================== */
+        .cta-section {
+            padding: 140px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background depth */
+        .cta-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+        }
+
+        .cta-orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(196, 145, 59, 0.15) 0%, transparent 70%);
+            top: -20%;
+            left: 10%;
+        }
+
+        .cta-orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(139, 175, 158, 0.1) 0%, transparent 70%);
+            bottom: -20%;
+            right: 5%;
+        }
+
+        .cta-content {
+            max-width: 640px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-content .label {
+            margin-bottom: 16px;
+        }
+
+        .cta-content h2 {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .cta-content p {
+            font-size: 18px;
+            color: rgba(247, 245, 240, .55);
+            margin-bottom: 44px;
+            line-height: 1.7;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-accent {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--accent);
+            color: var(--neutral-dark);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 16px 36px;
+            border-radius: 100px;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.4s var(--ease-out-expo);
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(196, 145, 59, 0.3);
+        }
+
+        .btn-outline-light {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--white);
+            font-size: 15px;
+            font-weight: 600;
+            padding: 18px 40px;
+            border-radius: 100px;
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            cursor: pointer;
+            transition: all 0.4s var(--ease-out-expo);
+        }
+
+        .btn-outline-light:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .cta-email {
+            margin-top: 32px;
+            font-size: 14px;
+            color: rgba(247, 245, 240, .35);
+        }
+
+        .cta-email a {
+            color: var(--accent-light);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: rgba(196, 145, 59, 0.3);
+            transition: text-decoration-color var(--transition);
+        }
+
+        .cta-email a:hover {
+            text-decoration-color: var(--accent);
+        }
+
+        /* ========================================
+   FOOTER
+   ======================================== */
+        .footer {
+            background: var(--neutral-dark);
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 40px 0;
+        }
+
+        .footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-family: 'Instrument Serif', serif;
+            font-size: 20px;
+            color: rgba(247, 245, 240, .4);
+        }
+
+        .footer-text {
+            font-size: 13px;
+            color: rgba(247, 245, 240, .25);
+        }
+
+        /* ========================================
+   GSAP SCROLL REVEAL DEFAULTS
+   JS will set these to hidden when GSAP loads
+   ======================================== */
+        .gs-reveal {
+            will-change: transform, opacity;
+        }
+
+        /* ========================================
+   RESPONSIVE
+   ======================================== */
+        @media (max-width: 900px) {
+            .section {
+                padding: 80px 0;
+            }
+
+            .pillars-grid,
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .why-content {
+                padding-right: 0;
+                margin-bottom: 32px;
+            }
+
+            .process-steps {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 32px;
+            }
+
+            .process-steps::before {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(247, 245, 240, 0.98);
+                backdrop-filter: blur(20px);
+                padding: 24px;
+                box-shadow: var(--shadow-md);
+                gap: 16px;
+                border-bottom: 1px solid var(--neutral-warm);
+            }
+
+            .hero {
+                padding: 100px 0 60px;
+                min-height: auto;
+            }
+
+            .section {
+                padding: 64px 0;
+            }
+
+            .pillars-grid,
+            .services-grid,
+            .audience-grid,
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer .container {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+
+            .scroll-indicator {
+                display: none;
+            }
+        }
+
+        /* Reduced motion — §7 audit compliance */
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .gs-reveal {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .hero-orb {
+                animation: none !important;
+            }
+
+            html {
+                scroll-behavior: auto;
+            }
+        }
+        @media (max-width: 768px) {
+            .os-grid { grid-template-columns: 1fr !important; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Skip to content — §1 Accessibility -->
+    <a href="#main" class="skip-to-content">Skip to content</a>
+
+    <!-- ========================================
+     NAVIGATION
+     ======================================== -->
+    <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+        <div class="container">
+            <a href="#" class="nav-logo" aria-label="Kores home">Kores</a>
+            <div class="nav-links" id="navLinks">
+                <a href="#what-we-do">What We Do</a>
+                <a href="#kores-os">Platform</a>
+                <a href="#services">Services</a>
+                <a href="#who-its-for">Who It's For</a>
+                <a href="#why-kores">Why Kores</a>
+                <a href="#process">Process</a>
+                <a href="#contact" class="nav-cta">Get in Touch</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========================================
+     HERO
+     ======================================== -->
+    <section class="hero" id="hero">
+        <!-- Animated background orbs -->
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orb hero-orb-3"></div>
+        <div class="hero-grid"></div>
+
+        <div class="container">
+            <div class="hero-content">
+                <span class="label" id="heroLabel">Growth & Automation Agency</span>
+                <h1 id="heroTitle">Turn traffic into<br>an automated <em>engine.</em></h1>
+                <p class="hero-sub" id="heroSub">We build websites and automate operations for Australian SMBs. We set up the tech so you can grow the business without getting buried in admin.</p>
+                <div class="hero-actions" id="heroActions">
+                    <a href="#contact" class="btn-primary">Claim Your Growth Audit
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14" />
+                            <path d="m12 5 7 7-7 7" />
+                        </svg>
+                    </a>
+                    <a href="#what-we-do" class="btn-secondary">Explore Our Systems</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="scroll-indicator" id="scrollIndicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ========================================
+     WHAT WE DO — SVG icons replacing emoji (§4)
+     ======================================== -->
+    <main id="main">
+        <section class="section section-warm" id="what-we-do">
+            <div class="container">
+                <div class="section-header gs-reveal">
+                    <span class="label">Our Expertise</span>
+                    <h2>Stop paying for websites that don't generate revenue.</h2>
+                    <p>Most agencies deliver a pretty site and disappear. We engineer complete digital systems—blending
+                        AI automation, strategic architecture, and premium development—to turn traffic into qualified
+                        leads.</p>
+                </div>
+
+                <div class="pillars-grid">
+                    <div class="pillar-card gs-reveal">
+                        <div class="pillar-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                            </svg>
+                        </div>
+                        <h3>AI Automation</h3>
+                        <p>Reclaim your time. We implement intelligent systems to handle lead follow-ups, document
+                            processing, and repetitive admin—operating flawlessly while you sleep.</p>
+                    </div>
+                    <div class="pillar-card gs-reveal">
+                        <div class="pillar-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                            </svg>
+                        </div>
+                        <h3>Growth Strategy</h3>
+                        <p>Stop guessing. We map your customer journey, uncover hidden revenue levers, and deploy
+                            data-backed strategies designed exclusively for measurable ROI.</p>
+                    </div>
+                    <div class="pillar-card gs-reveal">
+                        <div class="pillar-icon">
+                            <svg viewBox="0 0 24 24">
+                                <polyline points="16 18 22 12 16 6" />
+                                <polyline points="8 6 2 12 8 18" />
+                            </svg>
+                        </div>
+                        <h3>Web & App Development</h3>
+                        <p>Make a powerful first impression. We build lightning-fast, conversion-optimized platforms
+                            that establish instant authority and turn casual visitors into paying clients.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+     KORES OS PLATFORM
+     ======================================== -->
+        <section class="section section-dark" id="kores-os">
+            <div class="container">
+                <div class="section-header gs-reveal">
+                    <span class="label">Built Into Every Engagement</span>
+                    <h2>Your context never resets.</h2>
+                    <p>Kores OS runs underneath every piece of work we do. It indexes your documents, maps your decisions, and generates context files that every AI tool we use reads automatically. Agents start each session knowing your matter. They don't ask twice.</p>
+                </div>
+
+                <div class="os-grid"
+                    style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px;">
+                    <div class="os-card gs-reveal"
+                        style="background: rgba(255,255,255,0.03); padding: 32px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);">
+                        <div class="label" style="font-size: 10px; margin-bottom: 12px; color: var(--text-muted);">
+                            Knowledge layer</div>
+                        <h3 style="font-size: 20px; font-family: var(--font-sans); margin-bottom: 12px;">Context that compounds
+                            </h3>
+                        <p style="font-size: 14px; color: rgba(247, 245, 240, .6);">Every brief, decision, and precedent gets indexed. When we open a new session on your matter, the agent already knows what came before.</p>
+                    </div>
+                    <div class="os-card gs-reveal"
+                        style="background: rgba(255,255,255,0.03); padding: 32px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);">
+                        <div class="label" style="font-size: 10px; margin-bottom: 12px; color: var(--text-muted);">
+                            Tool-agnostic</div>
+                        <h3 style="font-size: 20px; font-family: var(--font-sans); margin-bottom: 12px;">Works across every tool
+                        </h3>
+                        <p style="font-size: 14px; color: rgba(247, 245, 240, .6);">One run generates context files for Claude, Cursor, and Codex simultaneously. No manual setup. No drift between tools.</p>
+                    </div>
+                    <div class="os-card gs-reveal"
+                        style="background: rgba(255,255,255,0.03); padding: 32px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);">
+                        <div class="label" style="font-size: 10px; margin-bottom: 12px; color: var(--text-muted);">
+                            Local-first</div>
+                        <h3 style="font-size: 20px; font-family: var(--font-sans); margin-bottom: 12px;">Nothing leaves the machine
+                            </h3>
+                        <p style="font-size: 14px; color: rgba(247, 245, 240, .6);">Fully local. No cloud dependency. Appropriate for privileged and confidential work.</p>
+                    </div>
+                </div>
+
+                <div class="gs-reveal" style="margin-top: 48px; text-align: center;">
+                    <p style="text-align:center; font-size:14px; color:var(--highlight); margin-bottom:32px;">
+                    Benchmark: agents with Kores OS context scored 12/12 on real tasks. Agents without scored 2/12.
+                    </p>
+                    <a href="https://kores-os.pages.dev" class="btn-outline-light" target="_blank"
+                        rel="noopener noreferrer">See how it works
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="margin-left: 8px; display: inline-block; vertical-align: middle;">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+     SERVICES
+     ======================================== -->
+        <section class="section section-dark" id="services">
+            <div class="container">
+                <div class="section-header gs-reveal">
+                    <span class="label">Our Solutions</span>
+                    <h2>High-impact packages tailored for your growth stage.</h2>
+                    <p>Whether you need a complete digital overhaul or a targeted automation fix, we scope our
+                        deliverables to eliminate friction and maximize your return.</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-item gs-reveal">
+                        <h3>Premium Web Build</h3>
+                        <p>A high-performance website engineered from the ground up—designed to build trust, rank higher
+                            on Google, and convert visitors efficiently.</p>
+                        <span class="price-signal">From $5,000</span>
+                    </div>
+                    <div class="service-item gs-reveal">
+                        <h3>Web + Workflow Engine</h3>
+                        <p>Your new digital storefront embedded with smart automations. We architect seamless lead
+                            capture and instant customer follow-up to eliminate manual data entry.</p>
+                        <span class="price-signal">From $8,000</span>
+                    </div>
+                    <div class="service-item gs-reveal">
+                        <h3>The Ultimate Growth System</h3>
+                        <p>Our flagship transformation. A premium website, complete AI automation suite, and an
+                            aggressive SEO strategy designed to dominate your local market.</p>
+                        <span class="price-signal">From $15,000</span>
+                    </div>
+                    <div class="service-item gs-reveal">
+                        <h3>AI Automation Sprint</h3>
+                        <p>Keep your current site, upgrade your operations. We plug AI directly into your existing
+                            workflows to cut admin time, accelerate response rates, and reduce overhead.</p>
+                        <span class="price-signal">From $3,000</span>
+                    </div>
+                    <div class="service-item gs-reveal">
+                        <h3>Search & Conversion</h3>
+                        <p>Stop being invisible. We deploy relentless technical SEO and high-intent campaigns to capture
+                            ready-to-buy traffic actively searching for your services.</p>
+                        <span class="price-signal">From $2,000/mo</span>
+                    </div>
+                    <div class="service-item gs-reveal">
+                        <h3>Growth Partnership</h3>
+                        <p>A dedicated technical partner in your corner. We provide continuous system optimization,
+                            development, and strategic execution on a predictable monthly schedule.</p>
+                        <span class="price-signal">From $3,000/mo</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+     WHO IT'S FOR
+     ======================================== -->
+        <section class="section" id="who-its-for">
+            <div class="container">
+                <div class="section-header gs-reveal">
+                    <span class="label">Who We Help</span>
+                    <h2>Engineered for established businesses ready to scale.</h2>
+                    <p>If you have product-market fit but your digital systems are breaking under pressure, we are the
+                        partner that will build your next foundation.</p>
+                </div>
+
+                <div class="audience-grid">
+                    <div class="audience-card gs-reveal">
+                        <div class="audience-marker"></div>
+                        <div>
+                            <h3>Tradies & Service Businesses</h3>
+                            <p>You deliver excellent service, but manual quoting and a dated website are costing you
+                                jobs. We build systems that automate intake and win high-value clients.</p>
+                        </div>
+                    </div>
+                    <div class="audience-card gs-reveal">
+                        <div class="audience-marker"></div>
+                        <div>
+                            <h3>Professional Services</h3>
+                            <p>Accountants, lawyers, and consultants. While competitors struggle with spreadsheets, we
+                                automate your client onboarding and elevate your firm's market authority.</p>
+                        </div>
+                    </div>
+                    <div class="audience-card gs-reveal">
+                        <div class="audience-marker"></div>
+                        <div>
+                            <h3>eCommerce & Retail</h3>
+                            <p>You need a platform that actually sells, not just a standard store. We implement advanced
+                                customer segmentation, automated lifecycle marketing, and frictionless checkouts.</p>
+                        </div>
+                    </div>
+                    <div class="audience-card gs-reveal">
+                        <div class="audience-marker"></div>
+                        <div>
+                            <h3>Growing Startups</h3>
+                            <p>You’ve proven your model, but your tech stack is held together by duct tape. We architect
+                                robust, scalable infrastructure so you can focus entirely on expansion.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+     WHY KORES
+     ======================================== -->
+        <section class="section section-warm" id="why-kores">
+            <div class="container">
+                <div class="section-header gs-reveal">
+                    <span class="label">The Kores Advantage</span>
+                    <h2>Why top Australian businesses trust us.</h2>
+                </div>
+
+                <div class="why-grid">
+                    <div class="why-content">
+                        <div class="why-points">
+                            <div class="why-point gs-reveal">
+                                <div class="why-num">1</div>
+                                <div>
+                                    <h3>Strategy First, Always</h3>
+                                    <p>Execution without strategy is a waste of capital. We aggressively define your
+                                        commercial objectives before writing a single line of code.</p>
+                                </div>
+                            </div>
+                            <div class="why-point gs-reveal">
+                                <div class="why-num">2</div>
+                                <div>
+                                    <h3>AI-Native From Day One</h3>
+                                    <p>We don't tack on AI as an afterthought. Our architectures are fundamentally built
+                                        to work smarter, giving you an unfair operational advantage.</p>
+                                </div>
+                            </div>
+                            <div class="why-point gs-reveal">
+                                <div class="why-num">3</div>
+                                <div>
+                                    <h3>Obsessed With Outcomes</h3>
+                                    <p>Vanity metrics don't pay the bills. We ruthlessly measure what counts—qualified
+                                        leads, conversion rates, and hours saved—optimizing relentlessly.</p>
+                                </div>
+                            </div>
+                            <div class="why-point gs-reveal">
+                                <div class="why-num">4</div>
+                                <div>
+                                    <h3>Australian. Direct. No BS.</h3>
+                                    <p>Based right here in Victoria. We communicate clearly, hit our deadlines, and
+                                        charge transparently. Absolute accountability, zero offshore surprises.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="why-highlight">
+                        <span class="label">Our Philosophy</span>
+                        <h3>Your business isn't just another ticket.</h3>
+                        <p>We deliberately stay boutique. When you partner with Kores, you get direct, founder-level
+                            strategic execution—not a junior account manager reading from a generic playbook.</p>
+                        <blockquote>"Growth, built with care and precision."</blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+     PROCESS
+     ======================================== -->
+        <section class="section" id="process">
+            <div class="container">
+                <div class="section-header gs-reveal" style="text-align:center; max-width:640px; margin:0 auto 64px;">
+                    <span class="label">How We Work</span>
+                    <h2>A streamlined path from friction to flow.</h2>
+                    <p>We've eliminated agency bloat. Our proven 4-step framework guarantees complete transparency,
+                        rapid delivery, and measurable impact.</p>
+                </div>
+
+                <div class="process-steps">
+                    <div class="process-step gs-reveal">
+                        <div class="step-number">01</div>
+                        <h3>Discovery</h3>
+                        <p>A deep dive into your operations, bottlenecks, and growth targets. We identify your
+                            highest-leverage opportunities—zero obligations, zero sales pressure.</p>
+                    </div>
+                    <div class="process-step gs-reveal">
+                        <div class="step-number">02</div>
+                        <h3>Strategy</h3>
+                        <p>We blueprint the entire architecture. You get a crystal-clear roadmap of the deliverables,
+                            timelines, and expected ROI before any commitment.</p>
+                    </div>
+                    <div class="process-step gs-reveal">
+                        <div class="step-number">03</div>
+                        <h3>Build</h3>
+                        <p>Rapid, precision engineering. We construct your ecosystem with weekly progress transparently
+                            shared, integrating your feedback at every critical milestone.</p>
+                    </div>
+                    <div class="process-step gs-reveal">
+                        <div class="step-number">04</div>
+                        <h3>Launch & Scale</h3>
+                        <p>We deploy, monitor, and aggressively optimize. Post-launch, we remain your dedicated
+                            technical partner to continuously drive your business forward.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================
+     CTA / CONTACT
+     ======================================== -->
+    <section class="section section-dark cta-section" id="contact">
+        <div class="cta-orb cta-orb-1"></div>
+        <div class="cta-orb cta-orb-2"></div>
+        <div class="container">
+            <div class="cta-grid"
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;">
+                <div class="cta-content" style="text-align: left;">
+                    <span class="label gs-reveal">Take The First Step</span>
+                    <h2 class="gs-reveal" style="font-size: clamp(32px, 4vw, 48px);">Stop leaving money on the table.
+                    </h2>
+                    <p class="gs-reveal" style="margin-bottom: 32px;">Book your complimentary Growth Audit today. We'll
+                        map out precisely how custom web
+                        architecture and AI automation can rapidly scale your business.</p>
+                    <div class="cta-buttons gs-reveal" style="justify-content: flex-start;">
+                        <a href="https://cal.com/kores/discovery" class="btn-accent" target="_blank"
+                            rel="noopener">Claim Your Growth Audit
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="cta-form-container gs-reveal"
+                    style="background: rgba(255, 255, 255, 0.03); padding: 40px; border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);">
+                    <h3 style="margin-bottom: 24px; font-size: 24px;">Or Send a Message</h3>
+                    <form action="https://api.web3forms.com/submit" method="POST" id="contactForm" class="contact-form"
+                        style="display: flex; flex-direction: column; gap: 16px;">
+                        <input type="hidden" name="access_key" value="0dc07652-c31f-4450-9e51-6d2a4c609e7e">
+
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Your Name" required
+                                style="width: 100%; padding: 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white; font-family: inherit;">
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Work Email" required
+                                style="width: 100%; padding: 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white; font-family: inherit;">
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" placeholder="How can we help you scale?" required rows="4"
+                                style="width: 100%; padding: 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white; font-family: inherit; resize: vertical;"></textarea>
+                        </div>
+
+                        <!-- Honeypot Spam Protection -->
+                        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+                        <button type="submit" class="btn-accent"
+                            style="width: 100%; justify-content: center; margin-top: 8px;">Submit Inquiry</button>
+                    </form>
+                    <div id="formResult" style="margin-top: 16px; font-size: 14px; text-align: center; display: none;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+     FOOTER
+     ======================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top"
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 24px;">
+                <span class="footer-logo">Kores</span>
+                <div class="footer-socials" style="display: flex; gap: 24px;">
+                    <a href="#" class="social-link" title="LinkedIn"
+                        style="color: rgba(255,255,255,0.7); transition: color 0.3s ease;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect x="2" y="9" width="4" height="12" />
+                            <circle cx="4" cy="4" r="2" />
+                        </svg>
+                        <!-- TODO: Add Kores LinkedIn URL -->
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;">
+                <span class="footer-text">© 2026 Kores. Growth, built with care. Melbourne, Australia.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================
+     GSAP + ScrollTrigger CDN
+     ======================================== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+
+            // Check reduced motion preference
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReducedMotion) {
+                document.querySelectorAll('.gs-reveal').forEach(el => {
+                    el.style.opacity = '1';
+                    el.style.visibility = 'visible';
+                });
+                return;
+            }
+
+            // Wait for GSAP to load
+            const initGSAP = () => {
+                if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+                    setTimeout(initGSAP, 100);
+                    return;
+                }
+
+                gsap.registerPlugin(ScrollTrigger);
+
+                // ---- SET INITIAL HERO STATE (hidden via JS, not CSS) ----
+                gsap.set(['#heroLabel', '#heroTitle', '#heroSub', '#heroActions', '#scrollIndicator'], {
+                    opacity: 0,
+                    y: 24
+                });
+
+                // ---- HERO ANIMATION SEQUENCE (Apple-style stagger) ----
+                const heroTL = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.2 });
+
+                heroTL
+                    .to('#heroLabel', { opacity: 1, y: 0, duration: 0.8 })
+                    .to('#heroTitle', { opacity: 1, y: 0, duration: 1 }, '-=0.5')
+                    .to('#heroSub', { opacity: 1, y: 0, duration: 0.8 }, '-=0.6')
+                    .to('#heroActions', { opacity: 1, y: 0, duration: 0.8 }, '-=0.5')
+                    .to('#scrollIndicator', { opacity: 1, y: 0, duration: 0.6 }, '-=0.3');
+
+                // Animate the "care" underline via CSS custom property
+                setTimeout(() => {
+                    const em = document.querySelector('.hero h1 em');
+                    if (em) em.style.setProperty('--underline-scale', '1');
+                }, 1200);
+
+                // ---- SCROLL-TRIGGERED SECTION REVEALS ----
+                // Set initial state for all gs-reveal elements via JS
+                gsap.set('.gs-reveal', { y: 40, opacity: 0 });
+
+                // Batch reveal for gs-reveal elements
+                ScrollTrigger.batch('.gs-reveal', {
+                    onEnter: (batch) => {
+                        gsap.to(batch, {
+                            opacity: 1,
+                            y: 0,
+                            stagger: 0.12,
+                            duration: 0.9,
+                            ease: 'expo.out',
+                        });
+                    },
+                    start: 'top 88%',
+                    once: true,
+                });
+
+                // ---- PARALLAX EFFECTS (Apple-style depth) ----
+                // Hero orbs gentle parallax
+                gsap.to('.hero-orb-1', {
+                    y: -100,
+                    scrollTrigger: {
+                        trigger: '.hero',
+                        start: 'top top',
+                        end: 'bottom top',
+                        scrub: 1.5,
+                    }
+                });
+
+                gsap.to('.hero-orb-2', {
+                    y: -60,
+                    scrollTrigger: {
+                        trigger: '.hero',
+                        start: 'top top',
+                        end: 'bottom top',
+                        scrub: 2,
+                    }
+                });
+
+                // Hero content parallax (content moves up slightly as you scroll — no opacity fade)
+                gsap.to('.hero-content', {
+                    y: -50,
+                    scrollTrigger: {
+                        trigger: '.hero',
+                        start: 'top top',
+                        end: '80% top',
+                        scrub: 1,
+                    }
+                });
+
+
+                // Scroll indicator fades out
+                gsap.to('#scrollIndicator', {
+                    opacity: 0,
+                    scrollTrigger: {
+                        trigger: '.hero',
+                        start: '10% top',
+                        end: '25% top',
+                        scrub: true,
+                    }
+                });
+
+                // ---- SECTION HEADERS — text reveal with slight scale (one-shot, not scrub) ----
+                document.querySelectorAll('.section-header h2').forEach(h2 => {
+                    gsap.from(h2, {
+                        scale: 0.97,
+                        opacity: 0.6,
+                        duration: 0.8,
+                        ease: 'expo.out',
+                        scrollTrigger: {
+                            trigger: h2,
+                            start: 'top 85%',
+                            once: true,
+                        }
+                    });
+                });
+
+                // ---- WHY HIGHLIGHT CARD — subtle float ----
+                gsap.fromTo('.why-highlight',
+                    { y: 40, opacity: 0 },
+                    {
+                        y: -10,
+                        opacity: 1,
+                        scrollTrigger: {
+                            trigger: '.why-highlight',
+                            start: 'top 85%',
+                            end: 'bottom 20%',
+                            scrub: 2,
+                        }
+                    }
+                );
+
+            };
+
+            initGSAP();
+
+            // ---- NAVIGATION ----
+            const nav = document.getElementById('nav');
+            const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+            const sections = document.querySelectorAll('section[id]');
+
+            // Scroll effect
+            window.addEventListener('scroll', () => {
+                nav.classList.toggle('scrolled', window.pageYOffset > 60);
+            }, { passive: true });
+
+            // Active nav link tracking — §9
+            const observerOptions = { threshold: 0.3, rootMargin: '-80px 0px 0px 0px' };
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => link.classList.remove('active'));
+                        const activeLink = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+                        if (activeLink) activeLink.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => sectionObserver.observe(section));
+
+            // Mobile nav toggle
+            const navToggle = document.getElementById('navToggle');
+            const navLinksEl = document.getElementById('navLinks');
+
+            navToggle.addEventListener('click', () => {
+                navLinksEl.classList.toggle('open');
+                const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+                navToggle.setAttribute('aria-expanded', !expanded);
+            });
+
+            navLinksEl.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinksEl.classList.remove('open');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // Smooth scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const offset = 80;
+                        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                        window.scrollTo({ top, behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // Web3Forms AJAX Submission Handler
+            const contactForm = document.querySelector('.contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+                    const submitBtn = this.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = 'Sending...';
+                    try {
+                        const response = await fetch('https://api.web3forms.com/submit', {
+                            method: 'POST',
+                            body: new FormData(this)
+                        });
+                        const data = await response.json();
+                        if (data.success) {
+                            this.innerHTML = '<div style="text-align:center;padding:32px 0;"><p style="color:#8BAF9E;font-size:18px;margin-bottom:8px;">✓ Message received.</p><p style="color:rgba(255,255,255,0.7);font-size:15px;">We\'ll be in touch within 24 hours.</p></div>';
+                        } else {
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = originalText;
+                            alert('Something went wrong. Email us at hello@kores.com.au');
+                        }
+                    } catch (err) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalText;
+                        alert('Something went wrong. Email us at hello@kores.com.au');
+                    }
+                });
+            }
+
+        });
+    </script>
+
+    <!-- HubSpot Tracking -->
+    <script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/443031881.js"></script>
+</body>
+
+</html>
