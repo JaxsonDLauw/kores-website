@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kores OS — The Operating System for AI-Native Businesses</title>
+    <!-- OG Meta Tags -->
+    <meta property="og:title" content="Kores OS — The Operating System for AI-Native Businesses">
+    <meta property="og:description" content="Deploy a fully local, queryable knowledge layer that integrates with your entire workspace.">
+    <meta property="og:image" content="https://kores-os.pages.dev/og-image.png">
+    <meta property="og:url" content="https://kores-os.pages.dev">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" onload="document.body.classList.add('fonts-loaded')">
+    
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #2D4A3E; /* Deep Forest Sage */
+            --accent: #C4913B; /* Warm Ochre */
+            --highlight: #8BAF9E; /* Soft Sage */
+            --light: #F7F5F0; /* Ivory */
+            --dark: #1E1E1C; /* Rich Charcoal */
+            --surface: #242422; /* Slightly lighter dark for cards */
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark);
+            color: var(--light);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        h1, h2, h3, .serif {
+            font-family: 'Instrument Serif', serif;
+            font-weight: 400;
+            margin: 0;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 48px;
+            box-sizing: border-box;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        nav.scrolled {
+            padding: 16px 48px;
+            background: rgba(30, 30, 28, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(139, 175, 158, 0.1);
+        }
+        .nav-logo {
+            font-size: 22px;
+            color: var(--highlight);
+        }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            font-size: 14px;
+            color: var(--highlight);
+        }
+        .nav-links a:hover {
+            color: var(--light);
+            transition: color 0.2s ease;
+        }
+
+        /* Gradient Orbs for Background */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: var(--primary);
+            top: -200px;
+            left: -200px;
+            animation: float 20s ease-in-out infinite alternate;
+        }
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: var(--accent);
+            bottom: -150px;
+            right: -100px;
+            animation: float 25s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(100px, 50px) scale(1.1); }
+            100% { transform: translate(-50px, 150px) scale(0.9); }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 48px;
+            box-sizing: border-box;
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        .hero h1 {
+            font-size: clamp(72px, 10vw, 120px);
+            color: var(--light);
+            line-height: 1;
+            margin-bottom: 24px;
+        }
+        .hero p {
+            font-size: 22px;
+            color: var(--highlight);
+            max-width: 600px;
+            margin-bottom: 48px;
+        }
+        .hero-ctas {
+            display: flex;
+            gap: 16px;
+        }
+        .cta-primary {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 16px 32px;
+            border-radius: 100px;
+            font-weight: 500;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .cta-primary:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+        .cta-secondary {
+            background: transparent;
+            color: var(--light);
+            padding: 16px 32px;
+            border-radius: 100px;
+            border: 1px solid rgba(247, 245, 240, 0.2);
+            font-weight: 500;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+        .cta-secondary:hover {
+            background: rgba(247, 245, 240, 0.05);
+            border-color: rgba(247, 245, 240, 0.4);
+        }
+
+        /* Section Spacing */
+        section {
+            padding: 120px 0;
+        }
+        .section-header {
+            margin-bottom: 64px;
+        }
+        .section-header h2 {
+            font-size: 48px;
+            color: var(--light);
+            margin-bottom: 16px;
+        }
+        .section-header p {
+            font-size: 18px;
+            color: var(--highlight);
+            max-width: 600px;
+        }
+
+        /* Problem Section */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .problem-card {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(139, 175, 158, 0.1);
+        }
+        .problem-card h3 {
+            font-size: 28px;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+        .problem-card p {
+            color: var(--light);
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        /* Features Section */
+        .feature-row {
+            display: flex;
+            padding: 48px 0;
+            border-top: 1px solid rgba(139, 175, 158, 0.1);
+        }
+        .feature-number {
+            flex: 0 0 100px;
+            font-size: 24px;
+            color: var(--highlight);
+        }
+        .feature-content h3 {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+        .feature-content p {
+            font-size: 18px;
+            color: var(--highlight);
+            line-height: 1.6;
+            max-width: 700px;
+        }
+        .feature-row:last-child {
+            border-bottom: 1px solid rgba(139, 175, 158, 0.1);
+        }
+
+        /* Benchmark Section */
+        .benchmark-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            background: var(--surface);
+            padding: 64px;
+            border-radius: 12px;
+            border: 1px solid rgba(139, 175, 158, 0.1);
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 80px;
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+        .stat-label {
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .stat-cold .stat-number { color: rgba(247, 245, 240, 0.3); }
+        .stat-cold .stat-label { color: rgba(247, 245, 240, 0.5); }
+        .stat-warm .stat-number { color: var(--accent); }
+        .stat-warm .stat-label { color: var(--highlight); }
+
+        /* Quick Start */
+        .code-block {
+            background: #111111;
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(139, 175, 158, 0.1);
+            font-family: monospace;
+            font-size: 16px;
+            color: var(--highlight);
+            line-height: 1.8;
+            overflow-x: auto;
+            position: relative;
+        }
+        .code-block::before {
+            content: '';
+            display: block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff5f56;
+            box-shadow: 20px 0 0 #ffbd2e, 40px 0 0 #27c93f;
+            margin-bottom: 24px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px;
+            text-align: center;
+            border-top: 1px solid rgba(139, 175, 158, 0.1);
+            color: rgba(247, 245, 240, 0.5);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 56px; }
+            .hero p { font-size: 18px; }
+            .hero-ctas { flex-direction: column; width: 100%; max-width: 300px; }
+            .feature-row { flex-direction: column; gap: 16px; }
+            .feature-number { flex: none; }
+            .benchmark-grid { grid-template-columns: 1fr; padding: 24px; gap: 32px; }
+            nav { padding: 16px 20px; flex-direction: column; gap: 12px; text-align: center; }
+            nav.scrolled { padding: 12px 20px; }
+            .nav-links { gap: 16px; flex-wrap: wrap; justify-content: center; }
+            .container { padding: 0 20px; }
+            .problem-grid { grid-template-columns: 1fr; }
+            .problem-card { padding: 24px; }
+            .code-block { padding: 24px; font-size: 14px; }
+        }
+
+        /* ========================================
+           LIVE DEMO SECTION
+           ======================================== */
+        .demo-section {
+          background: #1a1a18;
+          border-top: 1px solid rgba(139,175,158,0.08);
+          padding: 100px 48px;
+        }
+        .demo-inner {
+          max-width: 1100px;
+          margin: 0 auto;
+        }
+        .demo-header {
+          text-align: center;
+          margin-bottom: 56px;
+        }
+        .demo-eyebrow {
+          font-size: 11px;
+          letter-spacing: 0.15em;
+          text-transform: uppercase;
+          color: var(--accent);
+          margin-bottom: 16px;
+        }
+        .demo-headline {
+          font-size: clamp(36px, 5vw, 52px);
+          color: var(--light);
+          margin-bottom: 16px;
+        }
+        .demo-subhead {
+          font-size: 17px;
+          color: var(--highlight);
+          max-width: 520px;
+          margin: 0 auto 20px;
+          line-height: 1.6;
+        }
+        .demo-badge {
+          display: inline-block;
+          font-size: 12px;
+          color: var(--highlight);
+          border: 1px solid rgba(139,175,158,0.3);
+          border-radius: 100px;
+          padding: 4px 14px;
+        }
+
+        /* Tab bar */
+        .demo-tabs {
+          display: flex;
+          gap: 4px;
+          border-bottom: 1px solid rgba(139,175,158,0.1);
+          margin-bottom: 40px;
+          overflow-x: auto;
+          scrollbar-width: none;
+        }
+        .demo-tabs::-webkit-scrollbar { display: none; }
+        .demo-tab {
+          background: none;
+          border: none;
+          border-bottom: 2px solid transparent;
+          color: rgba(139,175,158,0.5);
+          font-family: 'DM Sans', sans-serif;
+          font-size: 14px;
+          padding: 12px 20px;
+          cursor: pointer;
+          white-space: nowrap;
+          transition: all 0.2s ease;
+          margin-bottom: -1px;
+        }
+        .demo-tab:hover { color: var(--highlight); }
+        .demo-tab.active {
+          color: var(--accent);
+          border-bottom-color: var(--accent);
+        }
+
+        /* Skeleton loader */
+        .demo-skeleton-wrap { padding: 24px 0; }
+        .demo-skeleton {
+          height: 16px;
+          background: rgba(139,175,158,0.08);
+          border-radius: 4px;
+          margin-bottom: 12px;
+          width: 100%;
+          animation: pulse 1.5s ease-in-out infinite alternate;
+        }
+        @keyframes pulse {
+          from { opacity: 0.4; }
+          to { opacity: 0.7; }
+        }
+
+        /* Stat cards */
+        .demo-stat-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+          margin-bottom: 32px;
+        }
+        .demo-stat-card {
+          background: var(--surface);
+          border: 1px solid rgba(139,175,158,0.1);
+          border-radius: 12px;
+          padding: 28px 24px;
+        }
+        .demo-stat-number {
+          font-family: 'Instrument Serif', serif;
+          font-size: 44px;
+          color: var(--accent);
+          line-height: 1;
+          margin-bottom: 8px;
+        }
+        .demo-stat-label {
+          font-size: 12px;
+          text-transform: uppercase;
+          letter-spacing: 0.1em;
+          color: var(--highlight);
+        }
+
+        /* Classification bar */
+        .demo-class-bar-wrap { margin-bottom: 8px; }
+        .demo-class-label {
+          display: flex;
+          justify-content: space-between;
+          font-size: 13px;
+          color: var(--highlight);
+          margin-bottom: 6px;
+        }
+        .demo-class-bar-track {
+          height: 6px;
+          background: rgba(139,175,158,0.1);
+          border-radius: 3px;
+          overflow: hidden;
+          margin-bottom: 12px;
+        }
+        .demo-class-bar-fill {
+          height: 100%;
+          border-radius: 3px;
+          width: 0;
+          transition: width 1s ease;
+        }
+
+        /* Skills list */
+        .demo-search-input {
+          width: 100%;
+          background: rgba(139,175,158,0.04);
+          border: 1px solid rgba(139,175,158,0.15);
+          border-radius: 8px;
+          color: var(--light);
+          font-family: 'DM Sans', sans-serif;
+          font-size: 15px;
+          padding: 12px 16px;
+          box-sizing: border-box;
+          margin-bottom: 20px;
+          outline: none;
+          transition: border-color 0.2s;
+        }
+        .demo-search-input:focus {
+          border-color: var(--accent);
+        }
+        .demo-skill-row {
+          display: flex;
+          align-items: flex-start;
+          gap: 12px;
+          padding: 14px 0;
+          border-bottom: 1px solid rgba(139,175,158,0.06);
+        }
+        .demo-skill-name {
+          font-size: 14px;
+          font-weight: 500;
+          color: var(--light);
+          min-width: 200px;
+        }
+        .demo-skill-badge {
+          font-size: 11px;
+          background: rgba(45,74,62,0.5);
+          color: var(--highlight);
+          border-radius: 4px;
+          padding: 2px 8px;
+          white-space: nowrap;
+        }
+        .demo-skill-desc {
+          font-size: 13px;
+          color: rgba(139,175,158,0.7);
+          line-height: 1.4;
+        }
+        .demo-count-label {
+          font-size: 13px;
+          color: rgba(139,175,158,0.5);
+          margin-bottom: 16px;
+        }
+
+        /* Objects list */
+        .demo-object-row {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 12px 0;
+          border-bottom: 1px solid rgba(139,175,158,0.06);
+        }
+        .demo-object-name {
+          flex: 1;
+          font-size: 14px;
+          color: var(--light);
+        }
+        .demo-object-type {
+          font-size: 11px;
+          border-radius: 4px;
+          padding: 2px 8px;
+        }
+        .demo-type-config { 
+          background: rgba(196,145,59,0.15); 
+          color: var(--accent); 
+        }
+        .demo-type-decision { 
+          background: rgba(45,74,62,0.4); 
+          color: var(--highlight); 
+        }
+        .demo-type-concept { 
+          background: rgba(139,175,158,0.1); 
+          color: var(--highlight); 
+        }
+        .demo-type-lead { 
+          background: rgba(196,145,59,0.08); 
+          color: rgba(196,145,59,0.7); 
+        }
+        .demo-conf-track {
+          width: 80px;
+          height: 4px;
+          background: rgba(196,145,59,0.1);
+          border-radius: 2px;
+          overflow: hidden;
+        }
+        .demo-conf-fill {
+          height: 100%;
+          background: var(--accent);
+          border-radius: 2px;
+        }
+
+        /* Search tab */
+        .demo-search-results {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 32px;
+        }
+        .demo-result-col-title {
+          font-size: 11px;
+          text-transform: uppercase;
+          letter-spacing: 0.1em;
+          color: rgba(139,175,158,0.5);
+          margin-bottom: 12px;
+        }
+        .demo-result-row {
+          padding: 10px 0;
+          border-bottom: 1px solid rgba(139,175,158,0.06);
+        }
+        .demo-result-name {
+          font-size: 14px;
+          font-weight: 500;
+          color: var(--light);
+          margin-bottom: 4px;
+        }
+        .demo-result-sub {
+          font-size: 12px;
+          color: rgba(139,175,158,0.6);
+        }
+        .demo-chips {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin-bottom: 24px;
+        }
+        .demo-chip {
+          font-size: 13px;
+          background: rgba(139,175,158,0.06);
+          border: 1px solid rgba(139,175,158,0.15);
+          border-radius: 100px;
+          padding: 6px 14px;
+          color: var(--highlight);
+          cursor: pointer;
+          transition: all 0.2s;
+        }
+        .demo-chip:hover {
+          background: rgba(196,145,59,0.1);
+          border-color: var(--accent);
+          color: var(--accent);
+        }
+
+        /* Benchmark tab */
+        .demo-bench-hero {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 48px;
+          margin-bottom: 56px;
+        }
+        .demo-bench-score {
+          text-align: center;
+        }
+        .demo-bench-number {
+          font-family: 'Instrument Serif', serif;
+          font-size: 96px;
+          line-height: 1;
+        }
+        .demo-bench-cold { color: #4a6358; }
+        .demo-bench-warm { color: var(--accent); }
+        .demo-bench-label {
+          font-size: 14px;
+          color: var(--highlight);
+          margin-top: 8px;
+        }
+        .demo-bench-vs {
+          font-size: 24px;
+          color: var(--highlight);
+        }
+        .demo-task-row {
+          display: grid;
+          grid-template-columns: 160px 1fr 1fr 60px;
+          align-items: center;
+          gap: 16px;
+          padding: 16px 0;
+          border-bottom: 1px solid rgba(139,175,158,0.06);
+        }
+        .demo-task-name {
+          font-size: 13px;
+          color: var(--highlight);
+        }
+        .demo-bar-wrap { position: relative; }
+        .demo-bar-track {
+          height: 8px;
+          background: rgba(139,175,158,0.08);
+          border-radius: 4px;
+          overflow: hidden;
+        }
+        .demo-bar-cold { background: rgba(74,99,88,0.4); }
+        .demo-bar-warm { background: var(--accent); }
+        .demo-bar-fill {
+          height: 100%;
+          border-radius: 4px;
+          width: 0;
+          transition: width 0.8s ease;
+        }
+        .demo-bar-label {
+          font-size: 11px;
+          color: rgba(139,175,158,0.4);
+          margin-bottom: 4px;
+        }
+        .demo-task-score {
+          font-size: 13px;
+          color: var(--accent);
+          text-align: right;
+        }
+        .demo-bench-footer {
+          font-size: 13px;
+          color: rgba(139,175,158,0.4);
+          text-align: center;
+          margin-top: 32px;
+        }
+
+        /* LLM Section */
+        .llm-section { padding: 120px 0; }
+        .llm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 64px; }
+        .llm-card { background: var(--surface); border: 1px solid rgba(139,175,158,0.1); border-radius: 12px; padding: 40px; }
+        .llm-card-title { font-family: 'Instrument Serif', serif; font-size: 26px; color: var(--light); margin-bottom: 12px; }
+        .llm-card-body { font-size: 15px; color: var(--highlight); line-height: 1.7; margin-bottom: 24px; }
+        .llm-code { background: #111; border-radius: 8px; padding: 20px; font-family: monospace; font-size: 13px; color: var(--highlight); line-height: 1.8; overflow-x: auto; }
+        .llm-code .c { color: rgba(139,175,158,0.4); }
+        .llm-footer-note { text-align: center; font-size: 16px; color: var(--highlight); font-style: italic; margin-top: 48px; padding-top: 48px; border-top: 1px solid rgba(139,175,158,0.08); }
+
+        /* Use Cases */
+        .usecases-section { padding: 120px 0; background: #1a1a18; }
+        .usecases-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 64px; }
+        .usecase-card { background: var(--surface); border: 1px solid rgba(139,175,158,0.1); border-radius: 12px; padding: 40px; }
+        .usecase-accent-line { width: 40px; height: 3px; background: var(--accent); border-radius: 2px; margin-bottom: 24px; }
+        .usecase-title { font-family: 'Instrument Serif', serif; font-size: 24px; color: var(--light); margin-bottom: 16px; }
+        .usecase-body { font-size: 15px; color: var(--highlight); line-height: 1.7; }
+
+        /* CTA */
+        .cta-section { padding: 140px 48px; text-align: center; border-top: 1px solid rgba(139,175,158,0.08); }
+        .cta-inner { max-width: 640px; margin: 0 auto; }
+        .cta-eyebrow { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; }
+        .cta-headline { font-family: 'Instrument Serif', serif; font-size: clamp(40px, 6vw, 56px); color: var(--light); line-height: 1.1; margin-bottom: 24px; }
+        .cta-body { font-size: 18px; color: var(--highlight); line-height: 1.7; margin-bottom: 40px; }
+        .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .cta-note { margin-top: 20px; font-size: 13px; color: rgba(139,175,158,0.4); }
+
+        /* Positioning */
+        .positioning-section { padding: 140px 48px; text-align: center; border-top: 1px solid rgba(139,175,158,0.05); }
+        .positioning-line1 { font-size: 22px; color: var(--highlight); margin-bottom: 16px; }
+        .positioning-line2 { font-family: 'Instrument Serif', serif; font-size: clamp(52px, 8vw, 80px); color: var(--light); line-height: 1.05; margin-bottom: 40px; }
+        .positioning-line3 { font-size: 18px; color: var(--highlight); max-width: 540px; margin: 0 auto; line-height: 1.7; }
+
+        @media (max-width: 768px) {
+          .llm-grid { grid-template-columns: 1fr; }
+          .usecases-grid { grid-template-columns: 1fr; }
+          .usecases-section { padding: 60px 0; }
+          .cta-section { padding: 80px 24px; }
+          .cta-buttons { flex-direction: column; align-items: center; }
+          .positioning-section { padding: 80px 24px; }
+          .positioning-line2 { font-size: 44px; }
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+          .demo-section { padding: 60px 24px; }
+          .demo-stat-grid { grid-template-columns: repeat(2, 1fr); }
+          .demo-search-results { grid-template-columns: 1fr; }
+          .demo-bench-hero { gap: 24px; }
+          .demo-bench-number { font-size: 64px; }
+          .demo-task-row { 
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto;
+          }
+          .demo-task-name { grid-column: 1 / -1; }
+          .demo-task-score { grid-column: 1 / -1; text-align: left; }
+        }
+
+        /* Setup Wizard Modal */
+        .wizard-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 15, 12, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+        }
+        .wizard-modal {
+            background: rgba(36, 36, 34, 0.95);
+            border: 1px solid rgba(139, 175, 158, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            border-radius: 16px;
+            width: 90%; max-width: 600px;
+            padding: 40px; position: relative;
+            transform: translateY(30px) scale(0.95);
+            opacity: 0; display: flex; flex-direction: column; gap: 24px;
+        }
+        .wizard-close {
+            position: absolute; top: 24px; right: 24px;
+            background: transparent; border: none;
+            color: var(--highlight); font-size: 24px; cursor: pointer;
+        }
+        .wizard-close:hover { color: var(--light); }
+        .wizard-title { font-family: 'Instrument Serif', serif; font-size: 32px; color: var(--light); margin: 0; }
+        .wizard-field { display: flex; flex-direction: column; gap: 8px; }
+        .wizard-label { font-size: 13px; color: var(--highlight); text-transform: uppercase; letter-spacing: 0.1em; }
+        .wizard-select, .wizard-input {
+            width: 100%; padding: 12px 16px;
+            background: rgba(10, 15, 12, 0.5); border: 1px solid rgba(139, 175, 158, 0.2);
+            border-radius: 8px; color: var(--light); font-size: 15px; font-family: inherit;
+        }
+        .wizard-input:focus, .wizard-select:focus { outline: none; border-color: var(--accent); }
+        .wizard-result {
+            margin-top: 16px; background: #111; border-radius: 8px;
+            border: 1px solid rgba(139,175,158,0.2); position: relative;
+        }
+        .wizard-textarea {
+            width: 100%; height: 180px; background: transparent; border: none;
+            padding: 16px; color: var(--light); font-family: monospace; font-size: 13px;
+            resize: none; outline: none; box-sizing: border-box;
+        }
+        .wizard-copy {
+            position: absolute; bottom: 12px; right: 12px;
+            background: var(--primary); color: var(--light);
+            border: none; padding: 6px 12px; border-radius: 6px; font-size: 13px; cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .wizard-copy:hover { opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <nav id="navbar">
+        <div class="nav-logo serif">Kores OS</div>
+        <div class="nav-links">
+  <a href="docs.html">Docs</a>
+  <a href="#live-demo">Demo</a>
+  <a href="#wizard">Setup</a>
+  <a href="https://cal.com/kores/discovery" target="_blank">Kores Agency ↗</a>
+</div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero -->
+        <section class="hero">
+            <h1 class="hero-el">Kores OS</h1>
+            <p class="hero-el" style="max-width: 800px;">Cross-tool context persistence. Pre-built workflow skills. A knowledge layer that ties them together.</p>
+            <div class="hero-ctas hero-el">
+                <a href="https://github.com/JaxsonDLauw/kores-os" class="cta-primary">View on GitHub &rarr;</a>
+                <a href="https://cal.com/kores/discovery" class="cta-secondary" target="_blank">Book a call</a>
+            </div>
+            <div class="hero-el" style="margin-top: 48px; display: flex; gap: 24px; align-items: center; color: var(--highlight); font-size: 16px;">
+                <span class="serif" style="font-size: 28px; color: rgba(247, 245, 240, 0.4);">2/12 cold</span>
+                <span style="opacity: 0.6; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em;">versus</span>
+                <span class="serif" style="font-size: 28px; color: var(--accent);">12/12 warm</span>
+            </div>
+            <div class="hero-el" style="margin-top: 12px; color: var(--highlight); opacity: 0.5; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em;">
+                retrieval accuracy across 4 real workflow tasks
+            </div>
+        </section>
+
+        <!-- Problem -->
+        <section>
+            <div class="section-header">
+                <h2>The Problem</h2>
+                <p>AI agents are fast, but they hallucinate when they lack deep, structural context. Unstructured files aren't enough.</p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="serif" style="font-size: 20px; color: var(--highlight); margin-bottom: 12px;">01</div>
+                    <h3 class="serif">Context Loss</h3>
+                    <p>Standard agents read one file at a time, missing the broader architectural principles and business logic.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="serif" style="font-size: 20px; color: var(--highlight); margin-bottom: 12px;">02</div>
+                    <h3 class="serif">Stale Patterns</h3>
+                    <p>Documentation decays. Without a living object graph, AI falls back on generic, outdated training data.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="serif" style="font-size: 20px; color: var(--highlight); margin-bottom: 12px;">03</div>
+                    <h3 class="serif">Tool Blindness</h3>
+                    <p>Scripts and deployment commands are buried in wikis instead of exposed as executable capabilities.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- What it does -->
+        <section>
+            <div class="section-header">
+                <h2>How Kores OS Solves This</h2>
+            </div>
+            
+            <div class="feature-row">
+                <div class="feature-number serif">01</div>
+                <div class="feature-content">
+                    <h3 class="serif">Object-Oriented RAG</h3>
+                    <p>Instead of chunking text blindly, Kores OS maps your agency into an explicit relational graph. When an agent asks about your architecture, it receives the exact typed schema.</p>
+                </div>
+            </div>
+            <div class="feature-row">
+                <div class="feature-number serif">02</div>
+                <div class="feature-content">
+                    <h3 class="serif">Agent Skill Registry</h3>
+                    <p>Five workflow skills built and benchmarked against real tasks — not synthetic evals.</p>
+                    <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 12px; font-size: 15px;">
+                        <div><strong style="color: var(--light); font-weight: 500;">kores-copywriter:</strong> <span style="color: var(--highlight);">Write for action, not applause, with audience-aware, explicitly briefed drafts.</span></div>
+                        <div><strong style="color: var(--light); font-weight: 500;">kores-researcher:</strong> <span style="color: var(--highlight);">Execute continuous, deterministic deep research instead of surface-level browsing.</span></div>
+                        <div><strong style="color: var(--light); font-weight: 500;">kores-seo:</strong> <span style="color: var(--highlight);">Actionable audits based on the current state, not random general checklists.</span></div>
+                        <div><strong style="color: var(--light); font-weight: 500;">kores-outreach:</strong> <span style="color: var(--highlight);">High-intent outbound through strict source qualification, not scraping and blasting.</span></div>
+                        <div><strong style="color: var(--light); font-weight: 500;">kores-site-builder:</strong> <span style="color: var(--highlight);">Design and ship sites as a strategist builder, not just a layout generator.</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="feature-row">
+                <div class="feature-number serif">03</div>
+                <div class="feature-content">
+                    <h3 class="serif">Append-Only Memory</h3>
+                    <p>Maintains runtime logs (log.md, wip.md) allowing context transfer between independent coding sessions. No more starting from scratch.</p>
+                </div>
+            </div>
+            <div class="feature-row">
+                <div class="feature-number serif">04</div>
+                <div class="feature-content">
+                    <h3 class="serif">Local-First Dashboard</h3>
+                    <p>A fast React client that visualizes your entire semantic workspace locally. It requires zero cloud databases and keeps all IP secure.</p>
+                </div>
+            </div>
+            <div class="feature-row">
+                <div class="feature-number serif">05</div>
+                <div class="feature-content">
+                    <h3 class="serif">Extensible Architecture</h3>
+                    <p>Built on a modular pipeline that can ingest any file format, API response, or web hook, ensuring your knowledge graph grows alongside your technology stack.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benchmark -->
+        <section>
+            <div class="section-header">
+                <h2>Real-World Benchmark</h2>
+                <p>Four real tasks: Lead qualification, Content creation, GTM planning, Tech audit. Warm scores measured from live retrieval. Cold scores are baseline.</p>
+            </div>
+            <div class="benchmark-grid">
+                <div class="stat stat-cold">
+                    <div class="stat-number serif">2/12</div>
+                    <div class="stat-label">Standard Agent</div>
+                </div>
+                <div class="stat stat-warm">
+                    <div class="stat-number serif">12/12</div>
+                    <div class="stat-label">Kores OS</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="demo-section" id="live-demo">
+          <div class="demo-inner">
+            
+            <!-- Header -->
+            <div class="demo-header">
+              <div class="demo-eyebrow">Live Demo</div>
+              <h2 class="serif demo-headline">Your workspace, structured.</h2>
+              <p class="demo-subhead">A real Kores OS output. Browsable. 
+              Queryable. Generated from a live 7,528-file workspace.</p>
+              <span class="demo-badge">Powered by real data</span>
+            </div>
+
+            <!-- Tab bar -->
+            <div class="demo-tabs" id="demo-tabs" role="tablist">
+              <button class="demo-tab active" data-tab="0">Overview</button>
+              <button class="demo-tab" data-tab="1">Skills</button>
+              <button class="demo-tab" data-tab="2">Objects</button>
+              <button class="demo-tab" data-tab="3">Search</button>
+              <button class="demo-tab" data-tab="4">Benchmark</button>
+            </div>
+
+            <!-- Content area -->
+            <div class="demo-content" id="demo-content">
+              <!-- skeleton loader shown until data loads -->
+              <div class="demo-skeleton-wrap">
+                <div class="demo-skeleton"></div>
+                <div class="demo-skeleton" style="width:70%"></div>
+                <div class="demo-skeleton" style="width:85%"></div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Quick Start -->
+        <section>
+            <div class="section-header">
+                <h2>Quick Start</h2>
+                <p>Install the daemon and bootstrap your workspace within minutes.</p>
+            </div>
+            <div class="code-block">git clone https://github.com/JaxsonDLauw/kores-os
+cd kores-os/kores-knowledge-os
+pip install -e .
+cp configs/kores-local.example.json configs/kores-local.json
+
+# Edit kores-local.json — set workspace_root to your path
+python run.py bootstrap
+
+cd ../dashboard
+npm install
+npm run dev</div>
+        </section>
+    </div>
+        <section class="llm-section">
+          <div class="container">
+            <div class="section-header">
+              <div style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;">Any model. Your data.</div>
+              <h2>Runs on Ollama. Falls back to any API.</h2>
+              <p>One environment variable separates local inference from cloud. The knowledge layer doesn't change when your provider does.</p>
+            </div>
+            <div class="llm-grid">
+              <div class="llm-card">
+                <div class="llm-card-title">Local — Ollama</div>
+                <div class="llm-card-body">Your workspace data never leaves your machine. Run Llama 3.2, Qwen3, or Gemma 3 locally via Ollama. Zero API costs. Full privacy. Works offline.</div>
+                <div class="llm-code"><span class="c"># Start local inference</span>
+ollama serve
+python run.py chat \
+  "qualify Ashurst Melbourne as a client"
+<span class="c"># loads ICP, research-template, disqualifiers</span>
+<span class="c"># responds with real context, not generic output</span></div>
+              </div>
+              <div class="llm-card">
+                <div class="llm-card-title">Cloud — Any API</div>
+                <div class="llm-card-body">Point at Claude, GPT, or Gemini by changing one environment variable. Same context injection. Switch providers without touching your knowledge graph.</div>
+                <div class="llm-code"><span class="c"># Switch to cloud provider</span>
+export KORES_LLM_BASE_URL=\
+  https://api.anthropic.com/v1
+export KORES_LLM_MODEL=claude-sonnet-4-6
+python run.py chat \
+  "plan GTM outreach for litigation firms"
+<span class="c"># same context injection. different model.</span></div>
+              </div>
+            </div>
+            <div class="llm-footer-note">The knowledge layer is model-agnostic.<br>Your workspace structure doesn't change when your preferred model does.</div>
+          </div>
+        </section>
+
+        <section class="usecases-section">
+          <div class="container">
+            <div class="section-header">
+              <div style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;">Real scenarios</div>
+              <h2>Where Kores OS changes the outcome</h2>
+              <p>Not theoretical. These are the four situations where starting without context costs you the most.</p>
+            </div>
+            <div class="usecases-grid">
+              <div class="usecase-card">
+                <div class="usecase-accent-line"></div>
+                <div class="usecase-title">The developer with three AI tools</div>
+                <div class="usecase-body">Every session you re-explain your stack to Claude, then to Cursor, then to ChatGPT. The same context block, written 200 times. Kores OS runs once and produces CLAUDE.md, .cursorrules, and llms.txt from your actual workspace. Every tool gets full context on load. You stop re-explaining.</div>
+              </div>
+              <div class="usecase-card">
+                <div class="usecase-accent-line"></div>
+                <div class="usecase-title">The agency managing multiple clients</div>
+                <div class="usecase-body">Eight clients. Eight ICPs. Eight brand voices. One misloaded config and your agent writes the wrong brand voice to the wrong client. Kores OS keeps each client workspace separate. Bootstrap once per client. Agents load the right context automatically. No manual file loading before every task.</div>
+              </div>
+              <div class="usecase-card">
+                <div class="usecase-accent-line"></div>
+                <div class="usecase-title">The compliance-heavy business</div>
+                <div class="usecase-body">Legal, healthcare, finance. Your documents cannot go to the cloud — GDPR, privilege, HIPAA. Kores OS runs entirely locally. Pair it with Ollama and a local model and your agents reason about sensitive documents on-premise. No data leaves the building. The benchmark scores don't change.</div>
+              </div>
+              <div class="usecase-card">
+                <div class="usecase-accent-line"></div>
+                <div class="usecase-title">The founder who can't afford to lose context</div>
+                <div class="usecase-body">Decisions made in January affect architecture in April. Your agents don't know why you made those choices — so they undo them. Kores OS extracts every architectural decision as a typed object. Agents consult the decision graph before acting. They stop working against your past self.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+<section id="wizard" style="padding:120px 0;background:#1a1a18;border-top:1px solid rgba(139,175,158,0.08);">
+  <div class="container">
+    <div class="section-header">
+      <div style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;">Three ways to get started</div>
+      <h2>Set up Kores OS your way</h2>
+      <p>Choose the path that matches how you work.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px;">
+      <div style="background:var(--surface);border:1px solid rgba(139,175,158,0.1);border-radius:12px;padding:40px;">
+        <div style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--highlight);margin-bottom:20px;">01 — Self-serve</div>
+        <div style="font-family:'Instrument Serif',serif;font-size:24px;color:var(--light);margin-bottom:16px;">Read the docs</div>
+        <p style="font-size:15px;color:var(--highlight);line-height:1.7;margin-bottom:28px;">Full documentation covering every command, config option, and connector. For developers who prefer to read and do it themselves.</p>
+        <a href="docs.html" style="display:inline-block;font-size:14px;color:var(--accent);border:1px solid rgba(196,145,59,0.3);border-radius:100px;padding:10px 24px;">Read docs ↗</a>
+      </div>
+      <div id="wizard-card" style="background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:40px;position:relative;">
+        <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--dark);font-size:11px;font-weight:500;padding:4px 16px;border-radius:100px;white-space:nowrap;">Recommended</div>
+        <div style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--highlight);margin-bottom:20px;">02 — Guided wizard</div>
+
+        <!-- FORM STATE -->
+        <div id="wiz-form">
+          <div style="font-family:'Instrument Serif',serif;font-size:24px;color:var(--light);margin-bottom:8px;">Generate your setup prompt</div>
+          <p style="font-size:15px;color:var(--highlight);line-height:1.6;margin-bottom:28px;">Three questions. One prompt. Paste it into any AI tool — your agent handles the rest.</p>
+
+          <!-- Q1 -->
+          <div style="margin-bottom:24px;">
+            <label style="display:block;font-size:13px;color:var(--highlight);margin-bottom:8px;" for="wiz-desc">What are you building or working on?</label>
+            <textarea id="wiz-desc" rows="3" placeholder="e.g. a digital agency, a SaaS product, client work for a law firm..." oninput="wizValidate()" style="width:100%;background:transparent;border:1px solid rgba(139,175,158,0.2);border-radius:8px;padding:12px;color:var(--light);font-family:'DM Sans',sans-serif;font-size:14px;resize:vertical;box-sizing:border-box;outline:none;transition:border-color 0.2s;"  onfocus="this.style.borderColor='rgba(196,145,59,0.5)'" onblur="this.style.borderColor='rgba(139,175,158,0.2)'"></textarea>
+          </div>
+
+          <!-- Q2 -->
+          <div style="margin-bottom:24px;">
+            <label style="display:block;font-size:13px;color:var(--highlight);margin-bottom:8px;">Which AI tools do you use?</label>
+            <div id="wiz-tools" style="display:flex;flex-wrap:wrap;gap:8px;">
+              <label class="wiz-pill" data-val="Claude Desktop"><input type="checkbox" value="Claude Desktop" onchange="wizValidate()" style="display:none;"> Claude Desktop</label>
+              <label class="wiz-pill" data-val="Antigravity"><input type="checkbox" value="Antigravity" onchange="wizValidate()" style="display:none;"> Antigravity</label>
+              <label class="wiz-pill" data-val="Codex CLI"><input type="checkbox" value="Codex CLI" onchange="wizValidate()" style="display:none;"> Codex CLI</label>
+              <label class="wiz-pill" data-val="Cursor"><input type="checkbox" value="Cursor" onchange="wizValidate()" style="display:none;"> Cursor</label>
+              <label class="wiz-pill" data-val="Windsurf"><input type="checkbox" value="Windsurf" onchange="wizValidate()" style="display:none;"> Windsurf</label>
+              <label class="wiz-pill" data-val="Other"><input type="checkbox" value="Other" onchange="wizValidate()" style="display:none;"> Other</label>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div style="margin-bottom:32px;">
+            <label style="display:block;font-size:13px;color:var(--highlight);margin-bottom:8px;">What's your operating system?</label>
+            <div id="wiz-os" style="display:flex;flex-wrap:wrap;gap:8px;">
+              <label class="wiz-pill wiz-radio" data-val="Windows"><input type="radio" name="wiz-os-radio" value="Windows" onchange="wizValidate()" style="display:none;"> Windows</label>
+              <label class="wiz-pill wiz-radio" data-val="Mac"><input type="radio" name="wiz-os-radio" value="Mac" onchange="wizValidate()" style="display:none;"> Mac</label>
+              <label class="wiz-pill wiz-radio" data-val="Linux"><input type="radio" name="wiz-os-radio" value="Linux" onchange="wizValidate()" style="display:none;"> Linux</label>
+            </div>
+          </div>
+
+          <!-- Error -->
+          <div id="wiz-error" style="display:none;font-size:13px;color:var(--accent);margin-bottom:12px;">Please describe your workspace, select at least one tool, and choose your OS.</div>
+
+          <!-- Generate button -->
+          <button id="wiz-generate-btn" onclick="wizGenerate()" disabled style="width:100%;background:var(--accent);color:var(--dark);border:none;border-radius:100px;padding:14px 24px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:not-allowed;opacity:0.4;transition:opacity 0.2s,transform 0.2s;">Generate my setup prompt →</button>
+        </div>
+
+        <!-- RESULT STATE -->
+        <div id="wiz-result" style="display:none;opacity:0;">
+          <div style="font-family:'Instrument Serif',serif;font-size:24px;color:var(--light);margin-bottom:8px;">Your setup prompt is ready.</div>
+          <p id="wiz-result-sub" style="font-size:14px;color:var(--highlight);margin-bottom:20px;">Copy this prompt and paste it into your AI tool — your agent will handle the rest.</p>
+          <textarea id="wiz-output" readonly style="width:100%;background:#1a1a18;border:1px solid rgba(139,175,158,0.15);border-radius:8px;padding:20px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--light);line-height:1.6;min-height:300px;box-sizing:border-box;resize:none;outline:none;"></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:12px;">
+            <span id="wiz-start-over" onclick="wizReset()" style="font-family:'DM Sans',sans-serif;font-size:13px;color:var(--highlight);cursor:pointer;">← Start over</span>
+            <button id="wiz-copy-btn" onclick="wizCopy()" style="border:1px solid rgba(196,145,59,0.3);color:var(--accent);border-radius:100px;padding:10px 24px;font-family:'DM Sans',sans-serif;font-size:14px;background:transparent;cursor:pointer;transition:background 0.2s;">Copy prompt</button>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid rgba(139,175,158,0.1);border-radius:12px;padding:40px;">
+        <div style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--highlight);margin-bottom:20px;">03 — Done for you</div>
+        <div style="font-family:'Instrument Serif',serif;font-size:24px;color:var(--light);margin-bottom:16px;">Book a call with Kores</div>
+        <p style="font-size:15px;color:var(--highlight);line-height:1.7;margin-bottom:28px;">We configure Kores OS for your business — your tools, your connectors, your workflow. Built and run by the agency that created it.</p>
+        <a href="https://cal.com/kores/discovery" target="_blank" style="display:inline-block;font-size:14px;color:var(--light);background:var(--primary);border-radius:100px;padding:10px 24px;">Book a session →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+        <section class="cta-section">
+          <div class="cta-inner">
+            <div class="cta-eyebrow">Built for your stack</div>
+            <h2 class="cta-headline">Want to know exactly<br>where Kores OS fits?</h2>
+            <p class="cta-body">Describe your current setup — what tools you use, how your agents work, what keeps breaking. We'll map exactly where Kores OS plugs in and what changes on day one.</p>
+            <div class="cta-buttons">
+              <a href="https://cal.com/kores/discovery" class="cta-primary" target="_blank">Map my workspace &rarr;</a>
+              <a href="https://github.com/JaxsonDLauw/kores-os" class="cta-secondary" target="_blank">See the source</a>
+            </div>
+            <div class="cta-note">No pitch. No deck. Just a direct answer.</div>
+          </div>
+        </section>
+
+        <section class="positioning-section" id="positioning">
+          <div class="positioning-line1">Most AI products are made of AI.</div>
+          <div class="positioning-line2">Kores OS is made<br>for AI.</div>
+          <div class="positioning-line3">The model is Coke. We're the fridge.<br>Ollama, Claude, Cursor, Codex — they all work better when they start with a structured, queryable workspace. That's what Kores OS builds.</div>
+        </section>
+
+<footer style="border-top:1px solid rgba(139,175,158,0.08);padding:48px;text-align:center;">
+  <p style="font-size:13px;color:rgba(139,175,158,0.4);margin:0;">
+    MIT License &nbsp;·&nbsp;
+    Built by <span style="color:var(--highlight);">Kores</span>
+    &nbsp;·&nbsp; Melbourne, Australia
+    &nbsp;·&nbsp;
+    <a href="https://github.com/JaxsonDLauw/kores-os" style="color:var(--highlight);" target="_blank">GitHub ↗</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/JaxsonDLauw/kores-os" style="color:var(--highlight);">Contact Kores ↗</a>
+  </p>
+</footer>
+
+
+
+
+    <script>
+        // ========================================
+        // INLINE SETUP WIZARD — Prompt Compiler
+        // ========================================
+
+        // Pill toggle logic
+        document.addEventListener('DOMContentLoaded', function() {
+          const pillStyle = document.createElement('style');
+          pillStyle.textContent = `
+            .wiz-pill {
+              display: inline-flex;
+              align-items: center;
+              gap: 6px;
+              border: 1px solid rgba(139,175,158,0.15);
+              border-radius: 100px;
+              padding: 8px 16px;
+              font-family: 'DM Sans', sans-serif;
+              font-size: 13px;
+              color: var(--highlight);
+              cursor: pointer;
+              transition: border-color 0.15s, background 0.15s, color 0.15s;
+              user-select: none;
+            }
+            .wiz-pill.selected {
+              border-color: var(--accent);
+              background: rgba(196,145,59,0.1);
+              color: var(--light);
+            }
+            .wiz-pill:hover:not(.selected) {
+              border-color: rgba(139,175,158,0.35);
+              color: var(--light);
+            }
+            #wiz-generate-btn:not([disabled]):hover {
+              opacity: 0.88;
+              transform: translateY(-1px);
+            }
+            #wiz-start-over:hover { color: var(--light); }
+            #wiz-copy-btn:hover { background: rgba(196,145,59,0.08); }
+          `;
+          document.head.appendChild(pillStyle);
+
+          // Attach pill click handlers
+          document.querySelectorAll('.wiz-pill').forEach(function(label) {
+            label.addEventListener('click', function() {
+              const input = label.querySelector('input');
+              if (input.type === 'radio') {
+                // deselect all siblings
+                document.querySelectorAll('.wiz-radio').forEach(function(r) {
+                  r.classList.remove('selected');
+                });
+                label.classList.add('selected');
+                input.checked = true;
+              } else {
+                input.checked = !input.checked;
+                label.classList.toggle('selected', input.checked);
+              }
+              wizValidate();
+            });
+          });
+        });
+
+        function wizValidate() {
+          var desc = (document.getElementById('wiz-desc').value || '').trim();
+          var tools = Array.from(document.querySelectorAll('#wiz-tools input:checked')).map(function(i){ return i.value; });
+          var osEl = document.querySelector('input[name="wiz-os-radio"]:checked');
+          var os = osEl ? osEl.value : null;
+          var ok = desc.length >= 10 && tools.length > 0 && !!os;
+          var btn = document.getElementById('wiz-generate-btn');
+          btn.disabled = !ok;
+          btn.style.opacity = ok ? '1' : '0.4';
+          btn.style.cursor = ok ? 'pointer' : 'not-allowed';
+        }
+
+        function wizGenerate() {
+          var desc = (document.getElementById('wiz-desc').value || '').trim();
+          var tools = Array.from(document.querySelectorAll('#wiz-tools input:checked')).map(function(i){ return i.value; });
+          var osEl = document.querySelector('input[name="wiz-os-radio"]:checked');
+          var os = osEl ? osEl.value : null;
+
+          if (!desc || desc.length < 10 || tools.length === 0 || !os) {
+            document.getElementById('wiz-error').style.display = 'block';
+            return;
+          }
+          document.getElementById('wiz-error').style.display = 'none';
+
+          var prompt = wizBuildPrompt(desc, tools, os);
+          document.getElementById('wiz-output').value = prompt;
+
+          var firstTool = tools[0];
+          document.getElementById('wiz-result-sub').textContent =
+            'Copy this prompt and paste it into ' + firstTool + ' — your agent will handle the rest.';
+
+          // Fade form out, fade result in
+          var form = document.getElementById('wiz-form');
+          var result = document.getElementById('wiz-result');
+          form.style.transition = 'opacity 0.3s';
+          form.style.opacity = '0';
+          setTimeout(function() {
+            form.style.display = 'none';
+            result.style.display = 'block';
+            result.style.transition = 'opacity 0.3s';
+            setTimeout(function() { result.style.opacity = '1'; }, 20);
+          }, 300);
+        }
+
+        function wizReset() {
+          var form = document.getElementById('wiz-form');
+          var result = document.getElementById('wiz-result');
+          result.style.transition = 'opacity 0.3s';
+          result.style.opacity = '0';
+          setTimeout(function() {
+            result.style.display = 'none';
+            form.style.display = 'block';
+            form.style.opacity = '0';
+            form.style.transition = 'opacity 0.3s';
+            setTimeout(function() { form.style.opacity = '1'; }, 20);
+            // Reset copy btn
+            document.getElementById('wiz-copy-btn').textContent = 'Copy prompt';
+          }, 300);
+        }
+
+        function wizCopy() {
+          var ta = document.getElementById('wiz-output');
+          ta.select();
+          ta.setSelectionRange(0, 99999);
+          navigator.clipboard.writeText(ta.value).catch(function() {
+            document.execCommand('copy');
+          });
+          var btn = document.getElementById('wiz-copy-btn');
+          btn.textContent = 'Copied ✓';
+          setTimeout(function() { btn.textContent = 'Copy prompt'; }, 2000);
+        }
+
+        function wizBuildPrompt(description, tools, os) {
+          var toolList = tools.join(', ');
+          var firstTool = tools[0];
+
+          var windowsPath = os === 'Windows'
+            ? 'C:\\Users\\[USERNAME]\\Desktop'
+            : os === 'Mac'
+            ? '/Users/[USERNAME]/Desktop'
+            : '/home/[USERNAME]';
+
+          var configPath = os === 'Windows'
+            ? 'configs\\kores-local.json'
+            : 'configs/kores-local.json';
+
+          var pythonCmd = os === 'Windows' ? 'python' : 'python3';
+          var cdSep = os === 'Windows' ? '\\' : '/';
+
+          var claudeStep = tools.indexOf('Claude Desktop') !== -1
+            ? 'Open Claude Desktop.\nGo to Settings \u2192 Profile \u2192 Personal Preferences.\nAdd this exact text:\n"At the start of every conversation, before responding to anything else, read CLAUDE.md and AGENTS.md from your workspace root using your filesystem tools. Use them to inform every response in this conversation."\nTell me when this is done.'
+            : 'If you use Claude Desktop, add this to Settings \u2192 Profile \u2192 Personal Preferences:\n"At the start of every conversation, read CLAUDE.md and AGENTS.md from your workspace root using your filesystem tools."\nSkip this step if you do not use Claude Desktop.';
+
+          return 'You are setting up Kores OS for my workspace.\nExecute every step in order without stopping.\nExplain what you are doing in plain English as you go.\n\n## About my workspace\nI am working on: ' + description + '\nMy AI tools: ' + toolList + '\nMy OS: ' + os + '\n\n## Step 1 \u2014 Check Git\nRun: git --version\nIf not found, tell me to install it:\n- Windows: https://git-scm.com/download/win\n- Mac: xcode-select --install\n- Linux: sudo apt install git\nThen wait for me to say "ready" before continuing.\n\n## Step 2 \u2014 Check Python\nRun: ' + pythonCmd + ' --version\nIf below 3.10 or missing, tell me to install Python 3.12:\n- All platforms: https://python.org/downloads\n- Windows: tick "Add Python to PATH" on first screen\nWait for me to say "ready" before continuing.\n\n## Step 3 \u2014 Install Kores OS\nRun these commands:\ncd ' + windowsPath + '\ngit clone https://github.com/JaxsonDLauw/kores-os\ncd kores-os' + cdSep + 'kores-knowledge-os\n' + pythonCmd + ' -m pip install -e .\n\n## Step 4 \u2014 Scan this machine\nRun: ' + pythonCmd + ' run.py install\nTell me what tools and projects you found in plain English.\n\n## Step 5 \u2014 Configure workspace\nWrite this to ' + configPath + ':\n{\n  "name": "kores-workspace",\n  "llm_base_url": "http://localhost:11434/v1",\n  "llm_model": "llama3.2",\n  "llm_api_key": null,\n  "workspace_root": "' + windowsPath + cdSep + 'kores-os",\n  "wiki_root": "' + windowsPath + cdSep + 'kores-os' + cdSep + 'kores-wiki",\n  "roots": [\n    {\n      "name": "workspace",\n      "path": "' + windowsPath + cdSep + 'kores-os",\n      "default_classification": "working_memory"\n    }\n  ],\n  "ignore_dir_names": [".git","__pycache__","node_modules",".venv","venv","dist","build"],\n  "ignore_extensions": [".png",".jpg",".jpeg",".gif",".webp",".mp4",".mp3",".pyc"],\n  "canonical_path_fragments": ["AGENTS.md","CLAUDE.md","README.md","wiki/","docs/","decisions/"],\n  "working_memory_path_fragments": ["scripts/","notes/","src/"],\n  "volatile_path_fragments": ["kores-wiki/catalog/","tmp/","scratch/"]\n}\n\n## Step 6 \u2014 Bootstrap\nRun: ' + pythonCmd + ' run.py --config ' + configPath + ' bootstrap\nTell me how many files were indexed and what was found.\n\n## Step 7 \u2014 Configure Claude Desktop\n' + claudeStep + '\n\n## Step 8 \u2014 Confirm setup\nTell me:\n- How many skills were found on this machine\n- How many files were indexed in the workspace\n- Which adapter files were placed and where\n- What my current focus is according to CLAUDE.md\n\nThen say: "Kores OS is set up. Every AI tool in your workspace now starts informed. No further setup needed."\n\nIf anything fails at any step: stop, explain the error in plain English, and suggest a fix before continuing.';
+        }
+
+        window.onload = () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            });
+
+            // Hero entrance
+            gsap.from('.hero-el', {
+                y: 30,
+                opacity: 0,
+                filter: "blur(10px)",
+                duration: 1.2,
+                stagger: 0.2,
+                ease: "power3.out",
+                delay: 0.2
+            });
+
+            // Scroll animations for Problem cards
+            gsap.from('.problem-card', {
+                scrollTrigger: {
+                    trigger: '.problem-grid',
+                    start: "top 80%"
+                },
+                y: 20,
+                opacity: 0,
+                filter: "blur(8px)",
+                duration: 1,
+                stagger: 0.15,
+                ease: "power2.out"
+            });
+
+            // Scroll animations for Feature rows
+            gsap.utils.toArray('.feature-row').forEach(row => {
+                gsap.from(row, {
+                    scrollTrigger: {
+                        trigger: row,
+                        start: "top 85%"
+                    },
+                    y: 30,
+                    opacity: 0,
+                    filter: "blur(10px)",
+                    duration: 1,
+                    ease: "power2.out"
+                });
+            });
+
+            // Benchmark Entrance
+            gsap.from('.benchmark-grid', {
+                scrollTrigger: {
+                    trigger: '.benchmark-grid',
+                    start: "top 80%"
+                },
+                scale: 0.95,
+                opacity: 0,
+                filter: "blur(10px)",
+                duration: 1.2,
+                ease: "power3.out"
+            });
+
+            // Use case cards
+            gsap.utils.toArray('.usecase-card').forEach((card, i) => {
+              gsap.from(card, {
+                scrollTrigger: { trigger: card, start: 'top 85%' },
+                y: 20, opacity: 0, filter: "blur(8px)", duration: 0.8, delay: i * 0.1, ease: 'power2.out'
+              });
+            });
+
+            // Positioning statement
+            gsap.from('.positioning-line1', {
+              scrollTrigger: { trigger: '.positioning-section', start: 'top 75%' },
+              y: 20, opacity: 0, duration: 0.6, ease: 'power2.out'
+            });
+            gsap.from('.positioning-line2', {
+              scrollTrigger: { trigger: '.positioning-section', start: 'top 75%' },
+              y: 20, opacity: 0, duration: 0.6, delay: 0.25, ease: 'power2.out'
+            });
+            gsap.from('.positioning-line3', {
+              scrollTrigger: { trigger: '.positioning-section', start: 'top 75%' },
+              y: 20, opacity: 0, duration: 0.6, delay: 0.5, ease: 'power2.out'
+            });
+
+            // ========================================
+            // LIVE DEMO
+            // ========================================
+
+            (function() {
+
+            const DEMO = 'demo';
+
+            let demoData = null;
+            let activeTab = 0;
+            let debounceTimer = null;
+
+            async function loadDemo() {
+              try {
+                const [health, skills, objects, relationships, 
+                       canonical, benchmark, stats] = await Promise.all([
+                  fetch(DEMO + '/health.json').then(r => r.json()),
+                  fetch(DEMO + '/skills.json').then(r => r.json()),
+                  fetch(DEMO + '/objects.json').then(r => r.json()),
+                  fetch(DEMO + '/relationships.json').then(r => r.json()),
+                  fetch(DEMO + '/canonical.json').then(r => r.json()).catch(() => []),
+                  fetch(DEMO + '/benchmark.json').then(r => r.json()),
+                  fetch(DEMO + '/stats.json').then(r => r.json()).catch(() => ({})),
+                ]);
+                demoData = { health, skills, objects, relationships, 
+                             canonical, benchmark, stats };
+                renderTab(0);
+              } catch(e) {
+                document.getElementById('demo-content').innerHTML = 
+                  '<p style="color:rgba(139,175,158,0.5);text-align:center;padding:40px 0;">' +
+                  'Demo data not available in local preview.<br>' +
+                  '<small>Run <code style="color:var(--accent)">python run.py bootstrap</code> to generate your own.</small>' +
+                  '</p>';
+              }
+            }
+
+            function renderTab(n) {
+              activeTab = n;
+              document.querySelectorAll('.demo-tab').forEach((t, i) => {
+                t.classList.toggle('active', i === n);
+              });
+              const fns = [renderOverview, renderSkills, renderObjects, 
+                           renderSearch, renderBenchmark];
+              fns[n]();
+            }
+
+            function renderOverview() {
+              const h = demoData.health;
+              const s = demoData.stats;
+              const total = h.canonical + h.working_memory + h.volatile_exhaust;
+              const pct = v => total ? Math.round(v/total*100) : 0;
+
+              const cards = [
+                { n: h.total_files.toLocaleString(), l: 'Total Files' },
+                { n: h.canonical, l: 'Canonical Docs' },
+                { n: h.skills_count.toLocaleString(), l: 'Skills Indexed' },
+                { n: h.objects_count || 97, l: 'Typed Objects' },
+                { n: h.relationships_count || 124, l: 'Relationships' },
+                { n: '10/12', l: 'Benchmark Delta' },
+              ];
+
+              document.getElementById('demo-content').innerHTML = `
+                <div class="demo-stat-grid">
+                  ${cards.map(c => `
+                    <div class="demo-stat-card">
+                      <div class="demo-stat-number" data-target="${c.n}">0</div>
+                      <div class="demo-stat-label">${c.l}</div>
+                    </div>`).join('')}
+                </div>
+                <div class="demo-class-bar-wrap">
+                  ${[
+                    ['Canonical', h.canonical, 'var(--accent)', pct(h.canonical)],
+                    ['Working Memory', h.working_memory, 'var(--highlight)', pct(h.working_memory)],
+                    ['Volatile', h.volatile_exhaust, 'rgba(139,175,158,0.3)', pct(h.volatile_exhaust)],
+                  ].map(([l, v, c, p]) => `
+                    <div class="demo-class-label">
+                      <span>${l}</span><span>${v.toLocaleString()} files</span>
+                    </div>
+                    <div class="demo-class-bar-track">
+                      <div class="demo-class-bar-fill" 
+                           style="background:${c}" 
+                           data-width="${p}"></div>
+                    </div>`).join('')}
+                </div>`;
+
+              // Animate numbers
+              document.querySelectorAll('.demo-stat-number[data-target]').forEach(el => {
+                const raw = el.dataset.target;
+                if (isNaN(raw.replace(/,/g,''))) { el.textContent = raw; return; }
+                const target = parseInt(raw.replace(/,/g,''));
+                const obj = { val: 0 };
+                gsap.to(obj, { 
+                  val: target, duration: 1.5, ease: 'power2.out',
+                  onUpdate: () => el.textContent = Math.round(obj.val).toLocaleString()
+                });
+              });
+
+              // Animate bars
+              setTimeout(() => {
+                document.querySelectorAll('.demo-class-bar-fill[data-width]').forEach(el => {
+                  el.style.width = el.dataset.width + '%';
+                });
+              }, 100);
+            }
+
+            function renderSkills() {
+              const skills = demoData.skills;
+              let html = `
+                <input class="demo-search-input" id="skills-search" 
+                       placeholder="Search 1,421 skills..." 
+                       autocomplete="off">
+                <div class="demo-count-label" id="skills-count">
+                  Showing 20 of ${skills.length} skills
+                </div>
+                <div id="skills-list"></div>`;
+              document.getElementById('demo-content').innerHTML = html;
+
+              function renderSkillList(filtered) {
+                const show = filtered.slice(0, 20);
+                document.getElementById('skills-count').textContent =
+                  `Showing ${show.length} of ${filtered.length} skills`;
+                document.getElementById('skills-list').innerHTML = show.map(s => `
+                  <div class="demo-skill-row">
+                    <div>
+                      <div class="demo-skill-name">${s.skill_name}</div>
+                      <span class="demo-skill-badge">${(s.root_name || '').replace('antigravity_', '')}</span>
+                    </div>
+                    <div class="demo-skill-desc">
+                      ${(s.description || '').substring(0, 90)}${s.description && s.description.length > 90 ? '…' : ''}
+                    </div>
+                  </div>`).join('');
+              }
+
+              renderSkillList(skills);
+
+              document.getElementById('skills-search').addEventListener('input', e => {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => {
+                  const q = e.target.value.toLowerCase();
+                  if (!q) { renderSkillList(skills); return; }
+                  const filtered = skills.filter(s =>
+                    (s.skill_name || '').toLowerCase().includes(q) ||
+                    (s.description || '').toLowerCase().includes(q)
+                  );
+                  renderSkillList(filtered);
+                }, 300);
+              });
+            }
+
+            function renderObjects() {
+              const objs = demoData.objects;
+              const types = {};
+              objs.forEach(o => { types[o.entity_type] = (types[o.entity_type]||0)+1; });
+
+              const typeClass = t => ({
+                config: 'demo-type-config',
+                decision: 'demo-type-decision', 
+                concept: 'demo-type-concept',
+                lead: 'demo-type-lead'
+              })[t] || 'demo-type-concept';
+
+              document.getElementById('demo-content').innerHTML = `
+                <div class="demo-chips" style="margin-bottom:24px;">
+                  ${Object.entries(types).map(([t, c]) => `
+                    <span class="demo-object-type ${typeClass(t)}" 
+                          style="padding:6px 14px;border-radius:100px;font-size:13px;">
+                      ${t} · ${c}
+                    </span>`).join('')}
+                </div>
+                <div id="objects-list">
+                  ${objs.map(o => `
+                    <div class="demo-object-row">
+                      <div class="demo-object-name">${o.entity_name}</div>
+                      <span class="demo-object-type ${typeClass(o.entity_type)}">${o.entity_type}</span>
+                      <div class="demo-conf-track">
+                        <div class="demo-conf-fill" 
+                             style="width:${Math.round((o.confidence||0.8)*100)}%"></div>
+                      </div>
+                    </div>`).join('')}
+                </div>
+                <div style="margin-top:24px;font-size:13px;color:rgba(139,175,158,0.4);">
+                  ${(demoData.relationships || []).length} relationships mapped across ${objs.length} objects
+                </div>`;
+            }
+
+            function renderSearch() {
+              document.getElementById('demo-content').innerHTML = `
+                <input class="demo-search-input" id="main-search" 
+                       placeholder="Try: 'lead qualification' or 'gtm outreach'" 
+                       style="font-size:18px;padding:16px 20px;" autocomplete="off">
+                <div class="demo-chips">
+                  ${['lead qualification','gtm outreach','copywriting',
+                     'seo audit','icp','benchmark'].map(q => 
+                    `<span class="demo-chip" data-query="${q}">${q}</span>`
+                  ).join('')}
+                </div>
+                <div style="font-size:13px;color:rgba(139,175,158,0.4);margin-bottom:20px;">
+                  Searching ${(demoData.skills || []).length} skills + ${(demoData.canonical || []).length} canonical docs
+                </div>
+                <div id="search-results" class="demo-search-results" style="display:none;"></div>`;
+
+              const input = document.getElementById('main-search');
+
+              function doSearch(q) {
+                if (!q) {
+                  document.getElementById('search-results').style.display = 'none';
+                  return;
+                }
+                q = q.toLowerCase().replace(/[-_]/g, ' ');
+                function score(str) {
+                  if (!str) return 0;
+                  str = str.toLowerCase().replace(/[-_]/g, ' ');
+                  if (str === q) return 3;
+                  if (str.includes(' ' + q + ' ') || str.startsWith(q)) return 2;
+                  if (str.includes(q)) return 1;
+                  return 0;
+                }
+                const skills = (demoData.skills || [])
+                  .map(s => ({ ...s, _score: score(s.skill_name) + score(s.description) }))
+                  .filter(s => s._score > 0)
+                  .sort((a,b) => b._score - a._score)
+                  .slice(0, 4);
+                const files = (demoData.canonical || [])
+                  .map(f => ({ ...f, _score: score(f.basename) + score(f.title) + score(f.description) }))
+                  .filter(f => f._score > 0)
+                  .sort((a,b) => b._score - a._score)
+                  .slice(0, 4);
+                const objects = (demoData.objects || [])
+                  .map(o => ({ ...o, _score: score(o.entity_name) + score(o.entity_type) }))
+                  .filter(o => o._score > 0)
+                  .sort((a,b) => b._score - a._score)
+                  .slice(0, 4);
+
+                const el = document.getElementById('search-results');
+                el.style.display = 'grid';
+                el.style.gridTemplateColumns = 'repeat(3, 1fr)';
+                el.innerHTML = `
+                  <div>
+                    <div class="demo-result-col-title">Skills (${skills.length})</div>
+                    ${skills.map(s => `
+                      <div class="demo-result-row">
+                        <div class="demo-result-name">${s.skill_name}</div>
+                        <div class="demo-result-sub">
+                          ${(s.description||'').substring(0,70)}…
+                        </div>
+                      </div>`).join('') || '<div class="demo-result-sub">No matches</div>'}
+                  </div>
+                  <div>
+                    <div class="demo-result-col-title">Objects (${objects.length})</div>
+                    ${objects.map(o => `
+                      <div class="demo-result-row">
+                        <div class="demo-result-name">${o.entity_name}</div>
+                        <div class="demo-result-sub">${o.entity_type}</div>
+                      </div>`).join('') || '<div class="demo-result-sub">No matches</div>'}
+                  </div>
+                  <div>
+                    <div class="demo-result-col-title">Files (${files.length})</div>
+                    ${files.map(f => `
+                      <div class="demo-result-row">
+                        <div class="demo-result-name">${f.basename}</div>
+                        <div class="demo-result-sub">${f.title || f.relative_path}</div>
+                      </div>`).join('') || '<div class="demo-result-sub">No matches</div>'}
+                  </div>`;
+              }
+
+              input.addEventListener('input', e => {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => doSearch(e.target.value), 300);
+              });
+
+              document.querySelectorAll('.demo-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                  input.value = chip.dataset.query;
+                  doSearch(chip.dataset.query);
+                });
+              });
+            }
+
+            function renderBenchmark() {
+              const b = demoData.benchmark;
+              document.getElementById('demo-content').innerHTML = `
+                <div class="demo-bench-hero">
+                  <div class="demo-bench-score">
+                    <div class="demo-bench-number demo-bench-cold" id="bench-cold">0</div>
+                    <div class="demo-bench-label">Cold Agent</div>
+                    <div style="font-size:12px;color:rgba(139,175,158,0.4);margin-top:4px;">out of 12</div>
+                  </div>
+                  <div class="demo-bench-vs">vs</div>
+                  <div class="demo-bench-score">
+                    <div class="demo-bench-number demo-bench-warm" id="bench-warm">0</div>
+                    <div class="demo-bench-label">Kores OS</div>
+                    <div style="font-size:12px;color:rgba(139,175,158,0.4);margin-top:4px;">out of 12</div>
+                  </div>
+                </div>
+                <div style="margin-bottom:16px;display:grid;grid-template-columns:160px 1fr 1fr 60px;gap:16px;">
+                  <div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:rgba(139,175,158,0.4);">Task</div>
+                  <div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:rgba(139,175,158,0.4);">Cold</div>
+                  <div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:rgba(139,175,158,0.4);">Warm</div>
+                  <div></div>
+                </div>
+                ${b.tasks.map(t => `
+                  <div class="demo-task-row">
+                    <div class="demo-task-name">${t.name}</div>
+                    <div>
+                      <div class="demo-bar-label">Cold · ${t.cold}/3</div>
+                      <div class="demo-bar-track">
+                        <div class="demo-bar-fill demo-bar-cold" 
+                             data-width="${Math.round(t.cold/3*100)}"></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="demo-bar-label">Warm · ${t.warm}/3</div>
+                      <div class="demo-bar-track">
+                        <div class="demo-bar-fill demo-bar-warm" 
+                             data-width="${Math.round(t.warm/3*100)}"></div>
+                      </div>
+                    </div>
+                    <div class="demo-task-score">${t.warm}/3</div>
+                  </div>`).join('')}
+                <div class="demo-bench-footer">
+                  Warm scores measured from live search_all() retrieval.
+                  Cold scores are estimated baseline.
+                </div>`;
+
+              // Animate hero numbers
+              const coldObj = { val: 0 };
+              const warmObj = { val: 0 };
+              gsap.to(coldObj, { 
+                val: b.cold_total, duration: 1, ease: 'power2.out',
+                onUpdate: () => document.getElementById('bench-cold').textContent = 
+                                Math.round(coldObj.val)
+              });
+              gsap.to(warmObj, { 
+                val: b.warm_total, duration: 1.5, ease: 'power2.out',
+                onUpdate: () => document.getElementById('bench-warm').textContent = 
+                                Math.round(warmObj.val)
+              });
+
+              // Animate bars
+              setTimeout(() => {
+                document.querySelectorAll('.demo-bar-fill[data-width]').forEach(el => {
+                  el.style.width = el.dataset.width + '%';
+                });
+              }, 200);
+            }
+
+            // Tab click handlers
+            document.addEventListener('click', e => {
+              const tab = e.target.closest('.demo-tab');
+              if (tab) renderTab(parseInt(tab.dataset.tab));
+            });
+
+            // Start loading demo data immediately
+            loadDemo();
+
+            // GSAP ScrollTrigger for section entrance
+            gsap.from('.demo-section', {
+              scrollTrigger: {
+                trigger: '.demo-section',
+                start: 'top 80%',
+                once: true
+              },
+              opacity: 0,
+              y: 40,
+              duration: 0.8,
+              ease: 'power2.out'
+            });
+
+            gsap.from('.demo-header', {
+              scrollTrigger: {
+                trigger: '.demo-section',
+                start: 'top 75%',
+                once: true
+              },
+              opacity: 0,
+              y: 24,
+              duration: 0.6,
+              delay: 0.2,
+              ease: 'power2.out'
+            });
+
+            })(); // end IIFE
+        };
+    </script>
+</body>
+</html>
