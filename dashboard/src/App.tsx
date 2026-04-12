@@ -3,6 +3,7 @@ import gsap from 'gsap'
 
 import { OverviewPanel } from './components/OverviewPanel'
 import { CanonicalBrowser } from './components/CanonicalBrowser'
+import { ObjectsView } from './components/ObjectsView'
 import { SkillsBrowser } from './components/SkillsBrowser'
 import { RetrievalView } from './components/RetrievalView'
 import { ActivityFeed } from './components/ActivityFeed'
@@ -39,6 +40,8 @@ function ViewRenderer({ activeView }: { activeView: ViewKey }) {
       return <OverviewPanel />
     case 'canonical':
       return <CanonicalBrowser />
+    case 'objects':
+      return <ObjectsView />
     case 'skills':
       return <SkillsBrowser />
     case 'retrieval':
