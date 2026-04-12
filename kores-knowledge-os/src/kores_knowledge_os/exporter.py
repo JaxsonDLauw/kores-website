@@ -158,8 +158,11 @@ def build_health_export(config: Config, stats: dict, skills: list[dict], summari
     warnings = parse_bullet_section(health_path.read_text(encoding="utf-8"), "Warnings") if health_path.exists() else []
     counts = parse_health_counts(health_path) if health_path.exists() else {}
     lint_warning_count = counts.get("Lint warnings", 0)
+    generated_at = stats.get("generated_at", datetime.now(UTC).isoformat())
+    claude_context_path = config.workspace_root / "CLAUDE.md"
+    agents_context_path = config.workspace_root / "AGENTS.md"
     return {
-        "generated_at": stats.get("generated_at", datetime.now(UTC).isoformat()),
+        "generated_at": generated_at,
         "total_files": stats.get("total_files", 0),
         "canonical": stats.get("classification_counts", {}).get("canonical", 0),
         "working_memory": stats.get("classification_counts", {}).get("working_memory", 0),
@@ -167,6 +170,14 @@ def build_health_export(config: Config, stats: dict, skills: list[dict], summari
         "skills_count": len(skills),
         "summaries_count": summaries_count,
         "lint_warning_count": lint_warning_count,
+        "claude_context_path": str(claude_context_path),
+        "agents_context_path": str(agents_context_path),
+        "claude_context_exists": claude_context_path.exists(),
+        "agents_context_exists": agents_context_path.exists(),
+        "antigravity_context_exists": (config.workspace_root / "ANTIGRAVITY.md").exists(),
+        "codex_context_exists": agents_context_path.exists(),
+        "cursorrules_context_exists": (config.workspace_root / ".cursorrules").exists(),
+        "last_bootstrap": generated_at,
         "warnings": warnings,
     }
 

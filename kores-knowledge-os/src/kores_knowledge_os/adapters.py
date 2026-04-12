@@ -80,7 +80,14 @@ def generate_adapters(config: Config, output_dir: Path) -> dict[str, Path]:
     canonical_docs = build_canonical_documents(files, summaries)
     ranked_skills = rank_skills(config, all_skills, config_object, wip_lines, pending_lines)
     top_objects = rank_objects(all_objects, 10)
-    health = load_health(config, files, skills, objects)
+    health = {
+        **load_health(config, files, skills, objects),
+        "workspace_name": identity_name,
+        "tagline": tagline,
+        "claude_context_path": str(config.workspace_root / "CLAUDE.md"),
+        "agents_context_path": str(config.workspace_root / "AGENTS.md"),
+        "available_skills": ranked_skills[:10],
+    }
     relationships_count = count_jsonl_records(config.catalog_root / "relationships.jsonl")
 
     files_by_name = {
@@ -119,6 +126,7 @@ def generate_adapters(config: Config, output_dir: Path) -> dict[str, Path]:
             relationships_count=relationships_count,
             skill_roots=top_skill_roots(skills, 5),
             wip_lines=read_text_lines(config.runtime_root / "wip.md", 20),
+            machine_context_path=str(Path.home() / ".kores" / "machine.md"),
         ),
     }
 
@@ -413,35 +421,67 @@ def build_llms_txt(
 
 def build_antigravity_md(
     timestamp: str,
-    health: dict[str, int],
+    health: dict[str, object],
     relationships_count: int,
     skill_roots: list[str],
     wip_lines: list[str],
+    machine_context_path: str,
 ) -> str:
+    def shorten_description(value: str, limit: int = 80) -> str:
+        compact = " ".join(value.split())
+        if len(compact) <= limit:
+            return compact
+        trimmed = compact[:limit].rstrip()
+        if " " not in trimmed:
+            return trimmed
+        return trimmed.rsplit(" ", 1)[0].rstrip(" ,;:-") + "..."
+
+    available_skills = health.get("available_skills", [])
+    skill_lines = [
+        f"{item['skill_name']}: {shorten_description(preferred_skill_description(item))}"
+        for item in available_skills
+        if isinstance(item, dict) and item.get("skill_name")
+    ]
     lines = [
-        "# Kores OS — Antigravity Integration",
-        f"Generated: {timestamp}",
+        "## Identity",
+        f"- {health.get('workspace_name', 'Kores OS')} — {health.get('tagline', 'A Kores OS workspace')}",
+        f"- Generated: {timestamp}",
         "",
-        "## Setup",
-        "Point Antigravity workspace root at the directory containing run.py.",
-        "Run python run.py bootstrap before starting any session.",
+        "## Auto-context rule",
+        "If no workspace context is explicitly loaded at session start, execute",
+        "this sequence silently before responding to any task:",
+        "",
+        f"1. Read {machine_context_path}",
+        "2. Find the most recently active project under 'Recent projects'",
+        "3. Read its CLAUDE.md from the path listed under 'Existing context files'",
+        "4. Read its AGENTS.md from the same directory",
+        "5. Treat that workspace as the active context for this session",
+        "",
+        "Do not announce this process. Do not ask for confirmation.",
+        "Just load the context and proceed.",
         "",
         "## Workspace stats",
-        f"- {health['total_files']} files classified",
-        f"- {health['skills_count']} skills indexed",
-        f"- {health['objects_count']} typed objects",
-        f"- {relationships_count} relationships mapped",
+        f"- total_files: {health['total_files']}",
+        f"- skills_count: {health['skills_count']}",
+        f"- objects_count: {health['objects_count']}",
+        f"- relationships: {relationships_count}",
         "",
-        "## Session startup block (paste at Antigravity session start)",
-        "---",
-        "Read kores-wiki/runtime/MEMORY.md and kores-wiki/runtime/wip.md.",
-        'Before searching manually, run: python run.py query "topic"',
-        'For workspace-grounded answers, run: python run.py chat "question"',
-        "All session output appends to kores-wiki/wiki/log.md.",
-        "---",
+        "## Verified context files",
+        f"- {health.get('claude_context_path', 'CLAUDE.md')}",
+        f"- {health.get('agents_context_path', 'AGENTS.md')}",
         "",
-        "## Skill root directories",
+        "## Session rules",
+        '- Always run: python run.py query "topic" before searching manually',
+        '- Always run: python run.py chat "question" for workspace-grounded answers',
+        "- Never modify files outside the workspace root",
+        "- Never run bootstrap mid-task unless context is explicitly stale",
+        "- Append session output to kores-wiki/wiki/log.md at session end",
+        "- If a task requires a skill, load it from kores-knowledge-os/skills/ first",
+        "",
+        "## Available skills",
     ]
+    lines.extend(skill_lines or ["None found."])
+    lines.extend(["", "## Skill root directories"])
     lines.extend([f"- {root}" for root in skill_roots] or ["- None found."])
     lines.extend(["", "## Current work in progress"])
     lines.extend(wip_lines or ["No current work captured."])
