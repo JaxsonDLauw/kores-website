@@ -18,7 +18,10 @@ type LeadObject = {
 
 type LeadCard = {
   id: string
-  name: string
+  firmName: string
+  partnerName: string
+  hook: string
+  priorityRank: string
   status: string
   contactRoute: string
   dateContacted: string
@@ -35,17 +38,31 @@ export function PipelineView() {
   const [chatError, setChatError] = useState<string | null>(null)
 
   const activeLeads = useMemo<LeadCard[]>(() => {
-    return (objects ?? [])
+    const rankedLeads = [...(objects ?? [])]
       .filter((item) => item.entity_type === 'lead')
       .filter((item) => isActiveLeadPath(item.metadata?.source_path))
-      .map((item) => ({
+      .sort((left, right) => compareLeadSourcePath(left.metadata?.source_path, right.metadata?.source_path))
+      .map((item, index) => ({
         id: item.id,
-        name: item.name || 'Untitled lead',
+        firmName: deriveFirmName(item),
+        partnerName: findPropertyValue(item.properties, [
+          'decision maker name',
+          'decision maker',
+          'partner name',
+          'contact name',
+        ]),
+        hook: findPropertyValue(item.properties, [
+          'one visible issue',
+          'the hook',
+          'best angle',
+          'pitch angle',
+        ]),
+        priorityRank: findPropertyValue(item.properties, ['priority rank', 'priority', 'rank']) || String(index + 1),
         status: stringProperty(item.properties, 'status') || 'Draft',
         contactRoute: stringProperty(item.properties, 'best contact route') || 'Not set',
         dateContacted: stringProperty(item.properties, 'date contacted') || 'Not contacted',
       }))
-      .sort((left, right) => compareLeadStatus(left.status, right.status))
+    return rankedLeads.sort((left, right) => compareLeadStatus(left.status, right.status) || comparePriorityRank(left.priorityRank, right.priorityRank))
   }, [objects])
 
   const outreachTasks = useMemo(() => {
@@ -110,9 +127,14 @@ export function PipelineView() {
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginBottom: '18px' }}>
-                    <h2 className="font-heading" style={{ fontSize: '24px', lineHeight: 1.1, color: 'var(--kores-light)', margin: 0 }}>
-                      {lead.name}
-                    </h2>
+                    <div style={{ display: 'grid', gap: '6px' }}>
+                      <h2 className="font-heading" style={{ fontSize: '24px', lineHeight: 1.1, color: 'var(--kores-light)', margin: 0 }}>
+                        {lead.firmName}
+                      </h2>
+                      <p style={{ color: '#7E9488', fontSize: '13px', margin: 0 }}>
+                        {lead.partnerName || 'Partner not captured yet'}
+                      </p>
+                    </div>
                     <span
                       className="tag-pill"
                       style={{
@@ -128,8 +150,10 @@ export function PipelineView() {
                   </div>
 
                   <div style={{ display: 'grid', gap: '14px' }}>
+                    <DetailRow label="Angle" value={lead.hook || 'Not captured yet'} />
                     <DetailRow label="Best contact route" value={lead.contactRoute} />
                     <DetailRow label="Date contacted" value={lead.dateContacted} />
+                    <DetailRow label="Priority rank" value={lead.priorityRank} />
                   </div>
                 </article>
               )
@@ -293,7 +317,7 @@ function stringProperty(properties: Record<string, unknown> | undefined, key: st
   if (!properties) return ''
   const needle = key.toLowerCase()
   const entry = Object.entries(properties).find(([propertyName]) => propertyName.toLowerCase() === needle)
-  return typeof entry?.[1] === 'string' ? entry[1] : ''
+  return coerceString(entry?.[1])
 }
 
 function isActiveLeadPath(pathValue: string | undefined) {
@@ -302,8 +326,66 @@ function isActiveLeadPath(pathValue: string | undefined) {
   return lowered.includes('\\leads\\active\\') || lowered.includes('/leads/active/')
 }
 
+function deriveFirmName(item: LeadObject) {
+  const sourcePath = item.metadata?.source_path
+  const stem = sourcePath
+    ?.split(/[/\\]/)
+    .pop()
+    ?.replace(/^\d{6}-/, '')
+    .replace(/\.md$/i, '')
+
+  if (!stem) {
+    return item.name || 'Untitled lead'
+  }
+
+  return stem
+    .replace(/-/g, ' ')
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+    .trim()
+}
+
+function findPropertyValue(properties: Record<string, unknown> | undefined, candidates: string[]) {
+  if (!properties) return ''
+
+  const normalizedCandidates = candidates.map(normalizePropertyKey)
+  for (const [propertyName, value] of Object.entries(properties)) {
+    const normalizedKey = normalizePropertyKey(propertyName)
+    if (normalizedCandidates.some((candidate) => normalizedKey.includes(candidate))) {
+      return coerceString(value)
+    }
+  }
+
+  return ''
+}
+
+function normalizePropertyKey(value: string) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+}
+
+function coerceString(value: unknown) {
+  if (typeof value === 'string') return value
+  if (typeof value === 'number') return String(value)
+  return ''
+}
+
+function compareLeadSourcePath(left: string | undefined, right: string | undefined) {
+  return (left ?? '').localeCompare(right ?? '')
+}
+
 function compareLeadStatus(left: string, right: string) {
   return statusOrder(left) - statusOrder(right) || left.localeCompare(right)
+}
+
+function comparePriorityRank(left: string, right: string) {
+  const leftNumber = Number.parseInt(left, 10)
+  const rightNumber = Number.parseInt(right, 10)
+
+  if (Number.isNaN(leftNumber) || Number.isNaN(rightNumber)) {
+    return left.localeCompare(right)
+  }
+
+  return leftNumber - rightNumber
 }
 
 function statusOrder(status: string) {

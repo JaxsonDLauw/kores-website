@@ -71,6 +71,10 @@ class BootstrapRequest(BaseModel):
     confirm: bool = False
 
 
+class PendingCompleteRequest(BaseModel):
+    item: str
+
+
 @app.middleware("http")
 async def enforce_localhost_only(request: Request, call_next):
     host = request.headers.get("host", "")
@@ -90,6 +94,26 @@ def read_json_file(path: Path) -> Any:
     if not path.exists():
         raise HTTPException(status_code=404, detail=f"{path.name} not found")
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_json_file(path: Path, payload: Any) -> None:
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
+def normalize_string_list(value: Any) -> list[str]:
+    if not isinstance(value, list):
+        return []
+    return [item for item in value if isinstance(item, str)]
+
+
+def normalize_pending_payload(value: Any) -> dict[str, list[str]]:
+    if not isinstance(value, dict):
+        return {"active": [], "blocked": [], "completed_today": []}
+    return {
+        "active": normalize_string_list(value.get("active")),
+        "blocked": normalize_string_list(value.get("blocked")),
+        "completed_today": normalize_string_list(value.get("completed_today")),
+    }
 
 
 def validate_limit(limit: int, minimum: int, maximum: int) -> int:
@@ -392,6 +416,39 @@ def get_skills(limit: int = Query(20)):
 def get_pending():
     ensure_config()
     return read_json_file(PENDING_PATH)
+
+
+@app.post("/pending/complete")
+def post_pending_complete(body: PendingCompleteRequest):
+    ensure_config()
+    item = body.item.strip()
+    if not item:
+        raise HTTPException(status_code=400, detail="item must be a non-empty string")
+
+    pending = normalize_pending_payload(read_json_file(PENDING_PATH))
+    active = pending["active"]
+    completed_today = pending["completed_today"]
+
+    if item not in active:
+        return {
+            "success": False,
+            "active": active,
+            "completed_today": completed_today,
+        }
+
+    updated_active = [entry for entry in active if entry != item]
+    updated_completed = [*completed_today, item] if item not in completed_today else completed_today
+    updated_payload = {
+        "active": updated_active,
+        "blocked": pending["blocked"],
+        "completed_today": updated_completed,
+    }
+    write_json_file(PENDING_PATH, updated_payload)
+    return {
+        "success": True,
+        "active": updated_active,
+        "completed_today": updated_completed,
+    }
 
 
 @app.get("/wip")

@@ -1,6 +1,13 @@
-import { useMemo, useState, type CSSProperties, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type CSSProperties, type FormEvent } from 'react'
 import { useFetch } from '../hooks/useData'
-import { queryWorkspace, runBootstrap, useApiStatus, type BootstrapResult, type QueryResult } from '../hooks/useApi'
+import {
+  completePendingItem,
+  queryWorkspace,
+  runBootstrap,
+  useApiStatus,
+  type BootstrapResult,
+  type QueryResult,
+} from '../hooks/useApi'
 
 type HealthData = {
   generated_at: string
@@ -14,6 +21,7 @@ type HealthData = {
 type PendingData = {
   active: string[]
   blocked: string[]
+  completed_today?: string[]
 }
 
 type WIPData = {
@@ -31,23 +39,35 @@ export function CommandView() {
   const { data: objects, loading: objectsLoading } = useFetch<ObjectRecord[]>('/data/objects.json')
   const apiStatus = useApiStatus()
 
-  const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({})
+  const [pendingState, setPendingState] = useState<PendingData | null>(null)
+  const [completingItem, setCompletingItem] = useState<string | null>(null)
+  const [pendingError, setPendingError] = useState<string | null>(null)
   const [searchInput, setSearchInput] = useState('')
   const [searchResults, setSearchResults] = useState<QueryResult | null>(null)
   const [searching, setSearching] = useState(false)
   const [searchError, setSearchError] = useState<string | null>(null)
   const [submittedQuery, setSubmittedQuery] = useState('')
   const [bootstrapState, setBootstrapState] = useState<BootstrapResult | null>(null)
+  const [bootstrapConfirming, setBootstrapConfirming] = useState(false)
   const [bootstrapRunning, setBootstrapRunning] = useState(false)
   const [bootstrapError, setBootstrapError] = useState<string | null>(null)
   const [healthOverride, setHealthOverride] = useState<HealthData | null>(null)
 
   const health = healthOverride ?? healthData
-  const blockedItems = useMemo(() => {
-    return (pending?.blocked ?? []).filter((item) => item.trim().toLowerCase() !== 'nothing currently blocked')
+  const pendingSnapshot = pendingState ?? normalizePendingData(pending)
+
+  useEffect(() => {
+    if (pending) {
+      setPendingState(normalizePendingData(pending))
+    }
   }, [pending])
 
-  const activeItems = pending?.active ?? []
+  const blockedItems = useMemo(() => {
+    return pendingSnapshot.blocked.filter((item) => item.trim().toLowerCase() !== 'nothing currently blocked')
+  }, [pendingSnapshot])
+
+  const activeItems = pendingSnapshot.active
+  const completedItems = pendingSnapshot.completed_today ?? []
   const focusParts = (wip?.current_focus ?? '')
     .split('|')
     .map((item) => item.trim())
@@ -95,10 +115,7 @@ export function CommandView() {
   }
 
   async function handleBootstrap() {
-    if (!window.confirm('This will rebuild the full catalog. Continue?')) {
-      return
-    }
-
+    setBootstrapConfirming(false)
     setBootstrapRunning(true)
     setBootstrapError(null)
 
@@ -116,6 +133,31 @@ export function CommandView() {
       setBootstrapError(error instanceof Error ? error.message : 'Bootstrap failed')
     } finally {
       setBootstrapRunning(false)
+    }
+  }
+
+  async function handleComplete(item: string) {
+    if (completingItem || completedItems.includes(item)) {
+      return
+    }
+
+    setCompletingItem(item)
+    setPendingError(null)
+
+    try {
+      const result = await completePendingItem(item)
+      setPendingState((current) => ({
+        active: result.active,
+        blocked: current?.blocked ?? pendingSnapshot.blocked,
+        completed_today: result.completed_today,
+      }))
+      if (!result.success) {
+        setPendingError(`Couldn't complete "${item}" because it was not in the active list.`)
+      }
+    } catch (error) {
+      setPendingError(error instanceof Error ? error.message : 'Failed to update checklist item')
+    } finally {
+      setCompletingItem(null)
     }
   }
 
@@ -226,62 +268,30 @@ export function CommandView() {
           </p>
           {isLoading ? (
             <p style={mutedLoadingStyle}>Loading...</p>
-          ) : activeItems.length > 0 ? (
+          ) : activeItems.length > 0 || completedItems.length > 0 ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              {activeItems.map((item) => {
-                const checked = Boolean(checkedItems[item])
-                return (
-                  <label
-                    key={item}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'flex-start',
-                      gap: '12px',
-                      padding: '14px 16px',
-                      borderRadius: '10px',
-                      border: '1px solid rgba(139,175,158,0.08)',
-                      background: checked ? 'rgba(139,175,158,0.06)' : 'rgba(255,255,255,0.02)',
-                      cursor: 'pointer',
-                      transition: 'all 0.2s ease',
-                    }}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={() => {
-                        setCheckedItems((current) => ({
-                          ...current,
-                          [item]: !current[item],
-                        }))
-                      }}
-                      style={{
-                        marginTop: '3px',
-                        width: '16px',
-                        height: '16px',
-                        accentColor: 'var(--kores-accent)',
-                        flexShrink: 0,
-                      }}
-                    />
-                    <span
-                      style={{
-                        color: checked ? 'var(--color-text-dim)' : 'var(--kores-light)',
-                        fontSize: '14px',
-                        lineHeight: 1.5,
-                        textDecoration: checked ? 'line-through' : 'none',
-                      }}
-                    >
-                      {item}
-                    </span>
-                  </label>
-                )
-              })}
+              {activeItems.map((item) => (
+                <ChecklistItem
+                  key={item}
+                  item={item}
+                  checked={false}
+                  busy={completingItem === item}
+                  onChange={() => void handleComplete(item)}
+                />
+              ))}
+              {completedItems.map((item) => (
+                <ChecklistItem
+                  key={item}
+                  item={item}
+                  checked
+                  busy={false}
+                />
+              ))}
             </div>
           ) : (
             <p style={mutedEmptyStyle}>No active tasks in `pending.json`.</p>
           )}
-          <p style={{ fontSize: '12px', color: '#5c7468', marginTop: '10px' }}>
-            Changes are session-only. This checklist does not write back to the file yet.
-          </p>
+          {pendingError && <p style={{ ...errorTextStyle, marginTop: '10px' }}>{pendingError}</p>}
         </div>
 
         {blockedItems.length > 0 && (
@@ -369,18 +379,36 @@ export function CommandView() {
             <p style={{ fontSize: '11px', textTransform: 'uppercase', color: '#5c7468', margin: 0, letterSpacing: '0.1em' }}>
               Last bootstrap
             </p>
-            <button
-              type="button"
-              onClick={handleBootstrap}
-              disabled={bootstrapRunning}
-              style={{
-                ...secondaryButtonStyle,
-                opacity: bootstrapRunning ? 0.65 : 1,
-                cursor: bootstrapRunning ? 'not-allowed' : 'pointer',
-              }}
-            >
-              {bootstrapRunning ? 'Bootstrapping...' : 'Run bootstrap'}
-            </button>
+            {bootstrapRunning ? (
+              <button
+                type="button"
+                disabled
+                style={{
+                  ...secondaryButtonStyle,
+                  opacity: 0.65,
+                  cursor: 'not-allowed',
+                }}
+              >
+                Bootstrapping...
+              </button>
+            ) : bootstrapConfirming ? (
+              <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                <button type="button" onClick={handleBootstrap} style={accentButtonStyle}>
+                  Confirm
+                </button>
+                <button type="button" onClick={() => setBootstrapConfirming(false)} style={secondaryButtonStyle}>
+                  Cancel
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setBootstrapConfirming(true)}
+                style={secondaryButtonStyle}
+              >
+                Run bootstrap
+              </button>
+            )}
           </div>
           {healthLoading ? (
             <p style={mutedLoadingStyle}>Loading...</p>
@@ -402,6 +430,61 @@ export function CommandView() {
         </div>
       </section>
     </div>
+  )
+}
+
+function ChecklistItem({
+  item,
+  checked,
+  busy,
+  onChange,
+}: {
+  item: string
+  checked: boolean
+  busy: boolean
+  onChange?: () => void
+}) {
+  const disabled = checked || busy || !onChange
+
+  return (
+    <label
+      style={{
+        display: 'flex',
+        alignItems: 'flex-start',
+        gap: '12px',
+        padding: '14px 16px',
+        borderRadius: '10px',
+        border: '1px solid rgba(139,175,158,0.08)',
+        background: checked ? 'rgba(139,175,158,0.06)' : 'rgba(255,255,255,0.02)',
+        cursor: disabled ? 'default' : 'pointer',
+        transition: 'all 0.2s ease',
+        opacity: busy ? 0.7 : 1,
+      }}
+    >
+      <input
+        type="checkbox"
+        checked={checked}
+        disabled={disabled}
+        onChange={() => onChange?.()}
+        style={{
+          marginTop: '3px',
+          width: '16px',
+          height: '16px',
+          accentColor: 'var(--kores-accent)',
+          flexShrink: 0,
+        }}
+      />
+      <span
+        style={{
+          color: checked ? 'var(--color-text-dim)' : 'var(--kores-light)',
+          fontSize: '14px',
+          lineHeight: 1.5,
+          textDecoration: checked ? 'line-through' : 'none',
+        }}
+      >
+        {item}
+      </span>
+    </label>
   )
 }
 
@@ -510,8 +593,26 @@ const secondaryButtonStyle = {
   fontSize: '12px',
 } satisfies CSSProperties
 
+const accentButtonStyle = {
+  border: '1px solid rgba(139,175,158,0.24)',
+  borderRadius: '999px',
+  background: 'var(--kores-accent)',
+  color: '#13261C',
+  padding: '9px 14px',
+  fontSize: '12px',
+  fontWeight: 600,
+} satisfies CSSProperties
+
 function formatNumber(value: number | undefined) {
   return typeof value === 'number' ? value.toLocaleString() : '0'
+}
+
+function normalizePendingData(value: PendingData | null | undefined): PendingData {
+  return {
+    active: value?.active ?? [],
+    blocked: value?.blocked ?? [],
+    completed_today: value?.completed_today ?? [],
+  }
 }
 
 function formatRelativeTime(value: string | undefined) {

@@ -86,6 +86,12 @@ export type BootstrapResult = {
   health?: HealthSnapshot
 }
 
+export type PendingCompleteResult = {
+  success: boolean
+  active: string[]
+  completed_today: string[]
+}
+
 export type LintCategoryKey =
   | 'orphaned_objects'
   | 'broken_relations'
@@ -220,6 +226,26 @@ export async function runBootstrap(): Promise<BootstrapResult> {
       message: 'Start the API server to run bootstrap: python kores-knowledge-os/api.py',
       duration_seconds: 0,
     }
+  }
+}
+
+export async function completePendingItem(item: string): Promise<PendingCompleteResult> {
+  const trimmed = item.trim()
+  if (!trimmed) {
+    return { success: false, active: [], completed_today: [] }
+  }
+
+  try {
+    return await requestApi<PendingCompleteResult>('/pending/complete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ item: trimmed }),
+    }, 10_000)
+  } catch (error) {
+    if (!(error instanceof ApiUnavailableError)) {
+      throw error
+    }
+    throw new Error('Start the API server to update checklist items: python kores-knowledge-os/api.py')
   }
 }
 

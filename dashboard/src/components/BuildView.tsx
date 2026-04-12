@@ -98,6 +98,10 @@ export function BuildView() {
   const lintTotal = lintData?.total ?? health?.lint_warning_count ?? 0
   const warmTotal = benchmarkData?.warm_total ?? 12
   const coldTotal = benchmarkData?.cold_total ?? 12
+  const orphanedObjectsCount = lintData?.categories.orphaned_objects.length ?? 0
+  const brokenRelationsCount = lintData?.categories.broken_relations.length ?? 0
+  const secretsCount = lintData?.categories.secrets.length ?? 0
+  const lintTone = getLintTone(orphanedObjectsCount, brokenRelationsCount, secretsCount)
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', height: '100%' }}>
@@ -237,7 +241,10 @@ export function BuildView() {
             <p style={mutedLoadingStyle}>Loading...</p>
           ) : (
             <>
-              <p className="font-heading" style={{ fontSize: '42px', color: getLintColor(lintTotal), margin: '0 0 14px' }}>
+              <p style={{ color: '#A8C0B4', fontSize: '13px', lineHeight: 1.5, margin: '0 0 12px' }}>
+                Most warnings are orphaned objects - typed objects with no inbound wiki links. These are expected in a growing workspace.
+              </p>
+              <p className="font-heading" style={{ fontSize: '42px', color: lintTone.color, margin: '0 0 14px' }}>
                 {lintTotal.toLocaleString()}
               </p>
               <div style={{ display: 'grid', gap: '10px' }}>
@@ -372,10 +379,14 @@ function getCategoryBadge(category: string) {
   }
 }
 
-function getLintColor(count: number) {
-  if (count === 0) return 'var(--kores-highlight)'
-  if (count < 50) return '#C4913B'
-  return '#D96C5F'
+function getLintTone(orphanedObjects: number, brokenRelations: number, secrets: number) {
+  if (brokenRelations > 0 || secrets > 0) {
+    return { color: '#D96C5F' }
+  }
+  if (orphanedObjects > 100) {
+    return { color: '#C4913B' }
+  }
+  return { color: 'var(--kores-highlight)' }
 }
 
 function truncate(value: string, limit: number) {
