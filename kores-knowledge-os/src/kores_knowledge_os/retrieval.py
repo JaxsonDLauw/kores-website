@@ -17,6 +17,7 @@ def search_all(config: Config, query: str, limit: int = 10) -> dict[str, list[di
         "files": search_files(config, query, tokens, limit),
         "skills": search_skills(config, query, tokens, limit),
         "entities": search_entities(config, query, tokens, limit),
+        "objects": search_objects(config, query, tokens, limit),
     }
 
 
@@ -141,14 +142,49 @@ def search_entities(config: Config, query: str, tokens: list[str], limit: int = 
     return ranked[:limit]
 
 
+def search_objects(config: Config, query: str, tokens: list[str], limit: int = 10) -> list[dict]:
+    objects = read_jsonl(config.catalog_root / "objects.jsonl")
+    lowered_phrase = query.lower().strip()
+    ranked: list[dict] = []
+
+    for item in objects:
+        fields = {
+            "id": item.get("id", ""),
+            "name": item.get("name", ""),
+            "entity_type": item.get("entity_type", ""),
+            "properties": flatten_string_values(item.get("properties", {})),
+        }
+        score, reasons, matched_tokens, has_phrase = score_fields(tokens, lowered_phrase, fields)
+        if score <= 0:
+            continue
+        if not passes_match_threshold(tokens, matched_tokens, has_phrase):
+            continue
+
+        ranked.append(
+            {
+                "score": round(score, 2),
+                "id": item.get("id", ""),
+                "name": item.get("name", ""),
+                "entity_type": item.get("entity_type", ""),
+                "reasons": sorted(set(reasons)),
+            }
+        )
+
+    ranked.sort(key=lambda item: (-item["score"], item["name"].lower(), item["id"].lower()))
+    return ranked[:limit]
+
+
 def score_fields(tokens: list[str], phrase: str, fields: dict[str, str]) -> tuple[float, list[str], set[str], bool]:
     weights = {
+        "id": 10,
+        "name": 10,
         "skill_name": 10,
         "entity_name": 10,
         "title": 9,
         "basename": 8,
         "relative_path": 6,
         "entity_type": 4,
+        "properties": 3,
         "tags": 4,
         "root_name": 3,
         "description": 5,
@@ -199,6 +235,16 @@ def read_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+def flatten_string_values(value: object) -> str:
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict):
+        return " ".join(part for part in (flatten_string_values(item) for item in value.values()) if part)
+    if isinstance(value, list):
+        return " ".join(part for part in (flatten_string_values(item) for item in value) if part)
+    return ""
+
+
 def write_query_report(config: Config, query: str, limit: int = 10) -> Path:
     report_path = config.runtime_root / "query-report.md"
     report_path.parent.mkdir(parents=True, exist_ok=True)
@@ -217,6 +263,8 @@ def write_query_report(config: Config, query: str, limit: int = 10) -> Path:
     lines.extend(format_skill_results(results["skills"]))
     lines.extend(["", "## Entities"])
     lines.extend(format_entity_results(results["entities"]))
+    lines.extend(["", "## Objects"])
+    lines.extend(format_object_results(results["objects"]))
 
     report_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return report_path
@@ -255,5 +303,16 @@ def format_entity_results(items: list[dict]) -> list[str]:
     for item in items:
         lines.append(
             f"- `{item['entity_name']}` [{item['entity_type']}] -> `{Path(item['source_path']).name}` (score `{item['score']}`)"
+        )
+    return lines
+
+
+def format_object_results(items: list[dict]) -> list[str]:
+    if not items:
+        return ["- None"]
+    lines: list[str] = []
+    for item in items:
+        lines.append(
+            f"- [{item['entity_type']}] `{item['name']}` -> `{item['id']}` (score `{item['score']}`)"
         )
     return lines

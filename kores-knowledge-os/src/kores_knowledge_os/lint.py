@@ -29,6 +29,8 @@ def run_lint(config: Config) -> dict:
     issues.extend(check_broken_markdown_paths(canonical_markdown))
     issues.extend(check_orphan_canonical_files(canonical_markdown))
     issues.extend(check_secrets(canonical_markdown))
+    issues.extend(check_orphaned_objects(config))
+    issues.extend(check_broken_object_relations(config))
 
     lint_path = config.runtime_root / "lint.md"
     lines = ["# Lint", "", f"- Generated at: `{datetime.now(UTC).isoformat()}`", f"- Issue count: `{len(issues)}`", "", "## Issues"]
@@ -144,3 +146,74 @@ def check_secrets(canonical_markdown: list[dict]) -> list[str]:
                 break
     return issues
 
+
+def check_orphaned_objects(config: Config) -> list[str]:
+    objects_path = config.catalog_root / "objects.jsonl"
+    files_path = config.catalog_root / "files.jsonl"
+    if not objects_path.exists() or not files_path.exists():
+        return []
+
+    objects = [json.loads(line) for line in objects_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    canonical_markdown = [
+        json.loads(line)
+        for line in files_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    canonical_markdown = [
+        item for item in canonical_markdown
+        if item["classification"] == "canonical" and item["extension"] == ".md"
+    ]
+
+    content_by_path: dict[Path, str] = {}
+    for record in canonical_markdown:
+        path = Path(record["absolute_path"]).resolve()
+        content_by_path[path] = path.read_text(encoding="utf-8", errors="ignore").lower()
+
+    issues: list[str] = []
+    for item in objects:
+        object_id = item.get("id", "").strip()
+        object_name = item.get("name", "").strip()
+        source_path_raw = item.get("metadata", {}).get("source_path", "")
+        source_path = Path(source_path_raw).resolve() if source_path_raw else None
+
+        has_inbound_reference = False
+        for path, content in content_by_path.items():
+            if source_path is not None and path == source_path:
+                continue
+            if object_id and object_id.lower() in content:
+                has_inbound_reference = True
+                break
+            if object_name and object_name.lower() in content:
+                has_inbound_reference = True
+                break
+
+        if not has_inbound_reference:
+            issues.append(
+                f"Object has no inbound references: `{object_id}` ({item.get('entity_type', '')}: {object_name})"
+            )
+
+    return issues
+
+
+def check_broken_object_relations(config: Config) -> list[str]:
+    objects_path = config.catalog_root / "objects.jsonl"
+    if not objects_path.exists():
+        return []
+
+    objects = [json.loads(line) for line in objects_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    valid_ids = {item.get("id", "") for item in objects if item.get("id")}
+
+    issues: list[str] = []
+    for item in objects:
+        object_id = item.get("id", "")
+        relations = item.get("relations", {})
+        for key in ("parent", "children", "related"):
+            targets = relations.get(key, [])
+            if isinstance(targets, str):
+                targets = [targets]
+            for target_id in targets:
+                if target_id and target_id not in valid_ids:
+                    issues.append(
+                        f"Broken object relation in `{object_id}`: references missing object `{target_id}`"
+                    )
+    return issues
