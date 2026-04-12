@@ -1,15 +1,11 @@
 import type { ReactNode } from 'react'
 import { 
-  LayoutDashboard, 
-  Database, 
+  Zap,
+  Target,
   GitBranch,
-  Cpu, 
-  Search, 
-  Activity, 
-  Zap 
 } from 'lucide-react'
 
-export type ViewKey = 'overview' | 'canonical' | 'objects' | 'skills' | 'retrieval' | 'activity' | 'status'
+export type ViewKey = 'command' | 'pipeline' | 'build'
 
 type NavItem = {
   key: ViewKey
@@ -24,13 +20,9 @@ type ShellProps = {
 }
 
 const navItems: NavItem[] = [
-  { key: 'overview', label: 'Overview', icon: LayoutDashboard },
-  { key: 'canonical', label: 'Canonical', icon: Database },
-  { key: 'objects', label: 'Objects', icon: GitBranch },
-  { key: 'skills', label: 'Skills', icon: Cpu },
-  { key: 'retrieval', label: 'Retrieval', icon: Search },
-  { key: 'activity', label: 'Activity', icon: Activity },
-  { key: 'status', label: 'Status', icon: Zap },
+  { key: 'command', label: 'Command', icon: Zap },
+  { key: 'pipeline', label: 'Pipeline', icon: Target },
+  { key: 'build', label: 'Build', icon: GitBranch },
 ]
 
 export function Shell({ activeView, onViewChange, children }: ShellProps) {

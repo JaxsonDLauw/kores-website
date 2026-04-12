@@ -1,18 +1,14 @@
 import { useState, useRef, useEffect } from 'react'
 import gsap from 'gsap'
 
-import { OverviewPanel } from './components/OverviewPanel'
-import { CanonicalBrowser } from './components/CanonicalBrowser'
-import { ObjectsView } from './components/ObjectsView'
-import { SkillsBrowser } from './components/SkillsBrowser'
-import { RetrievalView } from './components/RetrievalView'
-import { ActivityFeed } from './components/ActivityFeed'
-import { StatusPanel } from './components/StatusPanel'
+import { CommandView } from './components/CommandView'
+import { PipelineView } from './components/PipelineView'
+import { BuildView } from './components/BuildView'
 import { Shell } from './components/Shell'
 import type { ViewKey } from './components/Shell'
 
 function App() {
-  const [activeView, setActiveView] = useState<ViewKey>('overview')
+  const [activeView, setActiveView] = useState<ViewKey>('command')
   const contentRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -36,20 +32,12 @@ function App() {
 
 function ViewRenderer({ activeView }: { activeView: ViewKey }) {
   switch (activeView) {
-    case 'overview':
-      return <OverviewPanel />
-    case 'canonical':
-      return <CanonicalBrowser />
-    case 'objects':
-      return <ObjectsView />
-    case 'skills':
-      return <SkillsBrowser />
-    case 'retrieval':
-      return <RetrievalView />
-    case 'activity':
-      return <ActivityFeed />
-    case 'status':
-      return <StatusPanel />
+    case 'command':
+      return <CommandView />
+    case 'pipeline':
+      return <PipelineView />
+    case 'build':
+      return <BuildView />
     default:
       return null
   }
