@@ -47,24 +47,30 @@ def export_all(config: Config) -> dict[str, int]:
     summaries = {record["file_id"]: record for record in load_jsonl(config.catalog_root / "summaries.jsonl")}
     skills = list(load_jsonl(config.catalog_root / "skills.jsonl"))
     entities = list(load_jsonl(config.catalog_root / "entities.jsonl"))
+    objects = list(load_jsonl(config.catalog_root / "objects.jsonl"))
+    relationships = list(load_jsonl(config.catalog_root / "relationships.jsonl"))
 
     write_json(data_root / "stats.json", build_stats_export(stats))
     write_json(data_root / "health.json", build_health_export(config, stats, skills, len(summaries)))
     write_json(data_root / "canonical.json", build_canonical_export(files, summaries))
     write_json(data_root / "skills.json", build_skills_export(skills, config))
     write_json(data_root / "entities.json", build_entities_export(entities))
+    write_json(data_root / "objects.json", objects)
+    write_json(data_root / "relationships.json", relationships)
     write_json(data_root / "activity.json", build_activity_export(config.runtime_root.parent / "wiki" / "log.md"))
     write_json(data_root / "pending.json", build_pending_export(config.runtime_root / "pending.md"))
     write_json(data_root / "wip.json", build_wip_export(config.runtime_root / "wip.md"))
 
     return {
-        "exports_written": 8,
+        "exports_written": 10,
         "canonical_records": min(
             200,
             sum(1 for record in files if record.get("classification") == "canonical"),
         ),
         "skills_records": len(skills),
         "entities_records": len(entities),
+        "objects_records": len(objects),
+        "relationships_records": len(relationships),
     }
 
 
