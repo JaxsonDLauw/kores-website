@@ -1,5 +1,6 @@
-import { useMemo, type CSSProperties } from 'react'
+import { useMemo, useState, type CSSProperties, type FormEvent } from 'react'
 import { useFetch } from '../hooks/useData'
+import { chatWorkspace, useApiStatus, type ChatResult } from '../hooks/useApi'
 
 type PendingData = {
   active: string[]
@@ -26,6 +27,12 @@ type LeadCard = {
 export function PipelineView() {
   const { data: objects, loading: objectsLoading } = useFetch<LeadObject[]>('/data/objects.json')
   const { data: pending, loading: pendingLoading } = useFetch<PendingData>('/data/pending.json')
+  const apiStatus = useApiStatus()
+
+  const [chatInput, setChatInput] = useState('')
+  const [chatLoading, setChatLoading] = useState(false)
+  const [chatResponse, setChatResponse] = useState<ChatResult | null>(null)
+  const [chatError, setChatError] = useState<string | null>(null)
 
   const activeLeads = useMemo<LeadCard[]>(() => {
     return (objects ?? [])
@@ -47,16 +54,39 @@ export function PipelineView() {
 
   const isLoading = objectsLoading || pendingLoading
 
+  async function handleChatSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const query = chatInput.trim()
+    if (!query) {
+      return
+    }
+
+    setChatLoading(true)
+    setChatError(null)
+
+    try {
+      const response = await chatWorkspace(query)
+      setChatResponse(response)
+    } catch (error) {
+      setChatError(error instanceof Error ? error.message : 'Chat failed')
+    } finally {
+      setChatLoading(false)
+    }
+  }
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', height: '100%' }}>
       <section>
-        <div style={{ marginBottom: '20px' }}>
-          <h1 className="font-heading" style={{ fontSize: '32px', color: 'var(--kores-light)', marginBottom: '4px' }}>
-            Agency pipeline
-          </h1>
-          <p style={{ color: '#5c7468', fontSize: '13px', margin: 0 }}>
-            Active outreach, contact status, and what still needs to move.
-          </p>
+        <div style={{ marginBottom: '20px', display: 'flex', justifyContent: 'space-between', gap: '16px', alignItems: 'center' }}>
+          <div>
+            <h1 className="font-heading" style={{ fontSize: '32px', color: 'var(--kores-light)', marginBottom: '4px' }}>
+              Agency pipeline
+            </h1>
+            <p style={{ color: '#5c7468', fontSize: '13px', margin: 0 }}>
+              Active outreach, contact status, and what still needs to move.
+            </p>
+          </div>
+          <ApiStatusBadge connected={apiStatus.connected} label={apiStatus.label} />
         </div>
 
         {isLoading ? (
@@ -137,6 +167,47 @@ export function PipelineView() {
           <p style={mutedEmptyStyle}>No outreach tasks are currently flagged in `pending.json`.</p>
         )}
       </section>
+
+      <section className="glass" style={{ padding: '24px', borderRadius: '16px', border: '1px solid rgba(139,175,158,0.1)' }}>
+        <p style={{ fontSize: '11px', textTransform: 'uppercase', color: '#5c7468', marginBottom: '12px', letterSpacing: '0.1em' }}>
+          Ask about a lead or qualification
+        </p>
+        <form onSubmit={handleChatSubmit} style={{ display: 'grid', gap: '12px' }}>
+          <input
+            value={chatInput}
+            onChange={(event) => setChatInput(event.target.value)}
+            placeholder="Ask about a lead or qualification"
+            style={chatInputStyle}
+          />
+          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+            <button type="submit" style={secondaryButtonStyle} disabled={chatLoading}>
+              Ask
+            </button>
+          </div>
+        </form>
+        {chatLoading && <p style={{ ...mutedLoadingStyle, marginTop: '12px' }}>Thinking...</p>}
+        {!chatLoading && chatError && <p style={{ ...errorTextStyle, marginTop: '12px' }}>{chatError}</p>}
+        {!chatLoading && chatResponse?.response && (
+          <div
+            style={{
+              marginTop: '14px',
+              padding: '14px 16px',
+              borderRadius: '10px',
+              background: 'rgba(255,255,255,0.02)',
+              border: '1px solid rgba(139,175,158,0.08)',
+            }}
+          >
+            <p style={{ color: 'var(--kores-highlight)', fontSize: '14px', margin: 0, lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>
+              {chatResponse.response}
+            </p>
+          </div>
+        )}
+        {!apiStatus.connected && !chatResponse && (
+          <p style={{ ...mutedLoadingStyle, marginTop: '12px' }}>
+            Start the API server to use chat: python kores-knowledge-os/api.py
+          </p>
+        )}
+      </section>
     </div>
   )
 }
@@ -154,6 +225,30 @@ function DetailRow({ label, value }: { label: string; value: string }) {
   )
 }
 
+function ApiStatusBadge({ connected, label }: { connected: boolean; label: string }) {
+  return (
+    <span
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '8px',
+        color: connected ? 'var(--kores-highlight)' : '#F0C98B',
+        fontSize: '12px',
+      }}
+    >
+      <span
+        style={{
+          width: '8px',
+          height: '8px',
+          borderRadius: '50%',
+          background: connected ? '#8baf9e' : '#C4913B',
+        }}
+      />
+      {label}
+    </span>
+  )
+}
+
 const mutedLoadingStyle = {
   color: '#5c7468',
   fontSize: '14px',
@@ -165,6 +260,33 @@ const mutedEmptyStyle = {
   fontSize: '14px',
   fontStyle: 'italic',
   margin: 0,
+} satisfies CSSProperties
+
+const errorTextStyle = {
+  color: '#D96C5F',
+  fontSize: '13px',
+  margin: 0,
+} satisfies CSSProperties
+
+const chatInputStyle = {
+  width: '100%',
+  borderRadius: '12px',
+  border: '1px solid rgba(139,175,158,0.14)',
+  background: 'rgba(0,0,0,0.18)',
+  color: 'var(--kores-light)',
+  padding: '14px 16px',
+  fontSize: '14px',
+  outline: 'none',
+} satisfies CSSProperties
+
+const secondaryButtonStyle = {
+  border: '1px solid rgba(139,175,158,0.14)',
+  borderRadius: '999px',
+  background: 'rgba(139,175,158,0.08)',
+  color: 'var(--kores-light)',
+  padding: '9px 14px',
+  fontSize: '12px',
+  cursor: 'pointer',
 } satisfies CSSProperties
 
 function stringProperty(properties: Record<string, unknown> | undefined, key: string) {

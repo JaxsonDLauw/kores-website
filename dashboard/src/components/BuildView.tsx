@@ -1,5 +1,6 @@
-import { useMemo, type CSSProperties } from 'react'
+import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { useFetch } from '../hooks/useData'
+import { getBenchmark, getLint, useApiStatus, type BenchmarkResult, type LintCategoryKey, type LintResult } from '../hooks/useApi'
 
 type ActivityEntry = {
   date: string
@@ -23,14 +24,65 @@ type Skill = {
 
 type HealthData = {
   lint_warning_count: number
-  warnings?: string[]
+  generated_at?: string
 }
+
+const lintDisplayCategories: Array<{ key: LintCategoryKey; label: string }> = [
+  { key: 'orphaned_objects', label: 'Orphaned objects' },
+  { key: 'broken_relations', label: 'Broken relations' },
+  { key: 'broken_links', label: 'Broken links' },
+]
 
 export function BuildView() {
   const { data: activity, loading: activityLoading } = useFetch<ActivityData>('/data/activity.json')
   const { data: wip, loading: wipLoading } = useFetch<WIPData>('/data/wip.json')
   const { data: skills, loading: skillsLoading } = useFetch<Skill[]>('/data/skills.json')
   const { data: health, loading: healthLoading } = useFetch<HealthData>('/data/health.json')
+  const apiStatus = useApiStatus()
+
+  const [lintData, setLintData] = useState<LintResult | null>(null)
+  const [lintLoading, setLintLoading] = useState(true)
+  const [benchmarkData, setBenchmarkData] = useState<BenchmarkResult | null>(null)
+  const [benchmarkLoading, setBenchmarkLoading] = useState(true)
+
+  useEffect(() => {
+    let active = true
+
+    async function loadLint() {
+      setLintLoading(true)
+      try {
+        const result = await getLint()
+        if (active) {
+          setLintData(result)
+        }
+      } finally {
+        if (active) {
+          setLintLoading(false)
+        }
+      }
+    }
+
+    async function loadBenchmark() {
+      setBenchmarkLoading(true)
+      try {
+        const result = await getBenchmark()
+        if (active) {
+          setBenchmarkData(result)
+        }
+      } finally {
+        if (active) {
+          setBenchmarkLoading(false)
+        }
+      }
+    }
+
+    void loadLint()
+    void loadBenchmark()
+
+    return () => {
+      active = false
+    }
+  }, [])
 
   const recentEntries = (activity?.entries ?? []).slice(0, 8)
 
@@ -43,16 +95,25 @@ export function BuildView() {
     return ranked.slice(0, 5)
   }, [skills])
 
+  const lintTotal = lintData?.total ?? health?.lint_warning_count ?? 0
+  const warmTotal = benchmarkData?.warm_total ?? 12
+  const coldTotal = benchmarkData?.cold_total ?? 12
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', height: '100%' }}>
       <section className="glass" style={{ padding: '24px', borderRadius: '16px', border: '1px solid rgba(139,175,158,0.1)' }}>
         <div style={{ marginBottom: '18px' }}>
-          <h1 className="font-heading" style={{ fontSize: '32px', color: 'var(--kores-light)', marginBottom: '4px' }}>
-            Build state
-          </h1>
-          <p style={{ color: '#5c7468', fontSize: '13px', margin: 0 }}>
-            Recent development moves, where to resume, and the tools most likely to help next.
-          </p>
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px', alignItems: 'center' }}>
+            <div>
+              <h1 className="font-heading" style={{ fontSize: '32px', color: 'var(--kores-light)', marginBottom: '4px' }}>
+                Build state
+              </h1>
+              <p style={{ color: '#5c7468', fontSize: '13px', margin: 0 }}>
+                Recent development moves, where to resume, and the tools most likely to help next.
+              </p>
+            </div>
+            <ApiStatusBadge connected={apiStatus.connected} label={apiStatus.label} />
+          </div>
         </div>
 
         {activityLoading ? (
@@ -119,65 +180,151 @@ export function BuildView() {
       </section>
 
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '24px', minHeight: 0 }}>
-        <div className="glass" style={{ padding: '24px', borderRadius: '16px', border: '1px solid rgba(139,175,158,0.1)' }}>
-          <p style={{ fontSize: '11px', textTransform: 'uppercase', color: '#5c7468', marginBottom: '12px', letterSpacing: '0.1em' }}>
-            Top skills
-          </p>
-          {skillsLoading ? (
-            <p style={mutedLoadingStyle}>Loading...</p>
-          ) : topSkills.length > 0 ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              {topSkills.map((skill) => (
-                <div
-                  key={skill.skill_name}
-                  style={{
-                    padding: '14px 16px',
-                    borderRadius: '10px',
-                    background: 'rgba(255,255,255,0.02)',
-                    border: '1px solid rgba(139,175,158,0.08)',
-                  }}
-                >
-                  <p style={{ color: 'var(--kores-light)', fontSize: '14px', fontWeight: 600, margin: '0 0 6px' }}>{skill.skill_name}</p>
-                  <p style={{ color: 'var(--kores-highlight)', fontSize: '13px', margin: 0, lineHeight: 1.45 }}>
-                    {truncate(skill.description, 80)}
-                  </p>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <p style={mutedEmptyStyle}>No skill data is available in `skills.json`.</p>
-          )}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+          <div className="glass" style={{ padding: '24px', borderRadius: '16px', border: '1px solid rgba(139,175,158,0.1)' }}>
+            <p style={{ fontSize: '11px', textTransform: 'uppercase', color: '#5c7468', marginBottom: '12px', letterSpacing: '0.1em' }}>
+              Benchmark
+            </p>
+            {benchmarkLoading ? (
+              <p style={mutedLoadingStyle}>Loading...</p>
+            ) : (
+              <div style={{ display: 'grid', gap: '14px' }}>
+                <ScoreBar label="Warm" value={warmTotal} color="#8baf9e" />
+                <ScoreBar label="Cold" value={coldTotal} color="#C4913B" />
+                <p style={{ color: '#5c7468', fontSize: '12px', margin: 0 }}>
+                  {apiStatus.connected ? 'Live benchmark from runtime/benchmark.md' : 'Offline fallback: showing 12/12'}
+                </p>
+              </div>
+            )}
+          </div>
+
+          <div className="glass" style={{ padding: '24px', borderRadius: '16px', border: '1px solid rgba(139,175,158,0.1)' }}>
+            <p style={{ fontSize: '11px', textTransform: 'uppercase', color: '#5c7468', marginBottom: '12px', letterSpacing: '0.1em' }}>
+              Top skills
+            </p>
+            {skillsLoading ? (
+              <p style={mutedLoadingStyle}>Loading...</p>
+            ) : topSkills.length > 0 ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                {topSkills.map((skill) => (
+                  <div
+                    key={skill.skill_name}
+                    style={{
+                      padding: '14px 16px',
+                      borderRadius: '10px',
+                      background: 'rgba(255,255,255,0.02)',
+                      border: '1px solid rgba(139,175,158,0.08)',
+                    }}
+                  >
+                    <p style={{ color: 'var(--kores-light)', fontSize: '14px', fontWeight: 600, margin: '0 0 6px' }}>{skill.skill_name}</p>
+                    <p style={{ color: 'var(--kores-highlight)', fontSize: '13px', margin: 0, lineHeight: 1.45 }}>
+                      {truncate(skill.description, 80)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p style={mutedEmptyStyle}>No skill data is available in `skills.json`.</p>
+            )}
+          </div>
         </div>
 
         <div className="glass" style={{ padding: '24px', borderRadius: '16px', border: '1px solid rgba(139,175,158,0.1)' }}>
           <p style={{ fontSize: '11px', textTransform: 'uppercase', color: '#5c7468', marginBottom: '12px', letterSpacing: '0.1em' }}>
-            Lint summary
+            Lint breakdown
           </p>
-          {healthLoading ? (
+          {lintLoading || healthLoading ? (
             <p style={mutedLoadingStyle}>Loading...</p>
           ) : (
             <>
-              <p className="font-heading" style={{ fontSize: '42px', color: getLintColor(health?.lint_warning_count ?? 0), margin: '0 0 10px' }}>
-                {(health?.lint_warning_count ?? 0).toLocaleString()}
+              <p className="font-heading" style={{ fontSize: '42px', color: getLintColor(lintTotal), margin: '0 0 14px' }}>
+                {lintTotal.toLocaleString()}
               </p>
-              {health?.warnings && health.warnings.length > 0 ? (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  {summarizeWarnings(health.warnings).map((item) => (
-                    <div key={item.label} style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', color: 'var(--kores-highlight)', fontSize: '13px' }}>
-                      <span>{item.label}</span>
-                      <span style={{ fontFamily: 'monospace' }}>{item.count}</span>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p style={{ color: 'var(--kores-highlight)', fontSize: '14px', lineHeight: 1.5, margin: 0 }}>
-                  Run <code>python run.py lint</code> to see details.
+              <div style={{ display: 'grid', gap: '10px' }}>
+                {lintDisplayCategories.map((category) => {
+                  const issues = lintData?.categories[category.key] ?? []
+                  return (
+                    <details
+                      key={category.key}
+                      style={{
+                        borderRadius: '10px',
+                        border: '1px solid rgba(139,175,158,0.08)',
+                        background: 'rgba(255,255,255,0.02)',
+                        padding: '12px 14px',
+                      }}
+                    >
+                      <summary style={{ cursor: 'pointer', listStyle: 'none', display: 'flex', justifyContent: 'space-between', gap: '12px' }}>
+                        <span style={{ color: 'var(--kores-light)', fontSize: '14px' }}>{category.label}</span>
+                        <span style={{ color: 'var(--kores-highlight)', fontFamily: 'monospace', fontSize: '13px' }}>
+                          {issues.length}
+                        </span>
+                      </summary>
+                      {issues.length > 0 ? (
+                        <div style={{ marginTop: '12px', display: 'grid', gap: '8px' }}>
+                          {issues.slice(0, 5).map((issue) => (
+                            <p key={issue} style={{ color: '#A8C0B4', fontSize: '12px', margin: 0, lineHeight: 1.5 }}>
+                              {issue}
+                            </p>
+                          ))}
+                        </div>
+                      ) : (
+                        <p style={{ color: '#5c7468', fontSize: '12px', margin: '12px 0 0' }}>
+                          {apiStatus.connected ? 'No issues in this category.' : 'Offline mode: issue details require the API server.'}
+                        </p>
+                      )}
+                    </details>
+                  )
+                })}
+              </div>
+              {!apiStatus.connected && (
+                <p style={{ color: '#5c7468', fontSize: '12px', margin: '12px 0 0' }}>
+                  Fallback uses `health.json` lint count until the local API is running.
                 </p>
               )}
             </>
           )}
         </div>
       </section>
+    </div>
+  )
+}
+
+function ApiStatusBadge({ connected, label }: { connected: boolean; label: string }) {
+  return (
+    <span
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '8px',
+        color: connected ? 'var(--kores-highlight)' : '#F0C98B',
+        fontSize: '12px',
+      }}
+    >
+      <span
+        style={{
+          width: '8px',
+          height: '8px',
+          borderRadius: '50%',
+          background: connected ? '#8baf9e' : '#C4913B',
+        }}
+      />
+      {label}
+    </span>
+  )
+}
+
+function ScoreBar({ label, value, color }: { label: string; value: number; color: string }) {
+  const width = `${Math.max(0, Math.min(100, (value / 12) * 100))}%`
+
+  return (
+    <div style={{ display: 'grid', gap: '6px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', fontSize: '13px' }}>
+        <span style={{ color: 'var(--kores-light)' }}>{label}</span>
+        <span style={{ color: 'var(--kores-highlight)', fontFamily: 'monospace' }}>{value}/12</span>
+      </div>
+      <div style={{ height: '10px', borderRadius: '999px', background: 'rgba(255,255,255,0.06)', overflow: 'hidden' }}>
+        <div style={{ width, height: '100%', background: color }} />
+      </div>
     </div>
   )
 }
@@ -235,17 +382,4 @@ function truncate(value: string, limit: number) {
   const compact = value.trim()
   if (compact.length <= limit) return compact
   return compact.slice(0, limit).trimEnd() + '...'
-}
-
-function summarizeWarnings(warnings: string[]) {
-  const counts = new Map<string, number>()
-
-  warnings.forEach((warning) => {
-    const label = warning.split(':')[0] || 'Other'
-    counts.set(label, (counts.get(label) ?? 0) + 1)
-  })
-
-  return Array.from(counts.entries())
-    .map(([label, count]) => ({ label, count }))
-    .sort((left, right) => right.count - left.count)
 }

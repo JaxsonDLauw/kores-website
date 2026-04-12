@@ -4,6 +4,7 @@ import {
   Target,
   GitBranch,
 } from 'lucide-react'
+import { useApiStatus } from '../hooks/useApi'
 
 export type ViewKey = 'command' | 'pipeline' | 'build'
 
@@ -26,6 +27,8 @@ const navItems: NavItem[] = [
 ]
 
 export function Shell({ activeView, onViewChange, children }: ShellProps) {
+  const apiStatus = useApiStatus()
+
   return (
     <>
       <aside className="sidebar glass">
@@ -55,7 +58,18 @@ export function Shell({ activeView, onViewChange, children }: ShellProps) {
         </nav>
 
         <div className="sidebar-footer" aria-live="polite">
-          7,851 files · 1,421 skills
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+            <span
+              style={{
+                width: '8px',
+                height: '8px',
+                borderRadius: '50%',
+                background: apiStatus.connected ? '#8baf9e' : '#C4913B',
+                boxShadow: apiStatus.connected ? '0 0 10px rgba(139,175,158,0.45)' : '0 0 10px rgba(196,145,59,0.35)',
+              }}
+            />
+            {apiStatus.label}
+          </span>
         </div>
       </aside>
 

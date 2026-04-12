@@ -1,5 +1,6 @@
-import { useMemo, useState, type CSSProperties } from 'react'
+import { useMemo, useState, type CSSProperties, type FormEvent } from 'react'
 import { useFetch } from '../hooks/useData'
+import { queryWorkspace, runBootstrap, useApiStatus, type BootstrapResult, type QueryResult } from '../hooks/useApi'
 
 type HealthData = {
   generated_at: string
@@ -24,12 +25,24 @@ type ObjectRecord = {
 }
 
 export function CommandView() {
-  const { data: health, loading: healthLoading } = useFetch<HealthData>('/data/health.json')
+  const { data: healthData, loading: healthLoading } = useFetch<HealthData>('/data/health.json')
   const { data: pending, loading: pendingLoading } = useFetch<PendingData>('/data/pending.json')
   const { data: wip, loading: wipLoading } = useFetch<WIPData>('/data/wip.json')
   const { data: objects, loading: objectsLoading } = useFetch<ObjectRecord[]>('/data/objects.json')
-  const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({})
+  const apiStatus = useApiStatus()
 
+  const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({})
+  const [searchInput, setSearchInput] = useState('')
+  const [searchResults, setSearchResults] = useState<QueryResult | null>(null)
+  const [searching, setSearching] = useState(false)
+  const [searchError, setSearchError] = useState<string | null>(null)
+  const [submittedQuery, setSubmittedQuery] = useState('')
+  const [bootstrapState, setBootstrapState] = useState<BootstrapResult | null>(null)
+  const [bootstrapRunning, setBootstrapRunning] = useState(false)
+  const [bootstrapError, setBootstrapError] = useState<string | null>(null)
+  const [healthOverride, setHealthOverride] = useState<HealthData | null>(null)
+
+  const health = healthOverride ?? healthData
   const blockedItems = useMemo(() => {
     return (pending?.blocked ?? []).filter((item) => item.trim().toLowerCase() !== 'nothing currently blocked')
   }, [pending])
@@ -54,9 +67,135 @@ export function CommandView() {
     { label: 'Objects', value: formatNumber(objectsCount) },
   ]
 
+  const hasSearchResults = Boolean(
+    searchResults
+    && (searchResults.files.length || searchResults.skills.length || searchResults.entities.length || searchResults.objects.length),
+  )
+
+  async function handleSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const query = searchInput.trim()
+    setSubmittedQuery(query)
+    setSearchError(null)
+    setSearchResults(null)
+
+    if (!query) {
+      return
+    }
+
+    setSearching(true)
+    try {
+      const results = await queryWorkspace(query, 10)
+      setSearchResults(results)
+    } catch (error) {
+      setSearchError(error instanceof Error ? error.message : 'Search failed')
+    } finally {
+      setSearching(false)
+    }
+  }
+
+  async function handleBootstrap() {
+    if (!window.confirm('This will rebuild the full catalog. Continue?')) {
+      return
+    }
+
+    setBootstrapRunning(true)
+    setBootstrapError(null)
+
+    try {
+      const result = await runBootstrap()
+      setBootstrapState(result)
+      if (!result.success) {
+        setBootstrapError(result.message)
+        return
+      }
+      if (result.health) {
+        setHealthOverride((current) => ({ ...(current ?? healthData ?? {}), ...result.health } as HealthData))
+      }
+    } catch (error) {
+      setBootstrapError(error instanceof Error ? error.message : 'Bootstrap failed')
+    } finally {
+      setBootstrapRunning(false)
+    }
+  }
+
   return (
     <div style={{ height: '100%', display: 'grid', gridTemplateColumns: 'minmax(0, 1.15fr) minmax(340px, 0.85fr)', gap: '28px' }}>
-      <section className="glass" style={{ padding: '32px', borderRadius: '16px', border: '1px solid rgba(139,175,158,0.1)' }}>
+      <section className="glass" style={{ padding: '32px', borderRadius: '16px', border: '1px solid rgba(139,175,158,0.1)', overflow: 'auto' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px', alignItems: 'center', marginBottom: '18px' }}>
+          <p style={{ fontSize: '11px', textTransform: 'uppercase', color: '#5c7468', margin: 0, letterSpacing: '0.1em' }}>
+            Workspace query
+          </p>
+          <ApiStatusBadge connected={apiStatus.connected} label={apiStatus.label} />
+        </div>
+
+        <form onSubmit={handleSearch} style={{ display: 'grid', gap: '12px', marginBottom: '28px' }}>
+          <input
+            value={searchInput}
+            onChange={(event) => setSearchInput(event.target.value)}
+            placeholder="Search files, skills, and objects"
+            style={searchInputStyle}
+          />
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', alignItems: 'center' }}>
+            <p style={{ color: '#5c7468', fontSize: '12px', margin: 0 }}>
+              Type a query and press Enter to search the workspace.
+            </p>
+            <button type="submit" style={secondaryButtonStyle}>
+              Search
+            </button>
+          </div>
+        </form>
+
+        {searching && <p style={mutedLoadingStyle}>Searching...</p>}
+        {!searching && searchError && <p style={errorTextStyle}>{searchError}</p>}
+        {!searching && submittedQuery && !searchError && !hasSearchResults && (
+          <p style={mutedEmptyStyle}>No results for '{submittedQuery}'</p>
+        )}
+        {!searching && hasSearchResults && searchResults && (
+          <div style={{ display: 'grid', gap: '18px', marginBottom: '30px' }}>
+            <ResultGroup
+              title="Files"
+              items={searchResults.files}
+              renderItem={(item) => (
+                <>
+                  <p style={resultTitleStyle}>{item.title ?? item.relative_path ?? 'Untitled file'}</p>
+                  <p style={resultMetaStyle}>{item.relative_path ?? 'File path unavailable'}</p>
+                </>
+              )}
+            />
+            <ResultGroup
+              title="Skills"
+              items={searchResults.skills}
+              renderItem={(item) => (
+                <>
+                  <p style={resultTitleStyle}>{item.skill_name}</p>
+                  <p style={resultMetaStyle}>{item.description ?? item.title ?? 'No description available'}</p>
+                </>
+              )}
+            />
+            <ResultGroup
+              title="Entities"
+              items={searchResults.entities}
+              renderItem={(item) => (
+                <>
+                  <p style={resultTitleStyle}>{item.entity_name}</p>
+                  <p style={resultMetaStyle}>{item.entity_type}</p>
+                </>
+              )}
+            />
+            <ResultGroup
+              title="Objects"
+              items={searchResults.objects}
+              renderItem={(item) => (
+                <>
+                  <p style={resultTitleStyle}>{item.name}</p>
+                  <p style={resultMetaStyle}>{item.entity_type}</p>
+                </>
+              )}
+            />
+          </div>
+        )}
+
         <p style={{ fontSize: '11px', textTransform: 'uppercase', color: '#5c7468', marginBottom: '14px', letterSpacing: '0.1em' }}>
           Current focus
         </p>
@@ -226,19 +365,96 @@ export function CommandView() {
         </div>
 
         <div className="glass" style={{ padding: '24px', borderRadius: '16px', border: '1px solid rgba(139,175,158,0.1)' }}>
-          <p style={{ fontSize: '11px', textTransform: 'uppercase', color: '#5c7468', marginBottom: '8px', letterSpacing: '0.1em' }}>
-            Last bootstrap
-          </p>
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', alignItems: 'center', marginBottom: '12px' }}>
+            <p style={{ fontSize: '11px', textTransform: 'uppercase', color: '#5c7468', margin: 0, letterSpacing: '0.1em' }}>
+              Last bootstrap
+            </p>
+            <button
+              type="button"
+              onClick={handleBootstrap}
+              disabled={bootstrapRunning}
+              style={{
+                ...secondaryButtonStyle,
+                opacity: bootstrapRunning ? 0.65 : 1,
+                cursor: bootstrapRunning ? 'not-allowed' : 'pointer',
+              }}
+            >
+              {bootstrapRunning ? 'Bootstrapping...' : 'Run bootstrap'}
+            </button>
+          </div>
           {healthLoading ? (
             <p style={mutedLoadingStyle}>Loading...</p>
           ) : (
-            <p style={{ fontSize: '18px', color: 'var(--kores-highlight)', margin: 0 }}>
+            <p style={{ fontSize: '18px', color: 'var(--kores-highlight)', margin: '0 0 10px' }}>
               {bootstrapLabel}
+            </p>
+          )}
+          {bootstrapState?.success && !bootstrapRunning && (
+            <p style={{ fontSize: '13px', color: 'var(--kores-highlight)', margin: 0 }}>
+              Bootstrapped {bootstrapState.duration_seconds.toFixed(1)}s ago
+            </p>
+          )}
+          {bootstrapError && (
+            <p style={{ ...errorTextStyle, marginTop: '10px' }}>
+              {bootstrapError}
             </p>
           )}
         </div>
       </section>
     </div>
+  )
+}
+
+function ResultGroup<T>({ title, items, renderItem }: { title: string; items: T[]; renderItem: (item: T) => React.ReactNode }) {
+  if (items.length === 0) {
+    return null
+  }
+
+  return (
+    <div>
+      <p style={{ fontSize: '11px', textTransform: 'uppercase', color: '#5c7468', marginBottom: '10px', letterSpacing: '0.1em' }}>
+        {title}
+      </p>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        {items.map((item, index) => (
+          <div
+            key={`${title}-${index}`}
+            style={{
+              padding: '14px 16px',
+              borderRadius: '10px',
+              background: 'rgba(255,255,255,0.02)',
+              border: '1px solid rgba(139,175,158,0.08)',
+            }}
+          >
+            {renderItem(item)}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function ApiStatusBadge({ connected, label }: { connected: boolean; label: string }) {
+  return (
+    <span
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '8px',
+        color: connected ? 'var(--kores-highlight)' : '#F0C98B',
+        fontSize: '12px',
+      }}
+    >
+      <span
+        style={{
+          width: '8px',
+          height: '8px',
+          borderRadius: '50%',
+          background: connected ? '#8baf9e' : '#C4913B',
+        }}
+      />
+      {label}
+    </span>
   )
 }
 
@@ -253,6 +469,45 @@ const mutedEmptyStyle = {
   fontSize: '14px',
   fontStyle: 'italic',
   margin: 0,
+} satisfies CSSProperties
+
+const errorTextStyle = {
+  color: '#D96C5F',
+  fontSize: '13px',
+  margin: 0,
+} satisfies CSSProperties
+
+const resultTitleStyle = {
+  color: 'var(--kores-light)',
+  fontSize: '14px',
+  margin: '0 0 4px',
+} satisfies CSSProperties
+
+const resultMetaStyle = {
+  color: 'var(--kores-highlight)',
+  fontSize: '13px',
+  margin: 0,
+  lineHeight: 1.45,
+} satisfies CSSProperties
+
+const searchInputStyle = {
+  width: '100%',
+  borderRadius: '12px',
+  border: '1px solid rgba(139,175,158,0.14)',
+  background: 'rgba(0,0,0,0.18)',
+  color: 'var(--kores-light)',
+  padding: '14px 16px',
+  fontSize: '14px',
+  outline: 'none',
+} satisfies CSSProperties
+
+const secondaryButtonStyle = {
+  border: '1px solid rgba(139,175,158,0.14)',
+  borderRadius: '999px',
+  background: 'rgba(139,175,158,0.08)',
+  color: 'var(--kores-light)',
+  padding: '9px 14px',
+  fontSize: '12px',
 } satisfies CSSProperties
 
 function formatNumber(value: number | undefined) {
